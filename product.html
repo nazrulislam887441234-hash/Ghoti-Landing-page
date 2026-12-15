@@ -22,395 +22,523 @@
 
 <style>
 :root{
-  --orange:#ff6a00;
-  --orange-dark:#df5900;
-  --soft:#fff3e8;
-  --bg:#f5f6f8;
-  --card:#fff;
+  --orange:#FF6A00;
+  --orange-dark:#DF5900;
+  --orange-soft:#FFF3E8;
+  --orange-border:#FFD7BA;
+  --bg:#F5F6F8;
+  --card:#FFFFFF;
   --ink:#191919;
-  --muted:#69717d;
-  --line:#e7e9ee;
-  --green:#087a43;
-  --shadow:0 8px 28px rgba(20,20,20,.055);
+  --muted:#646C78;
+  --line:#E6E8EE;
+  --green:#087A43;
+  --green-soft:#EEF9F2;
+  --red:#D92D20;
+  --red-soft:#FEF3F2;
+  --shadow-sm:0 2px 8px rgba(25,25,25,.04);
+  --shadow:0 10px 30px rgba(25,25,25,.06);
+  --shadow-lg:0 20px 50px rgba(25,25,25,.12);
   --radius:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{
   font-family:Inter,"Noto Sans Bengali",sans-serif;
-  color:var(--ink);background:var(--bg);
-  min-height:100vh;overflow-x:clip;padding-bottom:85px;
+  color:var(--ink);
+  background:var(--bg);
+  min-height:100vh;
+  overflow-x:clip;
+  padding-bottom:88px;
+  -webkit-font-smoothing:antialiased;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 img{display:block;max-width:100%}
 a{color:inherit}
 .hidden{display:none!important}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-  outline:3px solid #ff6a0060;outline-offset:3px
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid rgba(255,106,0,.38);
+  outline-offset:2px;
 }
 .container{width:100%;max-width:1180px;margin:auto;padding-inline:16px}
+
+/* Headline Marquee */
+#headline-container{
+  background:linear-gradient(90deg,#FFF3E8 0%,#FFE6D1 50%,#FFF3E8 100%);
+  color:var(--orange-dark);
+  border-bottom:1px solid var(--orange-border);
+  padding:9px 0;
+  white-space:nowrap;
+  overflow:hidden;
+  font-weight:700;
+  font-size:.9rem;
+}
+.marquee{display:inline-block;animation:marquee 24s linear infinite;padding-left:100%}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+/* Sticky Header */
 header{
-  position:sticky;top:0;z-index:50;background:#ffffffed;
-  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
 }
 .header-inner{
   max-width:1180px;margin:auto;min-width:0;
   display:flex;align-items:center;justify-content:space-between;
   gap:12px;padding:12px 16px;
 }
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-logo{width:40px;height:40px;object-fit:contain;flex-shrink:0}
-.header-title{font-size:.94rem;font-weight:800;min-width:0;overflow-wrap:anywhere}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-logo{
+  width:40px;height:40px;object-fit:contain;flex-shrink:0;
+  border-radius:10px;background:#fff;border:1px solid var(--line);padding:3px;
+}
+.brand-meta{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--orange-dark);text-transform:uppercase}
+.header-title{
+  font-size:.94rem;font-weight:700;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw;
+}
+
+/* Buttons */
 .btn{
-  border:0;border-radius:12px;background:var(--orange);color:white;
-  font-weight:800;padding:13px 17px;box-shadow:0 5px 16px #ff6a0028;
-  transition:background .2s,transform .2s;max-width:100%;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:12px;
+  background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);
+  color:#fff;font-weight:700;padding:12px 18px;
+  box-shadow:0 6px 18px rgba(255,106,0,.24);
+  transition:transform .16s ease,box-shadow .2s ease,filter .2s ease;
+  max-width:100%;text-decoration:none;
 }
-.btn:hover{background:var(--orange-dark)}
+.btn:hover{filter:brightness(1.04);box-shadow:0 8px 22px rgba(223,89,0,.32)}
 .btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.6;cursor:wait}
-.promo{
-  width:calc(100% - 24px);max-width:981px;aspect-ratio:981/363;
-  margin:14px auto;border-radius:16px;overflow:hidden;background:#fff;
-  box-shadow:var(--shadow);position:relative;
+.btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.btn-secondary{
+  background:#F2F4F7;color:var(--ink);box-shadow:none;border:1px solid var(--line);
 }
-.slides{display:flex;width:300%;height:100%;transition:transform .4s ease}
-.slide{display:block;flex:0 0 33.333333%;width:33.333333%;height:100%;min-width:0}
-.slide img{width:100%;height:100%;object-fit:cover}
-.dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
-.dot{width:9px;height:9px;border:1px solid #777;border-radius:50%;background:#ffffffcc;padding:0}
-.dot.active{background:var(--orange);border-color:var(--orange)}
-#headline-container{
-  background:var(--soft);color:var(--orange-dark);padding:10px 0;
-  white-space:nowrap;overflow:hidden;font-weight:700;
+.btn-secondary:hover{background:#E8EBF0;box-shadow:none}
+.primary-wide{width:100%;padding:15px 20px;font-size:1.02rem;border-radius:14px}
+
+/* Skeleton Loader & Error Screen */
+.skeleton-wrap{padding:24px 0 40px}
+.skeleton{
+  background:linear-gradient(90deg,#ECEEF2 25%,#F6F7F9 50%,#ECEEF2 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.3s infinite linear;
+  border-radius:14px;
 }
-.marquee{display:inline-block;animation:marquee 25s linear infinite}
-@keyframes marquee{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-hero{height:34px;width:min(360px,80%);margin:12px auto 26px}
+.sk-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:850px){.sk-grid{grid-template-columns:1.05fr .95fr}}
+.sk-img{aspect-ratio:1/1;width:100%;border-radius:var(--radius)}
+.sk-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:16px}
+.sk-line{height:20px;width:100%}
+.sk-line.sm{width:45%;height:16px}
+.sk-line.lg{height:36px;width:65%}
+.sk-btn{height:52px;width:100%;margin-top:8px}
+
 .screen{
-  min-height:48vh;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;padding:30px 16px;gap:14px;
+  min-height:52vh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:34px 16px;gap:14px;
 }
-.spinner{
-  width:38px;height:38px;border:4px solid var(--line);
-  border-top-color:var(--orange);border-radius:50%;
-  animation:spin .8s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
 .error-card{
-  width:100%;max-width:420px;padding:28px;background:#fff;
+  width:100%;max-width:430px;padding:32px 26px;background:var(--card);
   border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
 }
-.error-card h2{margin-bottom:10px}
-.error-card p{color:var(--muted);line-height:1.8;margin-bottom:18px}
-.product-wrap{padding:20px 0 35px;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.hero{text-align:center;padding:12px 0 25px}
+.error-icon{
+  width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+  background:var(--orange-soft);color:var(--orange-dark);
+  display:grid;place-items:center;font-size:26px;font-weight:800;
+}
+.error-card h2{margin-bottom:8px;font-size:1.3rem}
+.error-card p{color:var(--muted);line-height:1.75;margin-bottom:20px}
+
+.spinner{
+  width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .75s linear infinite;display:inline-block;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Product Section */
+.product-wrap{padding:18px 0 38px;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero{text-align:center;padding:8px 0 22px}
 .badge{
-  display:inline-flex;align-items:center;gap:6px;background:var(--soft);
-  color:var(--orange-dark);border:1px solid #ff6a0030;
-  border-radius:30px;padding:7px 13px;font-size:.75rem;font-weight:800;
-  margin-bottom:12px;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--orange-soft);color:var(--orange-dark);
+  border:1px solid var(--orange-border);
+  border-radius:999px;padding:6px 14px;font-size:.74rem;font-weight:800;
+  letter-spacing:.04em;margin-bottom:10px;
 }
 .hero h1{
-  font-size:clamp(1.2rem,4vw,2rem);line-height:1.55;
-  font-weight:800;overflow-wrap:anywhere;min-height:1.55em;
+  font-size:clamp(1.25rem,3.6vw,2.05rem);line-height:1.45;
+  font-weight:800;overflow-wrap:anywhere;min-height:1.45em;
+  max-width:820px;margin:auto;
 }
 #typed-text::after{
   content:"";display:inline-block;width:2px;height:1em;margin-left:5px;
-  vertical-align:-.12em;background:var(--orange);animation:typing-caret .8s steps(1) infinite;
+  vertical-align:-.12em;background:var(--orange);
+  animation:typing-caret .8s steps(1) infinite;
 }
 @keyframes typing-caret{50%{opacity:0}}
-.product-grid{
-  display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;
-}
+
+.product-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;width:100%}
 .product-grid>*{min-width:0;max-width:100%}
 @media(min-width:850px){
-  .product-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px;align-items:start}
+  .product-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
 }
+
+/* Gallery */
 .gallery{min-width:0;width:100%;display:flex;flex-direction:column;gap:12px}
+@media(min-width:850px){.gallery{position:sticky;top:82px}}
 .main-image{
   position:relative;width:100%;min-width:0;aspect-ratio:1/1;
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   box-shadow:var(--shadow);overflow:hidden;
   display:flex;align-items:center;justify-content:center;
+  touch-action:pan-y;
+}
+.main-image.loading::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#F2F3F6 25%,#FAFAFB 50%,#F2F3F6 75%);
+  background-size:200% 100%;animation:shimmer 1.2s infinite linear;
 }
 .main-image img{
   width:100%;height:100%;min-width:0;min-height:0;
-  object-fit:contain;padding:8px;cursor:zoom-in;
+  object-fit:contain;padding:10px;cursor:zoom-in;
+  transition:opacity .22s ease,transform .25s ease;
+  position:relative;z-index:1;
+}
+.main-image:hover img{transform:scale(1.015)}
+.gallery-counter{
+  position:absolute;bottom:12px;right:12px;z-index:2;
+  background:rgba(25,25,25,.72);color:#fff;
+  font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  backdrop-filter:blur(6px);
 }
 .gallery-btn{
   position:absolute;top:50%;transform:translateY(-50%);
   width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
-  background:#ffffffed;color:var(--ink);font-size:24px;z-index:2;
-  display:grid;place-items:center;
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:22px;z-index:2;
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);
+  transition:background .15s,transform .15s;
 }
-.gallery-btn.prev{left:10px}
-.gallery-btn.next{right:10px}
+.gallery-btn:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.gallery-btn.prev{left:12px}
+.gallery-btn.next{right:12px}
 .thumbs{
-  width:100%;min-width:0;display:flex;gap:9px;overflow-x:auto;
-  padding:2px 0 7px;overscroll-behavior-x:contain;
-  scrollbar-width:thin;
+  width:100%;min-width:0;display:flex;gap:10px;overflow-x:auto;
+  padding:2px 2px 6px;overscroll-behavior-x:contain;scrollbar-width:thin;
 }
 .thumbs img{
-  flex:0 0 76px;width:76px;height:76px;object-fit:cover;
+  flex:0 0 74px;width:74px;height:74px;object-fit:cover;
   border:2px solid var(--line);border-radius:12px;background:#fff;
-  opacity:.8;cursor:pointer;
+  opacity:.72;cursor:pointer;transition:opacity .18s,border-color .18s,transform .18s;
 }
-.thumbs img.active{border-color:var(--orange);opacity:1}
-.info,.editorial,.order-card{
+.thumbs img:hover{opacity:.95}
+.thumbs img.active{border-color:var(--orange);opacity:1;transform:translateY(-1px)}
+
+/* Product Info Card */
+.info,.order-card{
   background:var(--card);border:1px solid var(--line);
-  border-radius:var(--radius);padding:clamp(16px,3vw,27px);
+  border-radius:var(--radius);padding:clamp(18px,3vw,28px);
   box-shadow:var(--shadow);min-width:0;width:100%;
 }
-.info{display:flex;flex-direction:column;gap:19px}
-.product-title{font-size:clamp(1.25rem,4vw,1.9rem);line-height:1.55;overflow-wrap:anywhere}
-.price-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
-.current-price{font-size:clamp(1.6rem,6vw,2rem);font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere}
-.old-price{font-size:1rem;color:#9298a0;text-decoration:line-through}
-.discount{background:var(--soft);color:var(--orange-dark);border-radius:20px;padding:5px 9px;font-weight:800;font-size:.78rem}
+.info{display:flex;flex-direction:column;gap:18px}
+.product-title{font-size:clamp(1.25rem,3.6vw,1.8rem);line-height:1.45;font-weight:800;overflow-wrap:anywhere}
+.price-box{
+  background:#FAFBFD;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.current-price{font-size:clamp(1.65rem,5.5vw,2.1rem);font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere}
+.old-price{font-size:1.02rem;color:#8D95A0;text-decoration:line-through;font-weight:600}
+.discount{
+  background:var(--orange-soft);color:var(--orange-dark);border:1px solid var(--orange-border);
+  border-radius:999px;padding:4px 10px;font-weight:800;font-size:.78rem;
+}
+.variant-extra-note{
+  margin-top:6px;font-size:.82rem;color:var(--muted);font-weight:600;
+}
+
+/* Countdown & Free Delivery */
 .offer-countdown-banner{
-  background:linear-gradient(135deg,#fff6ee 0%,#ffeada 100%);
+  background:linear-gradient(135deg,#FFF7F0 0%,#FFEBD9 100%);
   border:1.5px solid var(--orange);
-  border-radius:14px;
-  padding:12px 14px;
-  text-align:center;
-  box-shadow:0 4px 14px rgba(255,106,0,.1);
+  border-radius:14px;padding:12px 14px;text-align:center;
 }
 .countdown-title{
-  font-size:.92rem;
-  font-weight:800;
-  color:var(--orange-dark);
-  margin-bottom:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
+  font-size:.9rem;font-weight:800;color:var(--orange-dark);
+  margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;
 }
-.countdown-boxes{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-}
+.countdown-boxes{display:flex;align-items:center;justify-content:center;gap:6px}
 .countdown-box{
-  min-width:52px;
-  background:#fff;
-  border:1px solid #ffd8bc;
-  border-radius:10px;
-  padding:6px 4px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  box-shadow:0 2px 5px rgba(0,0,0,.04);
+  min-width:52px;background:#fff;border:1px solid var(--orange-border);
+  border-radius:10px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;
+  box-shadow:var(--shadow-sm);
 }
 .countdown-box span:first-child{
-  font-size:1.22rem;
-  font-weight:800;
-  color:var(--orange-dark);
-  line-height:1.1;
-  font-family:monospace,Inter,sans-serif;
+  font-size:1.2rem;font-weight:800;color:var(--orange-dark);line-height:1.1;font-variant-numeric:tabular-nums;
 }
-.cd-label{
-  font-size:.7rem;
-  font-weight:700;
-  color:var(--muted);
-  margin-top:2px;
-}
-.countdown-sep{
-  font-size:1.15rem;
-  font-weight:800;
-  color:var(--orange-dark);
-  padding-bottom:12px;
-}
+.cd-label{font-size:.68rem;font-weight:700;color:var(--muted);margin-top:2px}
+.countdown-sep{font-size:1.1rem;font-weight:800;color:var(--orange-dark);padding-bottom:12px}
+
 .free-delivery-banner{
-  margin-top:12px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:linear-gradient(135deg,#fff8f2 0%,#eefaf2 100%);
-  border:1.5px solid #087a43;
-  border-radius:14px;
-  padding:12px 16px;
-  color:#087a43;
-  font-weight:800;
-  font-size:1rem;
-  box-shadow:0 4px 14px rgba(8,122,67,.08);
+  margin-top:10px;display:flex;align-items:center;gap:10px;
+  background:var(--green-soft);border:1.5px solid var(--green);
+  border-radius:12px;padding:10px 14px;color:var(--green);
+  font-weight:800;font-size:.92rem;
 }
-.free-delivery-banner .fd-icon{
-  font-size:1.45rem;
-  flex-shrink:0;
-  display:inline-block;
-  line-height:1;
-}
-.free-delivery-banner .fd-text{
-  line-height:1.4;
-  overflow-wrap:anywhere;
-}
+.free-delivery-banner .fd-icon{font-size:1.25rem;flex-shrink:0;line-height:1}
+
 .description{
-  color:var(--muted);line-height:1.9;white-space:pre-line;
+  color:#4A515B;line-height:1.85;white-space:pre-line;font-size:.96rem;
   overflow-wrap:anywhere;border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);padding:16px 0;
+  border-bottom:1px solid var(--line);padding:15px 0;
 }
-.variants{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* Variants */
+.variants{display:flex;flex-direction:column;gap:15px;min-width:0}
 .variant-group{min-width:0}
-.variant-title{font-weight:800;margin-bottom:9px}
+.variant-title{font-weight:800;font-size:.92rem;margin-bottom:8px;color:var(--ink)}
 .variant-options{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
 .variant-btn{
-  max-width:100%;padding:9px 12px;border-radius:10px;
-  background:#fff;border:1px solid var(--line);font-weight:600;
-  overflow-wrap:anywhere;
+  max-width:100%;padding:9px 14px;border-radius:10px;
+  background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.9rem;
+  overflow-wrap:anywhere;transition:all .16s ease;
 }
-.variant-btn.active{border-color:var(--orange);background:var(--soft);color:var(--orange-dark);font-weight:800}
+.variant-btn:hover{border-color:#FFC299;background:#FFFBF7}
+.variant-btn.active{
+  border-color:var(--orange);background:var(--orange-soft);
+  color:var(--orange-dark);font-weight:800;box-shadow:0 2px 8px rgba(255,106,0,.14);
+}
+
+/* Quantity Selector */
 .quantity-box{
   display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:12px;padding:14px;
-  border:1px solid var(--line);border-radius:14px;background:#fff;
-  min-width:0;
+  flex-wrap:wrap;gap:12px;padding:12px 16px;
+  border:1px solid var(--line);border-radius:14px;background:#FAFBFD;min-width:0;
 }
-.quantity-label{font-weight:800}
+.quantity-label{font-weight:800;font-size:.94rem}
 .quantity-control{
-  display:flex;align-items:center;border:1px solid var(--line);
+  display:inline-flex;align-items:center;border:1.5px solid var(--line);
   border-radius:11px;overflow:hidden;background:#fff;flex-shrink:0;
 }
 .quantity-control button{
-  width:40px;height:40px;border:0;background:#f7f7f7;
-  color:var(--orange-dark);font-size:22px;font-weight:800;
+  width:42px;height:40px;border:0;background:#F5F6F8;
+  color:var(--orange-dark);font-size:20px;font-weight:800;
+  transition:background .15s;
 }
+.quantity-control button:hover:not(:disabled){background:var(--orange-soft)}
 .quantity-control button:disabled{opacity:.35;cursor:not-allowed}
-.quantity-control output{min-width:42px;text-align:center;font-weight:800}
-.primary-wide{width:100%;padding:15px;font-size:1rem}
-.trust{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}
-@media(min-width:600px){.trust{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.quantity-control output{min-width:44px;text-align:center;font-weight:800;font-size:1rem}
+
+/* Trust Grid (4 items) */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(min-width:768px){.trust{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .trust-item{
-  display:flex;align-items:center;gap:10px;padding:15px;
-  background:#fff;border:1px solid var(--line);border-radius:14px;
-  font-size:.9rem;font-weight:700;min-width:0;overflow-wrap:anywhere;
+  display:flex;align-items:center;gap:11px;padding:15px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-sm);min-width:0;
 }
 .trust-icon{
-  width:32px;height:32px;border-radius:10px;background:var(--soft);
+  width:38px;height:38px;border-radius:11px;background:var(--orange-soft);
   color:var(--orange-dark);display:grid;place-items:center;flex-shrink:0;
 }
+.trust-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.trust-text strong{font-size:.88rem;font-weight:800;color:var(--ink)}
+.trust-text span{font-size:.76rem;color:var(--muted)}
+
+/* Order Form Section */
+.order-section{width:100%;max-width:820px;margin:28px auto 0;scroll-margin-top:84px}
+.order-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.order-head h2{font-size:clamp(1.2rem,3.6vw,1.5rem);line-height:1.45;font-weight:800}
+.order-head p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-top:5px}
+
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.form-grid>*{min-width:0}
+@media(min-width:640px){.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0;position:relative}
+.field label{font-size:.88rem;font-weight:800;line-height:1.5;color:var(--ink)}
+.control{
+  display:block;width:100%;min-width:0;max-width:100%;
+  border:1.5px solid #DCE0E8;border-radius:12px;padding:12px 14px;
+  background:#fff;outline:none;color:var(--ink);font-size:.95rem;
+  transition:border-color .16s,box-shadow .16s;
+}
+.control:focus{border-color:var(--orange);box-shadow:0 0 0 3.5px rgba(255,106,0,.14)}
+.control.is-invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,45,32,.12)}
+textarea.control{min-height:86px;resize:vertical}
+
+/* Searchable Custom Combobox */
+.combo-wrap{position:relative;width:100%}
+.combo-input-wrap{position:relative;display:flex;align-items:center}
+.combo-input{
+  padding-right:64px;cursor:text;
+}
+.combo-input:disabled{
+  background:#F4F5F8;color:#9EA5B0;cursor:not-allowed;
+}
+.combo-clear{
+  position:absolute;right:34px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:50%;border:0;
+  background:#ECEEF2;color:#555;font-size:14px;line-height:1;
+  display:none;place-items:center;
+}
+.combo-clear.visible{display:grid}
+.combo-arrow{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:#69717D;transition:transform .18s ease;
+  display:grid;place-items:center;
+}
+.combo-wrap.open .combo-arrow{transform:translateY(-50%) rotate(180deg);color:var(--orange-dark)}
+.combo-dropdown{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:90;
+  background:#fff;border:1.5px solid var(--orange-border);
+  border-radius:14px;box-shadow:var(--shadow-lg);
+  max-height:260px;overflow-y:auto;overscroll-behavior:contain;
+  padding:6px;display:none;
+}
+.combo-wrap.open .combo-dropdown{display:block;animation:fadeUp .14s ease}
+.combo-option{
+  width:100%;text-align:left;border:0;background:transparent;
+  padding:10px 12px;border-radius:10px;font-size:.93rem;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:background .12s;
+}
+.combo-option:hover,.combo-option.highlighted{background:var(--orange-soft);color:var(--orange-dark)}
+.combo-option.selected{background:var(--orange);color:#fff;font-weight:700}
+.combo-option small{font-size:.75rem;opacity:.75}
+.combo-empty{
+  padding:16px 12px;text-align:center;color:var(--muted);font-size:.88rem;
+}
+
+/* Order Summary */
+.summary{
+  display:flex;flex-direction:column;gap:11px;padding:18px;
+  border:1px solid var(--line);border-radius:16px;background:#F9FAFC;min-width:0;
+}
+.summary-row,.summary-total{display:flex;justify-content:space-between;gap:12px;min-width:0}
+.summary-row{color:var(--muted);font-size:.92rem;line-height:1.6}
+.summary-row span:first-child{min-width:0;overflow-wrap:anywhere}
+.summary-row span:last-child{color:var(--ink);font-weight:700;text-align:right;overflow-wrap:anywhere}
+.summary-total{
+  border-top:1.5px dashed #DCE0E8;padding-top:13px;margin-top:2px;
+  font-size:1.08rem;font-weight:800;line-height:1.5;
+}
+.summary-total span:last-child{color:var(--orange-dark);text-align:right;font-size:1.18rem}
+
+/* Contact Support */
 .contact-support{
-  max-width:800px;margin:28px auto 0;padding:clamp(18px,3vw,26px);
-  background:linear-gradient(145deg,#fff 0%,#fff8f2 100%);
-  border:1px solid #ffe0ca;border-radius:22px;box-shadow:0 12px 32px rgba(30,30,30,.06);
+  max-width:820px;margin:26px auto 0;padding:clamp(18px,3vw,26px);
+  background:linear-gradient(145deg,#fff 0%,#FFF8F2 100%);
+  border:1px solid var(--orange-border);border-radius:var(--radius);box-shadow:var(--shadow);
 }
 .contact-support-head{text-align:center;margin-bottom:18px}
-.contact-support-kicker{display:inline-block;color:var(--orange-dark);font-size:.7rem;font-weight:800;letter-spacing:1.4px;margin-bottom:7px}
-.contact-support-head h2{font-size:clamp(1.15rem,4vw,1.45rem);font-weight:800}
-.contact-support-head p{margin-top:7px;color:var(--muted);font-size:.88rem;line-height:1.8}
+.contact-support-kicker{display:inline-block;color:var(--orange-dark);font-size:.72rem;font-weight:800;letter-spacing:1.4px;margin-bottom:6px}
+.contact-support-head h2{font-size:clamp(1.15rem,4vw,1.4rem);font-weight:800}
+.contact-support-head p{margin-top:6px;color:var(--muted);font-size:.88rem;line-height:1.7}
 .contact{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media(min-width:500px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .contact a{
   display:flex;align-items:center;justify-content:center;gap:9px;
-  text-decoration:none;text-align:center;padding:15px 14px;border-radius:13px;
+  text-decoration:none;text-align:center;padding:14px;border-radius:13px;
   border:1px solid var(--line);background:#fff;font-weight:800;overflow-wrap:anywhere;
-  transition:transform .2s,box-shadow .2s,border-color .2s;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
 }
-.contact a:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0000000c;border-color:#ffc49d}
-.contact a.wa{background:#087a43;color:#fff;border-color:#087a43}
-.order-section{width:100%;max-width:800px;margin:30px auto 0;scroll-margin-top:85px}
-.order-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
-.order-head h2{font-size:clamp(1.15rem,4vw,1.4rem);line-height:1.6}
-.order-head p{color:var(--muted);font-size:.9rem;line-height:1.8;margin-top:6px}
-.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
-.form-grid>*{min-width:0}
-@media(min-width:620px){
-  .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-.field{display:flex;flex-direction:column;gap:7px;min-width:0}
-.field label{font-size:.88rem;font-weight:800;line-height:1.6}
-.control{
-  display:block;width:100%;min-width:0;max-width:100%;
-  border:1px solid #dfe2e8;border-radius:11px;padding:13px;
-  background:#fff;outline:none;color:var(--ink);
-}
-.control:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff6a001c}
-select.control{
-  cursor:pointer;
-  appearance:none;
-  -webkit-appearance:none;
-  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath fill='%2369717d' d='M7 9L0 1.5 1.5 0 7 5.8 12.5 0 14 1.5z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;
-  background-position:right 14px center;
-  background-size:11px;
-  padding-right:36px;
-}
-select.control:disabled{
-  background-color:#f4f5f8;
-  color:#9ea5b0;
-  cursor:not-allowed;
-}
-textarea.control{min-height:90px;resize:vertical}
-.summary{
-  display:flex;flex-direction:column;gap:12px;padding:16px;
-  border:1px solid var(--line);border-radius:14px;background:#f8f9fb;
-  min-width:0;
-}
-.summary-row,.summary-total{display:flex;justify-content:space-between;gap:12px;min-width:0}
-.summary-row{color:var(--muted);font-size:.9rem;line-height:1.7}
-.summary-row span:first-child{min-width:0;overflow-wrap:anywhere}
-.summary-row span:last-child{color:var(--ink);font-weight:700;text-align:right;overflow-wrap:anywhere}
-.summary-total{border-top:1px solid var(--line);padding-top:13px;font-size:1.03rem;font-weight:800;line-height:1.7}
-.summary-total span:last-child{color:var(--orange-dark);text-align:right;overflow-wrap:anywhere}
+.contact a:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#FFC49D}
+.contact a.wa{background:var(--green);color:#fff;border-color:var(--green)}
+
+/* Sticky Mobile CTA */
 .sticky-cta{
   position:fixed;bottom:0;left:0;right:0;z-index:60;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:11px 16px calc(11px + env(safe-area-inset-bottom));
-  background:#ffffffed;backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);box-shadow:0 -5px 24px #0000000b;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.06);
 }
-.sticky-price{font-size:1.15rem;font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere;min-width:0}
+.sticky-price-wrap{display:flex;flex-direction:column;min-width:0}
+.sticky-label{font-size:.7rem;color:var(--muted);font-weight:700}
+.sticky-price{font-size:1.18rem;font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere}
 @media(min-width:992px){body{padding-bottom:0}.sticky-cta{display:none!important}}
-footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:28px 16px}
-.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin-bottom:18px}
+
+/* Footer */
+footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:28px 16px}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;margin-bottom:16px}
 .footer-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.88rem}
-.watermark{display:flex;justify-content:center;align-items:center;gap:7px;margin-bottom:12px;font-size:.8rem}
+.footer-nav a:hover{text-decoration:underline}
+.watermark{display:flex;justify-content:center;align-items:center;gap:7px;margin-bottom:10px;font-size:.8rem}
 .watermark img{width:120px;height:26px;object-fit:contain}
-.copyright{font-size:.78rem;color:#ffffffdf}
+.copyright{font-size:.78rem;color:rgba(255,255,255,.88)}
+
+/* Toast Notifications */
+.toast-container{
+  position:fixed;top:76px;right:16px;left:16px;z-index:1200;
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+}
+@media(min-width:600px){.toast-container{left:auto;align-items:flex-end}}
+.toast{
+  pointer-events:auto;max-width:420px;width:100%;
+  background:#191919;color:#fff;padding:13px 16px;border-radius:14px;
+  font-size:.9rem;font-weight:600;line-height:1.5;
+  box-shadow:var(--shadow-lg);display:flex;align-items:flex-start;gap:10px;
+  animation:toastIn .22s ease;
+}
+.toast.error{background:#B42318}
+.toast.success{background:#087A43}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Success Modal */
 .success-modal{
   position:fixed;inset:0;z-index:1000;display:flex;align-items:center;
-  justify-content:center;padding:16px;background:#000b;
-  opacity:0;visibility:hidden;pointer-events:none;transition:.2s;
+  justify-content:center;padding:16px;background:rgba(15,18,24,.68);
+  backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;pointer-events:none;transition:.22s ease;
 }
 .success-modal.active{opacity:1;visibility:visible;pointer-events:auto}
 .success-card{
-  width:min(430px,100%);max-height:90dvh;overflow:auto;background:#fff;
-  border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 20px 60px #0003;
+  width:min(440px,100%);max-height:90dvh;overflow:auto;background:#fff;
+  border-radius:24px;padding:30px 24px;text-align:center;box-shadow:var(--shadow-lg);
+  transform:scale(.95);transition:transform .22s ease;
 }
+.success-modal.active .success-card{transform:scale(1)}
 .success-icon{
-  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
-  background:var(--soft);border:2px solid var(--orange);
-  color:var(--orange-dark);font-size:32px;font-weight:800;margin:0 auto 16px;
+  width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green-soft);border:2px solid var(--green);
+  color:var(--green);font-size:32px;font-weight:800;margin:0 auto 16px;
 }
-.success-card h2{font-size:1.35rem;margin-bottom:10px}
-.success-card p{color:var(--muted);line-height:1.8;margin-bottom:12px}
-.countdown{
-  width:42px;height:42px;border-radius:50%;background:var(--orange);
-  color:white;display:grid;place-items:center;font-weight:800;margin:12px auto;
+.success-card h2{font-size:1.38rem;margin-bottom:8px;font-weight:800}
+.success-card p{color:var(--muted);line-height:1.75;margin-bottom:12px;font-size:.94rem}
+.order-id-pill{
+  display:inline-block;background:#F4F5F8;border:1px solid var(--line);
+  border-radius:10px;padding:7px 14px;font-size:.82rem;font-weight:700;
+  color:var(--ink);margin-bottom:16px;font-family:monospace;
 }
+.success-actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+
+/* Lightbox */
 .lightbox{
-  position:fixed;inset:0;background:#000e;z-index:1100;
+  position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1100;
   display:flex;align-items:center;justify-content:center;padding:18px;
 }
-.lightbox img{max-width:100%;max-height:85dvh;object-fit:contain}
-.lightbox-close{position:absolute;top:12px;right:16px;color:#fff;background:none;border:0;font-size:34px}
+.lightbox img{max-width:100%;max-height:86dvh;object-fit:contain;border-radius:10px}
+.lightbox-close{
+  position:absolute;top:14px;right:18px;color:#fff;
+  background:rgba(255,255,255,.15);border:0;width:42px;height:42px;border-radius:50%;
+  font-size:26px;display:grid;place-items:center;
+}
+
 @media(max-width:360px){
   .container{padding-inline:10px}
   .header-inner{padding-inline:10px}
-  .header-title{font-size:.82rem}
-  .header-inner>.btn{padding:11px 12px;font-size:.84rem}
   .info,.order-card{padding:14px}
-  .quantity-box{padding:11px}
-  .quantity-control button{width:35px}
-  .thumbs img{flex-basis:64px;width:64px;height:64px}
-  .sticky-cta{padding-inline:10px}
+  .thumbs img{flex-basis:62px;width:62px;height:62px}
   .countdown-box{min-width:44px;padding:4px 2px}
-  .countdown-box span:first-child{font-size:1.1rem}
-  .cd-label{font-size:0.65rem}
-  .free-delivery-banner{font-size:0.88rem;padding:9px 12px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -420,24 +548,7 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
 
 <body>
 
-<section class="promo" id="promoSliderContainer" aria-label="Promotional banners">
-  <div class="slides" id="promoSlidesWrapper">
-    <div class="slide">
-      <img src="https://i.ibb.co.com/9H5DKbqr/file-00000000a37c8208981ba4aea20acf68.png" alt="GHOTI MARKET">
-    </div>
-    <a class="slide" href="https://www.ghotimarket.com/all-product">
-      <img src="https://i.ibb.co.com/hFh1CWgN/file-000000003f0482089099e6f283a3ab4b.png" alt="সব পণ্য দেখুন">
-    </a>
-    <a class="slide" href="https://www.ghotimarket.com/categories">
-      <img src="https://i.ibb.co.com/ZRxPpDmF/file-00000000bf4c8208bf7307562980ab87.png" alt="পণ্যের ক্যাটাগরি">
-    </a>
-  </div>
-  <div class="dots" id="sliderDots">
-    <button class="dot active" data-index="0" aria-label="Banner 1"></button>
-    <button class="dot" data-index="1" aria-label="Banner 2"></button>
-    <button class="dot" data-index="2" aria-label="Banner 3"></button>
-  </div>
-</section>
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
 <div id="headline-container" class="hidden">
   <div id="headline-text" class="marquee"></div>
@@ -446,27 +557,44 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img class="brand-logo" src="https://www.ghotimarket.com/logo.png" alt="Ghoti Market">
-      <span id="header-product-title" class="header-title">পণ্য লোড হচ্ছে...</span>
+      <img class="brand-logo" src="https://www.ghotimarket.com/logo.png" alt="GHOTI MARKET" width="40" height="40">
+      <div class="brand-meta">
+        <span class="brand-name">GHOTI MARKET</span>
+        <span id="header-product-title" class="header-title">পণ্য লোড হচ্ছে...</span>
+      </div>
     </div>
     <button id="header-order-btn" class="btn" type="button">অর্ডার করুন</button>
   </div>
 </header>
 
 <main class="container">
-  <section id="loading-screen" class="screen">
-    <div class="spinner"></div>
-    <p>প্রোডাক্ট লোড হচ্ছে...</p>
-  </section>
-
-  <section id="message-screen" class="screen hidden">
-    <div class="error-card">
-      <h2 id="error-title">পণ্যটি খুঁজে পাওয়া যায়নি</h2>
-      <p id="error-desc">এই পণ্যটি বর্তমানে উপলভ্য নয়।</p>
-      <a class="btn" href="https://www.ghotimarket.com" style="display:inline-block;text-decoration:none">মূল ওয়েবসাইটে ফিরে যান</a>
+  <!-- Premium Skeleton Loading Screen -->
+  <section id="loading-screen" class="skeleton-wrap" aria-label="পণ্য লোড হচ্ছে">
+    <div class="skeleton sk-hero"></div>
+    <div class="sk-grid">
+      <div class="skeleton sk-img"></div>
+      <div class="sk-card">
+        <div class="skeleton sk-line lg"></div>
+        <div class="skeleton sk-line sm"></div>
+        <div class="skeleton sk-line"></div>
+        <div class="skeleton sk-line"></div>
+        <div class="skeleton sk-line sm"></div>
+        <div class="skeleton sk-btn"></div>
+      </div>
     </div>
   </section>
 
+  <!-- Error Screen -->
+  <section id="message-screen" class="screen hidden">
+    <div class="error-card">
+      <div class="error-icon">!</div>
+      <h2 id="error-title">পণ্যটি খুঁজে পাওয়া যায়নি</h2>
+      <p id="error-desc">এই পণ্যটি বর্তমানে উপলভ্য নয়।</p>
+      <a class="btn" href="https://www.ghotimarket.com">মূল ওয়েবসাইটে ফিরে যান</a>
+    </div>
+  </section>
+
+  <!-- Product Landing Content -->
   <section id="product-section" class="product-wrap hidden">
     <div class="hero">
       <span class="badge">★ PREMIUM PRODUCT</span>
@@ -474,15 +602,18 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
     </div>
 
     <div class="product-grid">
+      <!-- Image Gallery -->
       <div class="gallery">
-        <div class="main-image" id="main-gallery-box">
+        <div class="main-image loading" id="main-gallery-box">
           <img id="main-product-image" src="" alt="পণ্যের ছবি">
           <button id="prev-img" class="gallery-btn prev hidden" type="button" aria-label="আগের ছবি">‹</button>
           <button id="next-img" class="gallery-btn next hidden" type="button" aria-label="পরের ছবি">›</button>
+          <span id="gallery-counter" class="gallery-counter hidden">1 / 1</span>
         </div>
         <div id="thumbnail-container" class="thumbs"></div>
       </div>
 
+      <!-- Product Details & Action -->
       <div class="info">
         <div id="offer-countdown-banner" class="offer-countdown-banner hidden">
           <div class="countdown-title">⚡ এই প্রোডাক্টের অফার শেষ হবে</div>
@@ -499,12 +630,15 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
 
         <div>
           <h2 id="product-name" class="product-title"></h2>
+        </div>
+
+        <div class="price-box">
           <div class="price-row">
             <span id="current-price" class="current-price">৳ 0</span>
             <span id="old-price" class="old-price hidden"></span>
             <span id="discount-badge" class="discount hidden"></span>
           </div>
-
+          <div id="variant-extra-note" class="variant-extra-note hidden"></div>
           <div id="free-delivery-banner" class="free-delivery-banner hidden">
             <span class="fd-icon">🚚</span>
             <span class="fd-text">এই প্রোডাক্ট ফ্রিতেই ডেলিভারি নিতে পারবেন!</span>
@@ -528,12 +662,27 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
       </div>
     </div>
 
-    <div class="trust">
-      <div class="trust-item"><span class="trust-icon">✓</span><span>সহজ অর্ডার প্রক্রিয়া</span></div>
-      <div class="trust-item"><span class="trust-icon">⚡</span><span>দ্রুত যোগাযোগ ও সাপোর্ট</span></div>
-      <div class="trust-item"><span class="trust-icon">✓</span><span>ক্যাশ অন ডেলিভারি</span></div>
+    <!-- Trust Section -->
+    <div class="trust" aria-label="আমাদের সেবাসমূহ">
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">💵</span>
+        <div class="trust-text"><strong>ক্যাশ অন ডেলিভারি</strong><span>পণ্য হাতে পেয়ে মূল্য পরিশোধ</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">🎧</span>
+        <div class="trust-text"><strong>কাস্টমার সাপোর্ট</strong><span>দ্রুত যোগাযোগ ও সহায়তা</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">✓</span>
+        <div class="trust-text"><strong>সহজ অর্ডার প্রক্রিয়া</strong><span>মাত্র কয়েকটি ধাপে অর্ডার</span></div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon" aria-hidden="true">🔒</span>
+        <div class="trust-text"><strong>নিরাপদ কেনাকাটা</strong><span>আপনার তথ্য সম্পূর্ণ সুরক্ষিত</span></div>
+      </div>
     </div>
 
+    <!-- Order Form -->
     <section class="order-section" id="order-form-section">
       <div class="order-card">
         <div class="order-head">
@@ -541,7 +690,7 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
           <p>সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন। অর্ডার নিশ্চিত করতে আপনার সঙ্গে যোগাযোগ করা হতে পারে।</p>
         </div>
 
-        <form id="checkout-form" class="form-grid">
+        <form id="checkout-form" class="form-grid" novalidate>
           <div class="form-grid two-col">
             <div class="field">
               <label for="cust-name">আপনার নাম *</label>
@@ -553,29 +702,58 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
             </div>
           </div>
 
-          <!-- ===== MODIFIED ADDRESS SECTION: জেলা -> উপজেলা, বিভাগ হিডেন ===== -->
+          <!-- Searchable Address Selector: জেলা -> উপজেলা (বিভাগ Hidden ও Auto) -->
           <div class="form-grid two-col">
             <div class="field">
-              <label for="cust-jela">জেলা *</label>
-              <select class="control" id="cust-jela" required>
-                <option value="">জেলা নির্বাচন করুন</option>
-              </select>
+              <label for="cust-jela-search">জেলা *</label>
+              <div class="combo-wrap" id="jela-combo">
+                <div class="combo-input-wrap">
+                  <input
+                    type="text"
+                    id="cust-jela-search"
+                    class="control combo-input"
+                    placeholder="জেলা খুঁজুন বা নির্বাচন করুন (যেমন: ঢাকা / Dhaka)"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="jela-listbox"
+                  >
+                  <button type="button" id="jela-clear" class="combo-clear" aria-label="জেলা মুছুন">×</button>
+                  <span class="combo-arrow" aria-hidden="true">▾</span>
+                </div>
+                <div id="jela-listbox" class="combo-dropdown" role="listbox" aria-label="জেলার তালিকা"></div>
+              </div>
+              <input type="hidden" id="cust-jela" required>
             </div>
+
             <div class="field">
-              <label for="cust-thana">থানা / উপজেলা *</label>
-              <select class="control" id="cust-thana" required disabled>
-                <option value="">উপজেলা নির্বাচন করুন</option>
-              </select>
+              <label for="cust-thana-search">থানা / উপজেলা *</label>
+              <div class="combo-wrap" id="thana-combo">
+                <div class="combo-input-wrap">
+                  <input
+                    type="text"
+                    id="cust-thana-search"
+                    class="control combo-input"
+                    placeholder="প্রথমে জেলা নির্বাচন করুন"
+                    autocomplete="off"
+                    disabled
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="thana-listbox"
+                  >
+                  <button type="button" id="thana-clear" class="combo-clear" aria-label="উপজেলা মুছুন">×</button>
+                  <span class="combo-arrow" aria-hidden="true">▾</span>
+                </div>
+                <div id="thana-listbox" class="combo-dropdown" role="listbox" aria-label="উপজেলার তালিকা"></div>
+              </div>
+              <input type="hidden" id="cust-thana" required>
             </div>
           </div>
 
-          <!-- বিভাগ হিডেন থাকবে, অটো সিলেক্ট হবে -->
-          <div class="field hidden">
-            <label for="cust-vibag">বিভাগ (Auto)</label>
-            <select class="control" id="cust-vibag">
-              <option value="">বিভাগ</option>
-            </select>
-          </div>
+          <!-- বিভাগ Hidden থাকবে, জেলা সিলেক্ট হলে অটো সেট হবে -->
+          <input type="hidden" id="cust-vibag">
 
           <div class="field">
             <label for="cust-address">সম্পূর্ণ ঠিকানা (ঐচ্ছিক)</label>
@@ -607,16 +785,17 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
 
           <button type="submit" id="submit-order-btn" class="btn primary-wide">
             <span id="btn-text">অর্ডার কনফার্ম করুন</span>
-            <span id="btn-spinner" class="spinner hidden" style="width:18px;height:18px;border-width:2px;margin:0;display:inline-block;vertical-align:middle"></span>
+            <span id="btn-spinner" class="spinner hidden"></span>
           </button>
 
-          <p style="font-size:.78rem;color:var(--muted);line-height:1.8">
-            আপনার দেওয়া তথ্য অর্ডার প্রক্রিয়াকরণের জন্য ব্যবহার করা হবে।
+          <p style="font-size:.78rem;color:var(--muted);line-height:1.7">
+            আপনার দেওয়া তথ্য শুধুমাত্র অর্ডার প্রক্রিয়াকরণ ও ডেলিভারির জন্য ব্যবহার করা হবে।
           </p>
         </form>
       </div>
     </section>
 
+    <!-- Contact Support -->
     <section id="contact-support-section" class="contact-support hidden" aria-label="যোগাযোগ ও সহায়তা">
       <div class="contact-support-head">
         <span class="contact-support-kicker">CUSTOMER SUPPORT</span>
@@ -628,20 +807,27 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
   </section>
 </main>
 
+<!-- Mobile Sticky CTA -->
 <div id="sticky-mobile-cta" class="sticky-cta hidden">
-  <span id="sticky-price-text" class="sticky-price">৳ 0</span>
+  <div class="sticky-price-wrap">
+    <span class="sticky-label">সর্বমোট মূল্য</span>
+    <span id="sticky-price-text" class="sticky-price">৳ 0</span>
+  </div>
   <button id="sticky-order-btn" class="btn" type="button">অর্ডার করুন</button>
 </div>
 
-<div id="order-success-modal" class="success-modal" aria-hidden="true" role="dialog" aria-modal="true">
+<!-- Order Success Modal -->
+<div id="order-success-modal" class="success-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
   <div class="success-card">
     <div class="success-icon">✓</div>
-    <h2>অর্ডার সফল হয়েছে! 🎉</h2>
+    <h2 id="success-modal-title">অর্ডার সফল হয়েছে!</h2>
     <p>আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। ধন্যবাদ GHOTI MARKET-এর সঙ্গে থাকার জন্য।</p>
+    <div id="success-order-id" class="order-id-pill hidden"></div>
     <p>Ghoti Market অ্যাপ খুলতে নিচের বাটনে চাপ দিন।</p>
-    <div id="success-countdown" class="countdown hidden">3</div>
-    <a id="play-store-fallback" href="https://play.google.com/store/apps/details?id=com.ghotimarket.app" class="btn" style="display:inline-block;text-decoration:none">Ghoti Market অ্যাপ খুলুন</a>
-    <button id="success-close" class="btn" type="button" style="background:#555;margin:10px 5px 0">বন্ধ করুন</button>
+    <div class="success-actions">
+      <a id="play-store-fallback" href="https://play.google.com/store/apps/details?id=com.ghotimarket.app" class="btn primary-wide">Ghoti Market অ্যাপ খুলুন</a>
+      <button id="success-close" class="btn btn-secondary primary-wide" type="button">বন্ধ করুন</button>
+    </div>
   </div>
 </div>
 
@@ -668,10 +854,10 @@ footer{background:#d45800;color:#fff;text-align:center;margin-top:35px;padding:2
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="./location.js"></script>
 
 <script>
 "use strict";
+
 const firebaseConfig = {
   apiKey: "AIzaSyBUhNhYvuo_FTvZ5RZR6Gn-4hsUY21S0XE",
   authDomain: "ghotimarket.firebaseapp.com",
@@ -686,9 +872,9 @@ const firebaseConfig = {
 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 
 const db = firebase.firestore();
+const WORKER_NOTIFY_BASE = "https://order-notification.ghotimarket.com/orders";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ghotimarket.app";
 const MAX_QUANTITY = 99;
-
 const DEFAULT_INSIDE_DHAKA_CHARGE = 60;
 const DEFAULT_OUTSIDE_DHAKA_CHARGE = 120;
 
@@ -702,7 +888,9 @@ let currentDeliveryLocation = "";
 let successRedirectStarted = false;
 let isSubmitting = false;
 let countdownInterval = null;
+let heroTypingTimer = null;
 
+// সম্পূর্ণ বাংলাদেশ ঠিকানা ডেটাবেস (৮ বিভাগ, ৬৪ জেলা, সব উপজেলা)
 const DEFAULT_BD_ADDRESS_DATA = {
   "ঢাকা": {
     "ঢাকা": ["ধানমন্ডি", "মিরপুর", "গুলশান", "উত্তরা", "মোহাম্মদপুর", "সাভার", "ধামরাই", "কেরানীগঞ্জ", "নবাবগঞ্জ", "দোহার", "বাড্ডা", "খিলগাঁও", "মতিঝিল", "পল্টন", "তেজগাঁও", "যাত্রাবাড়ী", "কদমতলী", "ডেমরা", "রামপুরা", "শাহবাগ", "লালবাগ", "বংশাল", "কোতোয়ালী", "সূত্রাপুর", "পল্লবী", "কাফরুল", "রূপনগর", "ভাটারা", "বনানী", "খিলক্ষেত", "দারুস সালাম", "শাহ আলী", "সবুজবাগ", "কামরাঙ্গীরচর"],
@@ -763,7 +951,7 @@ const DEFAULT_BD_ADDRESS_DATA = {
     "ঝালকাঠি": ["ঝালকাঠি সদর", "নলছিটি", "রাজাপুর", "কাঁঠালিয়া"]
   },
   "সিলেট": {
-    "সিলেট": ["সিলেট সদর", "দক্ষিণ সুরমা", "গোলাপগঞ্জ", "বিয়ানীবাজার", "বিশ্বনাথ", "ফেঞ্চুগঞ্জ", "বালাগঞ্জ", "জৈন্তাপুর", "গোয়াইনঘাট", "কানাইঘাট", "কোম্পানীগঞ্জ", "জকiganj", "ওসমানীনগর"],
+    "সিলেট": ["সিলেট সদর", "দক্ষিণ সুরমা", "গোলাপগঞ্জ", "বিয়ানীবাজার", "বিশ্বনাথ", "ফেঞ্চুগঞ্জ", "বালাগঞ্জ", "জৈন্তাপুর", "গোয়াইনঘাট", "কানাইঘাট", "কোম্পানীগঞ্জ", "জকিগঞ্জ", "ওসমানীনগর"],
     "মৌলভীবাজার": ["মৌলভীবাজার সদর", "শ্রীমঙ্গল", "কমলগঞ্জ", "কুলাউড়া", "বড়লেখা", "রাজনগর", "জুড়ী"],
     "হবিগঞ্জ": ["হবিগঞ্জ সদর", "নবীগঞ্জ", "বাহুবল", "মাধবপুর", "চুনারুঘাট", "বানিয়াচং", "আজমিরীগঞ্জ", "লাখাই", "শায়েস্তাগঞ্জ"],
     "সুনামগঞ্জ": ["সুনামগঞ্জ সদর", "ছাতক", "জগন্নাথপুর", "দোয়ারাবাজার", "তাহিরপুর", "ধর্মপাশা", "জামালগঞ্জ", "শাল্লা", "দিরাই", "বিশ্বম্ভরপুর", "শান্তিগঞ্জ", "মধ্যনগর"]
@@ -786,10 +974,93 @@ const DEFAULT_BD_ADDRESS_DATA = {
   }
 };
 
+// ৬৪ জেলার নির্ভরযোগ্য ইংরেজি নাম (বাংলা + ইংরেজি সার্চের জন্য)
+const DISTRICT_EN_MAP = {
+  "ঢাকা":"dhaka","গাজীপুর":"gazipur","নারায়ণগঞ্জ":"narayanganj","নরসিংদী":"narsingdi",
+  "মানিকগঞ্জ":"manikganj","মুন্সীগঞ্জ":"munshiganj","টাঙ্গাইল":"tangail","কিশোরগঞ্জ":"kishoreganj",
+  "ফরিদপুর":"faridpur","মাদারীপুর":"madaripur","গোপালগঞ্জ":"gopalganj","রাজবাড়ী":"rajbari",
+  "শরীয়তপুর":"shariatpur","চট্টগ্রাম":"chattogram chittagong","কক্সবাজার":"coxs bazar cox's bazar",
+  "কুমিল্লা":"cumilla comilla","ফেনী":"feni","ব্রাহ্মণবাড়িয়া":"brahmanbaria",
+  "নোয়াখালী":"noakhali","চাঁদপুর":"chandpur","লক্ষ্মীপুর":"lakshmipur",
+  "রাঙ্গামাটি":"rangamati","বান্দরবান":"bandarban","খাগড়াছড়ি":"khagrachari",
+  "রাজশাহী":"rajshahi","বগুড়া":"bogura bogra","পাবনা":"pabna","সিরাজগঞ্জ":"sirajganj",
+  "নওগাঁ":"naogaon","নাটোর":"natore","চাঁপাইনবাবগঞ্জ":"chapainawabganj chapai nawabganj",
+  "জয়পুরহাট":"joypurhat","খুলনা":"khulna","যশোর":"jashore jessore",
+  "সাতক্ষীরা":"satkhira","ঝিনাইদহ":"jhenaidah","কুষ্টিয়া":"kushtia","বাগেরহাট":"bagerhat",
+  "মাগুরা":"magura","মেহেরপুর":"meherpur","নড়াইল":"narail","চুয়াডাঙ্গা":"chuadanga",
+  "বরিশাল":"barishal barisal","পটুয়াখালী":"patuakhali","ভোলা":"bhola",
+  "পিরোজপুর":"pirojpur","বরগুনা":"barguna","ঝালকাঠি":"jhalokati jhalakathi",
+  "সিলেট":"sylhet","মৌলভীবাজার":"moulvibazar","হবিগঞ্জ":"habiganj","সুনামগঞ্জ":"sunamganj",
+  "রংপুর":"rangpur","দিনাজপুর":"dinajpur","গাইবান্ধা":"gaibandha","কুড়িগ্রাম":"kurigram",
+  "নীলফামারী":"nilphamari","পঞ্চগড়":"panchagarh","লালমনিরহাট":"lalmonirhat","ঠাকুরগাঁও":"thakurgaon",
+  "ময়মনসিংহ":"mymensingh","জামালপুর":"jamalpur","নেত্রকোণা":"netrokona netrakona","শেরপুর":"sherpur"
+};
+
+// জনপ্রিয় থানা/উপজেলার ইংরেজি নাম + বাংলা ফোনেটিক রূপান্তর
+const UPAZILA_EN_OVERRIDES = {
+  "সদর":"sadar","ধানমন্ডি":"dhanmondi","মিরপুর":"mirpur","গুলশান":"gulshan",
+  "উত্তরা":"uttara","মোহাম্মদপুর":"mohammadpur","সাভার":"savar","ধামরাই":"dhamrai",
+  "কেরানীগঞ্জ":"keraniganj","নবাবগঞ্জ":"nawabganj","দোহার":"dohar","বাড্ডা":"badda",
+  "খিলগাঁও":"khilgaon","মতিঝিল":"motijheel","পল্টন":"paltan","তেজগাঁও":"tejgaon",
+  "যাত্রাবাড়ী":"jatrabari","কদমতলী":"kadamtali","ডেমরা":"demra","রামপুরা":"rampura",
+  "শাহবাগ":"shahbag","লালবাগ":"lalbagh","বংশাল":"bangshal","কোতোয়ালী":"kotwali",
+  "সূত্রাপুর":"sutrapur","পল্লবী":"pallabi","কাফরুল":"kafrul","রূপনগর":"rupnagar",
+  "ভাটারা":"vatara bhatara","বনানী":"banani","খিলক্ষেত":"khilkhet","সবুজবাগ":"sabujbagh",
+  "ছাতক":"chhatak chatak","জকিগঞ্জ":"zakiganj jokiganj","দক্ষিণ সুরমা":"dakshin surma south surma",
+  "শ্রীমঙ্গল":"sreemangal srimangal","কমলগঞ্জ":"kamalganj","কুলাউড়া":"kulaura",
+  "ঈশ্বরদী":"ishwardi","শাহজাদপুর":"shahjadpur","চকোরিয়া":"chakaria","টেকনাফ":"teknaf"
+};
+
+// বাংলা থেকে সহজ ফোনেটিক ইংরেজি তৈরি (যে কোনো উপজেলা ইংরেজিতে খুঁজতে)
+function bnToPhoneticEn(text) {
+  const map = {
+    "অ":"o","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri","এ":"e","ঐ":"oi","ও":"o","ঔ":"ou",
+    "া":"a","ি":"i","ী":"i","ু":"u","ূ":"u","ৃ":"ri","ে":"e","ৈ":"oi","ো":"o","ৌ":"ou",
+    "ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"ch","ছ":"chh","জ":"j","ঝ":"jh","ঞ":"n",
+    "ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th","দ":"d","ধ":"dh","ন":"n",
+    "প":"p","ফ":"f","ব":"b","ভ":"bh","ম":"m","য":"j","র":"r","ল":"l","শ":"sh","ষ":"sh",
+    "স":"s","হ":"h","ড়":"r","ঢ়":"rh","য়":"y","ৎ":"t","ং":"ng","ঃ":"h","ঁ":"","্":""
+  };
+  let out = "";
+  for (const ch of String(text || "")) {
+    out += map[ch] !== undefined ? map[ch] : ch;
+  }
+  return out.toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function getSearchKeywords(bnName, isDistrict) {
+  const parts = [bnName.toLowerCase(), bnToPhoneticEn(bnName)];
+  if (isDistrict && DISTRICT_EN_MAP[bnName]) {
+    parts.push(DISTRICT_EN_MAP[bnName]);
+  }
+  if (!isDistrict) {
+    Object.keys(UPAZILA_EN_OVERRIDES).forEach(key => {
+      if (bnName.includes(key)) parts.push(UPAZILA_EN_OVERRIDES[key]);
+    });
+  }
+  return parts.join(" ");
+}
+
 let activeAddressDatabase = DEFAULT_BD_ADDRESS_DATA;
-let districtToDivisionMap = {}; // জেলা -> বিভাগ ম্যাপ
+let districtToDivisionMap = {};
+let jelaCombobox = null;
+let thanaCombobox = null;
 
 const $ = id => document.getElementById(id);
+
+function showToast(message, type = "info") {
+  const container = $("toast-container");
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(-6px)";
+    toast.style.transition = "opacity .2s, transform .2s";
+    setTimeout(() => toast.remove(), 220);
+  }, 3600);
+}
 
 const money = value => {
   const number = Number(value);
@@ -813,21 +1084,17 @@ function isFreeDeliveryActive() {
 function parseDeliveryCharge(val, defaultVal) {
   if (val !== undefined && val !== null && val !== "") {
     const num = Number(val);
-    if (Number.isFinite(num) && num >= 0) {
-      return num;
-    }
+    if (Number.isFinite(num) && num >= 0) return num;
   }
   return defaultVal;
 }
 
 function getInsideDhakaCharge(product) {
-  if (!product) return DEFAULT_INSIDE_DHAKA_CHARGE;
-  return parseDeliveryCharge(product.inside_dhaka, DEFAULT_INSIDE_DHAKA_CHARGE);
+  return product ? parseDeliveryCharge(product.inside_dhaka, DEFAULT_INSIDE_DHAKA_CHARGE) : DEFAULT_INSIDE_DHAKA_CHARGE;
 }
 
 function getOutsideDhakaCharge(product) {
-  if (!product) return DEFAULT_OUTSIDE_DHAKA_CHARGE;
-  return parseDeliveryCharge(product.outside_dhaka, DEFAULT_OUTSIDE_DHAKA_CHARGE);
+  return product ? parseDeliveryCharge(product.outside_dhaka, DEFAULT_OUTSIDE_DHAKA_CHARGE) : DEFAULT_OUTSIDE_DHAKA_CHARGE;
 }
 
 function isDhakaText(str) {
@@ -846,7 +1113,7 @@ function extractProductSlug() {
   if (!first || first.includes("=")) return null;
   try {
     const candidate = decodeURIComponent(first).trim();
-    const tracking = new Set(["fbclid", "gclid", "dclid", "msclkid","utm_source", "utm_medium", "utm_campaign","utm_term", "utm_content", "ref", "source"]);
+    const tracking = new Set(["fbclid","gclid","dclid","msclkid","utm_source","utm_medium","utm_campaign","utm_term","utm_content","ref","source"]);
     if (!candidate || tracking.has(candidate.toLowerCase())) return null;
     return candidate;
   } catch {
@@ -854,11 +1121,301 @@ function extractProductSlug() {
   }
 }
 
+/* Searchable Combobox Controller */
+function createSearchableCombobox({ wrapId, inputId, hiddenId, listboxId, clearId, onSelect }) {
+  const wrap = $(wrapId);
+  const input = $(inputId);
+  const hidden = $(hiddenId);
+  const listbox = $(listboxId);
+  const clearBtn = $(clearId);
+
+  let items = [];
+  let filtered = [];
+  let highlightedIndex = -1;
+
+  function renderList(filterText = "") {
+    const q = filterText.trim().toLowerCase();
+    filtered = q ? items.filter(item => item.searchText.includes(q)) : items.slice();
+    listbox.replaceChildren();
+    highlightedIndex = filtered.length ? 0 : -1;
+
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "combo-empty";
+      empty.textContent = "কোনো ফলাফল পাওয়া যায়নি";
+      listbox.appendChild(empty);
+      return;
+    }
+
+    const currentVal = hidden.value;
+    filtered.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "combo-option";
+      btn.id = `${listboxId}-opt-${idx}`;
+      btn.setAttribute("role", "option");
+      const isSelected = item.value === currentVal;
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+      if (isSelected) btn.classList.add("selected");
+      if (idx === highlightedIndex) btn.classList.add("highlighted");
+
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = item.label;
+      btn.appendChild(labelSpan);
+
+      if (item.subLabel) {
+        const sub = document.createElement("small");
+        sub.textContent = item.subLabel;
+        btn.appendChild(sub);
+      }
+
+      btn.addEventListener("mousedown", e => {
+        e.preventDefault();
+        selectItem(item);
+      });
+      listbox.appendChild(btn);
+    });
+    updateActiveDescendant();
+  }
+
+  function updateActiveDescendant() {
+    const opts = listbox.querySelectorAll(".combo-option");
+    opts.forEach((el, i) => el.classList.toggle("highlighted", i === highlightedIndex));
+    if (highlightedIndex >= 0 && opts[highlightedIndex]) {
+      input.setAttribute("aria-activedescendant", opts[highlightedIndex].id);
+      opts[highlightedIndex].scrollIntoView({ block: "nearest" });
+    } else {
+      input.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function openDropdown() {
+    if (input.disabled) return;
+    wrap.classList.add("open");
+    input.setAttribute("aria-expanded", "true");
+    renderList(input.value === hidden.value ? "" : input.value);
+  }
+
+  function closeDropdown() {
+    wrap.classList.remove("open");
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    // বৈধ ভ্যালু না থাকলে ইনপুট রিসেট করা যাতে ভুল নাম না থাকে
+    if (hidden.value) {
+      input.value = hidden.value;
+    } else {
+      input.value = "";
+    }
+    updateClearBtn();
+  }
+
+  function selectItem(item) {
+    hidden.value = item.value;
+    input.value = item.label;
+    input.classList.remove("is-invalid");
+    updateClearBtn();
+    wrap.classList.remove("open");
+    input.setAttribute("aria-expanded", "false");
+    if (typeof onSelect === "function") onSelect(item.value);
+  }
+
+  function clearSelection(notify = true) {
+    hidden.value = "";
+    input.value = "";
+    updateClearBtn();
+    if (notify && typeof onSelect === "function") onSelect("");
+  }
+
+  function updateClearBtn() {
+    clearBtn.classList.toggle("visible", !input.disabled && Boolean(input.value || hidden.value));
+  }
+
+  input.addEventListener("focus", () => {
+    openDropdown();
+  });
+
+  input.addEventListener("input", () => {
+    if (!wrap.classList.contains("open")) {
+      wrap.classList.add("open");
+      input.setAttribute("aria-expanded", "true");
+    }
+    // ইউজার টাইপ করলে আগের সিলেকশন ক্লিয়ার হবে যতক্ষণ না নতুন valid অপশন বেছে নেয়
+    if (hidden.value && input.value.trim() !== hidden.value) {
+      hidden.value = "";
+      if (typeof onSelect === "function") onSelect("");
+    }
+    updateClearBtn();
+    renderList(input.value);
+  });
+
+  input.addEventListener("keydown", e => {
+    if (input.disabled) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!wrap.classList.contains("open")) {
+        openDropdown();
+      } else if (filtered.length) {
+        highlightedIndex = (highlightedIndex + 1) % filtered.length;
+        updateActiveDescendant();
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (wrap.classList.contains("open") && filtered.length) {
+        highlightedIndex = (highlightedIndex - 1 + filtered.length) % filtered.length;
+        updateActiveDescendant();
+      }
+    } else if (e.key === "Enter") {
+      if (wrap.classList.contains("open")) {
+        e.preventDefault();
+        if (highlightedIndex >= 0 && filtered[highlightedIndex]) {
+          selectItem(filtered[highlightedIndex]);
+        }
+      }
+    } else if (e.key === "Escape") {
+      closeDropdown();
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    clearSelection(true);
+    input.focus();
+    openDropdown();
+  });
+
+  document.addEventListener("click", e => {
+    if (!wrap.contains(e.target) && wrap.classList.contains("open")) {
+      closeDropdown();
+    }
+  });
+
+  return {
+    setItems(newItems) {
+      items = newItems;
+      renderList("");
+    },
+    setDisabled(disabled, placeholderText) {
+      input.disabled = disabled;
+      if (placeholderText) input.placeholder = placeholderText;
+      if (disabled) {
+        clearSelection(false);
+        wrap.classList.remove("open");
+      }
+      updateClearBtn();
+    },
+    clear(notify = true) {
+      clearSelection(notify);
+    },
+    getValue() {
+      return hidden.value.trim();
+    }
+  };
+}
+
+function buildDistrictToDivisionMap() {
+  districtToDivisionMap = {};
+  Object.keys(activeAddressDatabase).forEach(division => {
+    const districts = activeAddressDatabase[division];
+    if (districts && typeof districts === "object") {
+      Object.keys(districts).forEach(district => {
+        districtToDivisionMap[district] = division;
+      });
+    }
+  });
+}
+
+function initializeAddressSystem() {
+  activeAddressDatabase = DEFAULT_BD_ADDRESS_DATA;
+  buildDistrictToDivisionMap();
+
+  const allDistricts = Object.keys(districtToDivisionMap)
+    .sort((a, b) => a.localeCompare(b, "bn"))
+    .map(district => ({
+      value: district,
+      label: district,
+      subLabel: districtToDivisionMap[district],
+      searchText: getSearchKeywords(district, true)
+    }));
+
+  thanaCombobox = createSearchableCombobox({
+    wrapId: "thana-combo",
+    inputId: "cust-thana-search",
+    hiddenId: "cust-thana",
+    listboxId: "thana-listbox",
+    clearId: "thana-clear",
+    onSelect: () => {
+      updateDeliveryLocationAndCharge();
+    }
+  });
+
+  jelaCombobox = createSearchableCombobox({
+    wrapId: "jela-combo",
+    inputId: "cust-jela-search",
+    hiddenId: "cust-jela",
+    listboxId: "jela-listbox",
+    clearId: "jela-clear",
+    onSelect: selectedDistrict => {
+      const vibagInput = $("cust-vibag");
+      thanaCombobox.clear(false);
+
+      if (selectedDistrict && districtToDivisionMap[selectedDistrict]) {
+        const division = districtToDivisionMap[selectedDistrict];
+        vibagInput.value = division;
+        const upazilas = activeAddressDatabase[division][selectedDistrict] || [];
+        const upazilaItems = upazilas.map(thana => ({
+          value: thana,
+          label: thana,
+          searchText: getSearchKeywords(thana, false)
+        }));
+        thanaCombobox.setItems(upazilaItems);
+        thanaCombobox.setDisabled(false, "উপজেলা / থানা খুঁজুন বা নির্বাচন করুন");
+      } else {
+        vibagInput.value = "";
+        thanaCombobox.setItems([]);
+        thanaCombobox.setDisabled(true, "প্রথমে জেলা নির্বাচন করুন");
+      }
+      updateDeliveryLocationAndCharge();
+    }
+  });
+
+  jelaCombobox.setItems(allDistricts);
+  jelaCombobox.setDisabled(false, "জেলা খুঁজুন বা নির্বাচন করুন (যেমন: ঢাকা / Dhaka)");
+  thanaCombobox.setDisabled(true, "প্রথমে জেলা নির্বাচন করুন");
+}
+
+function updateDeliveryLocationAndCharge() {
+  const vibagVal = $("cust-vibag").value.trim();
+  const jelaVal = $("cust-jela").value.trim();
+  const isFree = isFreeDeliveryActive();
+
+  if (!jelaVal) {
+    currentDeliveryLocation = "";
+    currentDeliveryCharge = 0;
+  } else if (isDhakaText(vibagVal) && isDhakaText(jelaVal)) {
+    currentDeliveryLocation = "ঢাকার ভেতরে";
+    currentDeliveryCharge = isFree ? 0 : getInsideDhakaCharge(currentProductData);
+  } else {
+    currentDeliveryLocation = "ঢাকার বাইরে";
+    currentDeliveryCharge = isFree ? 0 : getOutsideDhakaCharge(currentProductData);
+  }
+  updatePricingDisplay();
+}
+
+function validateAddressHierarchy(vibag, jela, thana) {
+  if (!activeAddressDatabase[vibag]) return false;
+  if (!activeAddressDatabase[vibag][jela]) return false;
+  const upazilas = activeAddressDatabase[vibag][jela];
+  if (Array.isArray(upazilas) && upazilas.length > 0) {
+    return upazilas.includes(thana);
+  }
+  return true;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   $("footer-year").textContent = new Date().getFullYear();
   initializeAddressSystem();
-  setupBannerSlider();
   setupQuantityControls();
+  setupGallerySwipe();
+
   $("header-order-btn").addEventListener("click", scrollToOrder);
   $("scroll-to-order").addEventListener("click", scrollToOrder);
   $("sticky-order-btn").addEventListener("click", scrollToOrder);
@@ -877,194 +1434,23 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProduct();
 });
 
-// ===== নতুন অ্যাড্রেস সিস্টেম: জেলা প্রথমে, বিভাগ অটো =====
-function initializeAddressSystem() {
-  // বাইরের ফাইল আর লাগবে না, সরাসরি default data use করবো
-  activeAddressDatabase = DEFAULT_BD_ADDRESS_DATA;
-
-  buildDistrictToDivisionMap();
-  populateDistricts();
-  populateDivisionsHidden();
-
-  const vibagSelect = $("cust-vibag");
-  const jelaSelect = $("cust-jela");
-  const thanaSelect = $("cust-thana");
-
-  // জেলা অবশ্যই Enable থাকবে
-  jelaSelect.disabled = false;
-  thanaSelect.disabled = true;
-  thanaSelect.innerHTML = '<option value="">উপজেলা নির্বাচন করুন</option>';
-
-  jelaSelect.addEventListener("change", () => {
-    const selectedDistrict = jelaSelect.value.trim();
-    thanaSelect.innerHTML = '<option value="">উপজেলা নির্বাচন করুন</option>';
-    
-    if (selectedDistrict && districtToDivisionMap[selectedDistrict]) {
-      const division = districtToDivisionMap[selectedDistrict];
-      vibagSelect.value = division;
-
-      const upazilas = activeAddressDatabase[division][selectedDistrict];
-      if (Array.isArray(upazilas)) {
-        upazilas.forEach(thana => {
-          const opt = document.createElement("option");
-          opt.value = thana;
-          opt.textContent = thana;
-          thanaSelect.appendChild(opt);
-        });
-        thanaSelect.disabled = false; // জেলা সিলেক্ট করলেই থানা খুলবে
-      }
-    } else {
-      vibagSelect.value = "";
-      thanaSelect.disabled = true;
-    }
-    updateDeliveryLocationAndCharge();
-  });
-  }
-function buildDistrictToDivisionMap() {
-  districtToDivisionMap = {};
-  Object.keys(activeAddressDatabase).forEach(division => {
-    const districts = activeAddressDatabase[division];
-    if (typeof districts === "object") {
-      Object.keys(districts).forEach(district => {
-        districtToDivisionMap[district] = division;
-      });
-    }
-  });
-}
-
-function populateDistricts() {
-  const jelaSelect = $("cust-jela");
-  jelaSelect.innerHTML = '<option value="">জেলা নির্বাচন করুন</option>';
-  const allDistricts = Object.keys(districtToDivisionMap).sort((a,b)=>a.localeCompare(b,'bn'));
-  allDistricts.forEach(district => {
-    const opt = document.createElement("option");
-    opt.value = district;
-    opt.textContent = district;
-    jelaSelect.appendChild(opt);
-  });
-}
-
-function populateDivisionsHidden() {
-  const vibagSelect = $("cust-vibag");
-  vibagSelect.innerHTML = '<option value="">বিভাগ</option>';
-  Object.keys(activeAddressDatabase).forEach(division => {
-    const opt = document.createElement("option");
-    opt.value = division;
-    opt.textContent = division;
-    vibagSelect.appendChild(opt);
-  });
-}
-
-function getExternalAddressData() {
-  const candidates = [window.bangladeshAddress, window.addressData, window.divisions, window.bdAddress, window.bangladesh, window.geoData, window.addressList];
-  for (const item of candidates) {
-    if (item && typeof item === "object") {
-      const normalized = normalizeAddressDataStructure(item);
-      if (normalized) return normalized;
-    }
-  }
-  if (window.Address && typeof window.Address.getAll === "function") {
-    try { return normalizeAddressDataStructure(window.Address.getAll()); } catch {}
-  }
-  return null;
-}
-
-function normalizeAddressDataStructure(raw) {
-  if (!raw) return null;
-  if (Array.isArray(raw)) {
-    const result = {};
-    raw.forEach(div => {
-      const divName = div.name || div.division || div.bn_name;
-      if (!divName) return;
-      result[divName] = {};
-      const districts = div.districts || div.districtList || [];
-      if (Array.isArray(districts)) {
-        districts.forEach(dist => {
-          const distName = dist.name || dist.district || dist.bn_name;
-          if (!distName) return;
-          const upazilas = dist.upazilas || dist.thanas || dist.sub_districts || [];
-          result[divName][distName] = Array.isArray(upazilas) ? upazilas.map(u => (typeof u === "object" ? (u.bn_name || u.name || String(u)) : String(u))) : [];
-        });
-      }
-    });
-    return Object.keys(result).length ? result : null;
-  }
-  if (typeof raw === "object") return raw;
-  return null;
-}
-
-function populateDivisions() {
-  populateDivisionsHidden();
-}
-
-function updateDeliveryLocationAndCharge() {
-  const vibagVal = $("cust-vibag").value.trim();
-  const jelaVal = $("cust-jela").value.trim();
-  const isFree = isFreeDeliveryActive();
-
-  if (!jelaVal) {
-    currentDeliveryLocation = "";
-    currentDeliveryCharge = 0;
-  } else {
-    if (isDhakaText(vibagVal) && isDhakaText(jelaVal)) {
-      currentDeliveryLocation = "ঢাকার ভেতরে";
-      currentDeliveryCharge = isFree ? 0 : getInsideDhakaCharge(currentProductData);
-    } else {
-      currentDeliveryLocation = "ঢাকার বাইরে";
-      currentDeliveryCharge = isFree ? 0 : getOutsideDhakaCharge(currentProductData);
-    }
-  }
-  updatePricingDisplay();
-}
-
-function validateAddressHierarchy(vibag, jela, thana) {
-  if (!activeAddressDatabase[vibag]) return false;
-  if (!activeAddressDatabase[vibag][jela]) return false;
-  const upazilas = activeAddressDatabase[vibag][jela];
-  if (Array.isArray(upazilas) && upazilas.length > 0) {
-    return upazilas.includes(thana);
-  }
-  return true;
-}
-
-function setupBannerSlider() {
-  const wrapper = $("promoSlidesWrapper");
-  const dots = [...document.querySelectorAll(".dot")];
-  const container = $("promoSliderContainer");
-  let index = 0;
-  let timer = null;
-  let startX = 0;
-  function update(next) {
-    index = (next + 3) % 3;
-    wrapper.style.transform = `translateX(-${index * (100 / 3)}%)`;
-    dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
-  }
-  function start() {
-    clearInterval(timer);
-    timer = setInterval(() => update(index + 1), 4500);
-  }
-  dots.forEach(dot => {
-    dot.addEventListener("click", () => {
-      update(Number(dot.dataset.index));
-      start();
-    });
-  });
-  container.addEventListener("touchstart", event => { startX = event.changedTouches[0].screenX; }, { passive: true });
-  container.addEventListener("touchend", event => {
-    const delta = event.changedTouches[0].screenX - startX;
-    if (Math.abs(delta) > 50) { update(index + (delta < 0 ? 1 : -1)); start(); }
-  }, { passive: true });
-  start();
-}
-
 async function loadProduct() {
   const slug = extractProductSlug();
-  if (!slug) { showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "সঠিক প্রোডাক্ট লিংক দিয়ে আবার চেষ্টা করুন।"); return; }
+  if (!slug) {
+    showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "সঠিক প্রোডাক্ট লিংক দিয়ে আবার চেষ্টা করুন।");
+    return;
+  }
   try {
     const snapshot = await db.collection("landing_product").where("productSlug", "==", slug).limit(1).get();
-    if (snapshot.empty) { showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "এই পণ্যটি বর্তমানে উপলভ্য নয়।"); return; }
+    if (snapshot.empty) {
+      showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "এই পণ্যটি বর্তমানে উপলভ্য নয়।");
+      return;
+    }
     currentProductData = snapshot.docs[0].data();
-    if (currentProductData.active !== true) { showErrorScreen("পণ্যটি অনুপলব্ধ", "এই পণ্যটি বর্তমানে বিক্রির জন্য সক্রিয় নয়।"); return; }
+    if (currentProductData.active !== true) {
+      showErrorScreen("পণ্যটি অনুপলব্ধ", "এই পণ্যটি বর্তমানে বিক্রির জন্য সক্রিয় নয়।");
+      return;
+    }
     renderProductPage(currentProductData);
   } catch (error) {
     console.error("Firestore product load error:", error);
@@ -1078,21 +1464,15 @@ function showErrorScreen(title, description) {
   $("product-section").classList.add("hidden");
   $("headline-container").classList.add("hidden");
   $("sticky-mobile-cta").classList.add("hidden");
-  $("promoSliderContainer").classList.add("hidden");
   $("error-title").textContent = title;
   $("error-desc").textContent = description;
   $("message-screen").classList.remove("hidden");
 }
 
-let heroTypingTimer = null;
-
 function animateHeroTitle(productName) {
   const heading = $("typed-text");
   const fullText = `আপনার পছন্দের পণ্য ${String(productName || "Product").trim()}`;
-  if (heroTypingTimer) {
-    clearInterval(heroTypingTimer);
-    heroTypingTimer = null;
-  }
+  if (heroTypingTimer) { clearInterval(heroTypingTimer); heroTypingTimer = null; }
   heading.textContent = "";
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     heading.textContent = fullText;
@@ -1106,7 +1486,7 @@ function animateHeroTitle(productName) {
       clearInterval(heroTypingTimer);
       heroTypingTimer = null;
     }
-  }, 48);
+  }, 42);
 }
 
 function renderProductPage(product) {
@@ -1114,9 +1494,11 @@ function renderProductPage(product) {
   $("message-screen").classList.add("hidden");
   $("product-section").classList.remove("hidden");
   $("sticky-mobile-cta").classList.remove("hidden");
+
   const name = String(product.productName || "Product");
   const description = String(product.productDescription || "");
   const pageTitle = `${name} | GHOTI MARKET`;
+
   document.title = pageTitle;
   $("page-title").textContent = pageTitle;
   $("meta-description").content = description.slice(0, 300);
@@ -1124,16 +1506,41 @@ function renderProductPage(product) {
   $("og-desc").content = description.slice(0, 300);
   $("og-url").content = window.location.href;
   $("canonical-url").href = window.location.href;
-  productImages = Array.isArray(product.productImage) ? product.productImage.filter(url => typeof url === "string" && url.trim()) : [];
+
+  productImages = Array.isArray(product.productImage)
+    ? product.productImage.filter(url => typeof url === "string" && url.trim())
+    : [];
   if (productImages[0]) $("og-image").content = productImages[0];
-  const schema = {"@context":"https://schema.org","@type":"Product","name":name,"image":productImages.length ? productImages : ["https://www.ghotimarket.com/logo.png"],"description":description,"offers":{"@type":"Offer","priceCurrency":"BDT","price":String(safeNumber(product.price)),"availability":"https://schema.org/InStock","url":window.location.href}};
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": name,
+    "image": productImages.length ? productImages : ["https://www.ghotimarket.com/logo.png"],
+    "description": description,
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "BDT",
+      "price": String(safeNumber(product.price)),
+      "availability": "https://schema.org/InStock",
+      "url": window.location.href
+    }
+  };
   $("json-ld-container").textContent = JSON.stringify(schema);
+
   $("header-product-title").textContent = name;
   animateHeroTitle(name);
   $("product-name").textContent = name;
   $("product-description").textContent = description;
   $("product-description").classList.toggle("hidden", !description.trim());
-  if (product.headLine && String(product.headLine).trim()) { $("headline-text").textContent = String(product.headLine); $("headline-container").classList.remove("hidden"); } else { $("headline-container").classList.add("hidden"); }
+
+  if (product.headLine && String(product.headLine).trim()) {
+    $("headline-text").textContent = String(product.headLine);
+    $("headline-container").classList.remove("hidden");
+  } else {
+    $("headline-container").classList.add("hidden");
+  }
+
   $("free-delivery-banner").classList.toggle("hidden", !isFreeDeliveryActive());
   setupOfferCountdown(product);
   setupImageGallery(productImages);
@@ -1146,70 +1553,127 @@ function setupOfferCountdown(product) {
   if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
   const banner = $("offer-countdown-banner");
   if (!banner) return;
-  if (!product || product.offerTime === undefined || product.offerTime === null || product.offerTime === "") { banner.classList.add("hidden"); return; }
+  if (!product || product.offerTime === undefined || product.offerTime === null || product.offerTime === "") {
+    banner.classList.add("hidden");
+    return;
+  }
   const targetTime = Number(product.offerTime);
-  if (!Number.isFinite(targetTime) || targetTime <= 0) { banner.classList.add("hidden"); return; }
+  if (!Number.isFinite(targetTime) || targetTime <= 0) {
+    banner.classList.add("hidden");
+    return;
+  }
   function updateCountdown() {
-    const now = Date.now();
-    const diff = targetTime - now;
-    if (diff <= 0) { if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; } banner.classList.add("hidden"); return; }
+    const diff = targetTime - Date.now();
+    if (diff <= 0) {
+      if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+      banner.classList.add("hidden");
+      return;
+    }
     const totalSeconds = Math.floor(diff / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-    $("cd-days").textContent = String(days).padStart(2, "0");
-    $("cd-hours").textContent = String(hours).padStart(2, "0");
-    $("cd-mins").textContent = String(minutes).padStart(2, "0");
-    $("cd-secs").textContent = String(seconds).padStart(2, "0");
+    $("cd-days").textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, "0");
+    $("cd-hours").textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+    $("cd-mins").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+    $("cd-secs").textContent = String(totalSeconds % 60).padStart(2, "0");
     banner.classList.remove("hidden");
   }
-  const initialDiff = targetTime - Date.now();
-  if (initialDiff <= 0) { banner.classList.add("hidden"); return; }
+  if (targetTime - Date.now() <= 0) {
+    banner.classList.add("hidden");
+    return;
+  }
   updateCountdown();
   countdownInterval = setInterval(updateCountdown, 1000);
 }
 
 function setupImageGallery(images) {
+  const box = $("main-gallery-box");
   const main = $("main-product-image");
   const thumbs = $("thumbnail-container");
+  const counter = $("gallery-counter");
   thumbs.replaceChildren();
   activeImageIndex = 0;
+
   if (!images.length) {
+    box.classList.remove("loading");
     main.removeAttribute("src");
     main.alt = "পণ্যের ছবি পাওয়া যায়নি";
     $("prev-img").classList.add("hidden");
     $("next-img").classList.add("hidden");
+    counter.classList.add("hidden");
     return;
   }
+
+  main.onload = () => box.classList.remove("loading");
+  main.onerror = () => box.classList.remove("loading");
   main.src = images[0];
   main.alt = "পণ্যের ছবি 1";
   main.onclick = openCurrentLightbox;
+
   if (images.length > 1) {
     $("prev-img").classList.remove("hidden");
     $("next-img").classList.remove("hidden");
+    counter.classList.remove("hidden");
+    counter.textContent = `1 / ${images.length}`;
+
     images.forEach((url, index) => {
       const image = document.createElement("img");
       image.src = url;
       image.alt = `পণ্যের ছবি ${index + 1}`;
       image.loading = "lazy";
       image.classList.toggle("active", index === 0);
-      image.addEventListener("click", () => { activeImageIndex = index; updateActiveImage(); });
+      image.addEventListener("click", () => {
+        activeImageIndex = index;
+        updateActiveImage();
+      });
       thumbs.appendChild(image);
     });
-    $("prev-img").onclick = () => { activeImageIndex = (activeImageIndex - 1 + images.length) % images.length; updateActiveImage(); };
-    $("next-img").onclick = () => { activeImageIndex = (activeImageIndex + 1) % images.length; updateActiveImage(); };
+
+    $("prev-img").onclick = () => {
+      activeImageIndex = (activeImageIndex - 1 + images.length) % images.length;
+      updateActiveImage();
+    };
+    $("next-img").onclick = () => {
+      activeImageIndex = (activeImageIndex + 1) % images.length;
+      updateActiveImage();
+    };
   } else {
     $("prev-img").classList.add("hidden");
     $("next-img").classList.add("hidden");
+    counter.classList.add("hidden");
   }
+}
+
+function setupGallerySwipe() {
+  const box = $("main-gallery-box");
+  let startX = 0;
+  box.addEventListener("touchstart", e => {
+    startX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  box.addEventListener("touchend", e => {
+    if (productImages.length <= 1) return;
+    const delta = e.changedTouches[0].screenX - startX;
+    if (Math.abs(delta) > 45) {
+      activeImageIndex = (activeImageIndex + (delta < 0 ? 1 : -1) + productImages.length) % productImages.length;
+      updateActiveImage();
+    }
+  }, { passive: true });
 }
 
 function updateActiveImage() {
   if (!productImages[activeImageIndex]) return;
-  $("main-product-image").src = productImages[activeImageIndex];
-  $("main-product-image").alt = `পণ্যের ছবি ${activeImageIndex + 1}`;
-  [...$("thumbnail-container").children].forEach((image, index) => { image.classList.toggle("active", index === activeImageIndex); });
+  const box = $("main-gallery-box");
+  const main = $("main-product-image");
+  box.classList.add("loading");
+  main.style.opacity = "0.5";
+  main.src = productImages[activeImageIndex];
+  main.alt = `পণ্যের ছবি ${activeImageIndex + 1}`;
+  main.onload = () => {
+    box.classList.remove("loading");
+    main.style.opacity = "1";
+  };
+  $("gallery-counter").textContent = `${activeImageIndex + 1} / ${productImages.length}`;
+  [...$("thumbnail-container").children].forEach((image, index) => {
+    image.classList.toggle("active", index === activeImageIndex);
+  });
 }
 
 function openCurrentLightbox() {
@@ -1245,7 +1709,10 @@ function setupVariants(variants) {
       button.type = "button";
       button.className = "variant-btn" + (firstValid ? " active" : "");
       button.textContent = value + (extraPrice > 0 ? ` (+${money(extraPrice)})` : "");
-      if (firstValid) { selectedVariantState[variant.name] = { name: variant.name, value, extraPrice }; firstValid = false; }
+      if (firstValid) {
+        selectedVariantState[variant.name] = { name: variant.name, value, extraPrice };
+        firstValid = false;
+      }
       button.addEventListener("click", () => {
         [...options.children].forEach(item => item.classList.remove("active"));
         button.classList.add("active");
@@ -1254,12 +1721,15 @@ function setupVariants(variants) {
       });
       options.appendChild(button);
     });
-    if (options.children.length) { group.append(title, options); wrapper.appendChild(group); }
+    if (options.children.length) {
+      group.append(title, options);
+      wrapper.appendChild(group);
+    }
   });
 }
 
 function setupQuantityControls() {
-  const controls = [["quantity-minus", "quantity-plus"],["quantity-minus-form", "quantity-plus-form"]];
+  const controls = [["quantity-minus", "quantity-plus"], ["quantity-minus-form", "quantity-plus-form"]];
   controls.forEach(([minusId, plusId]) => {
     $(minusId).addEventListener("click", () => setQuantity(quantity - 1));
     $(plusId).addEventListener("click", () => setQuantity(quantity + 1));
@@ -1296,6 +1766,14 @@ function updatePricingDisplay() {
   $("summary-quantity").textContent = `${quantity} টি`;
   $("summary-base-price").textContent = money(totals.baseTotal);
   $("summary-variant-price").textContent = money(totals.variantTotal);
+
+  if (totals.variantExtraPerUnit > 0) {
+    $("variant-extra-note").textContent = `নির্বাচিত ভ্যারিয়েন্ট অতিরিক্ত মূল্য: +${money(totals.variantExtraPerUnit)} (প্রতিটি)`;
+    $("variant-extra-note").classList.remove("hidden");
+  } else {
+    $("variant-extra-note").classList.add("hidden");
+  }
+
   if (isFreeDeliveryActive()) {
     $("summary-delivery-charge").textContent = "৳ 0 (ফ্রি ডেলিভারি)";
   } else if (currentDeliveryLocation) {
@@ -1303,8 +1781,10 @@ function updatePricingDisplay() {
   } else {
     $("summary-delivery-charge").textContent = money(currentDeliveryCharge);
   }
+
   $("summary-total-price").textContent = money(totals.total);
   $("summary-variant-row").classList.toggle("hidden", totals.variantTotal <= 0);
+
   const oldPrice = safeNumber(currentProductData.oldPrice);
   if (oldPrice > totals.unitPrice) {
     $("old-price").textContent = money(oldPrice);
@@ -1345,69 +1825,111 @@ function scrollToOrder() {
   $("order-form-section").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+async function notifyTelegramWorker(orderId) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(`${WORKER_NOTIFY_BASE}/${encodeURIComponent(orderId)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      console.error("Worker notification non-OK response:", response.status);
+    }
+  } catch (err) {
+    console.error("Worker notification failed:", err);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function submitOrder(event) {
   event.preventDefault();
   if (!currentProductData || successRedirectStarted || isSubmitting) return;
+
   const variants = Array.isArray(currentProductData.variants) ? currentProductData.variants : [];
   for (const variant of variants) {
     if (variant && variant.name && !selectedVariantState[variant.name]) {
-      alert(`দয়া করে "${variant.name}" অপশনটি নির্বাচন করুন।`);
+      showToast(`দয়া করে "${variant.name}" অপশনটি নির্বাচন করুন।`, "error");
       return;
     }
   }
-  const name = $("cust-name").value.trim();
-  const phone = $("cust-phone").value.trim();
-  const vibag = $("cust-vibag").value.trim(); // অটো সেট হয়েছে
+
+  const nameInput = $("cust-name");
+  const phoneInput = $("cust-phone");
+  const jelaSearch = $("cust-jela-search");
+  const thanaSearch = $("cust-thana-search");
+
+  [nameInput, phoneInput, jelaSearch, thanaSearch].forEach(el => el.classList.remove("is-invalid"));
+
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const vibag = $("cust-vibag").value.trim();
   const jela = $("cust-jela").value.trim();
   const thanaUpajela = $("cust-thana").value.trim();
 
-  if (!name || !phone || !jela || !thanaUpajela) {
-    alert("দয়া করে প্রয়োজনীয় সকল তথ্য (নাম, ফোন, জেলা ও থানা/উপজেলা) নির্বাচন করুন।");
+  if (!name) {
+    nameInput.classList.add("is-invalid");
+    nameInput.focus();
+    showToast("দয়া করে আপনার পূর্ণ নাম লিখুন।", "error");
     return;
   }
-  if (!vibag) {
-    alert("জেলা সিলেক্ট করুন, বিভাগ অটো সেট হবে।");
+  if (!phone || !/^[0-9+\s()-]{8,20}$/.test(phone)) {
+    phoneInput.classList.add("is-invalid");
+    phoneInput.focus();
+    showToast("দয়া করে সঠিক মোবাইল নাম্বার লিখুন (যেমন: 01XXXXXXXXX)।", "error");
     return;
   }
-  if (!/^[0-9+\s()-]{8,20}$/.test(phone)) {
-    alert("দয়া করে সঠিক মোবাইল নাম্বার লিখুন।");
-    $("cust-phone").focus();
+  if (!jela || !vibag) {
+    jelaSearch.classList.add("is-invalid");
+    jelaSearch.focus();
+    showToast("দয়া করে তালিকা থেকে আপনার জেলা নির্বাচন করুন।", "error");
+    return;
+  }
+  if (!thanaUpajela) {
+    thanaSearch.classList.add("is-invalid");
+    thanaSearch.focus();
+    showToast("দয়া করে তালিকা থেকে আপনার থানা / উপজেলা নির্বাচন করুন।", "error");
     return;
   }
   if (!validateAddressHierarchy(vibag, jela, thanaUpajela)) {
-    alert("নির্বাচিত জেলা বা উপজেলা সঠিক নয়। দয়া করে পুনরায় সঠিক তথ্য নির্বাচন করুন।");
+    showToast("নির্বাচিত জেলা বা উপজেলা সঠিক নয়। অনুগ্রহ করে তালিকা থেকে পুনরায় নির্বাচন করুন।", "error");
     return;
   }
 
   const isFreeDelivery = isFreeDeliveryActive();
-  let finalLocation = "ঢাকার বাইরে";
-  let finalCharge = 0;
-  if (isDhakaText(vibag) && isDhakaText(jela)) { finalLocation = "ঢাকার ভেতরে"; }
-  if (!isFreeDelivery) {
-    finalCharge = (finalLocation === "ঢাকার ভেতরে") ? getInsideDhakaCharge(currentProductData) : getOutsideDhakaCharge(currentProductData);
-  } else {
-    finalCharge = 0;
-  }
+  const finalLocation = (isDhakaText(vibag) && isDhakaText(jela)) ? "ঢাকার ভেতরে" : "ঢাকার বাইরে";
+  const finalCharge = isFreeDelivery
+    ? 0
+    : (finalLocation === "ঢাকার ভেতরে" ? getInsideDhakaCharge(currentProductData) : getOutsideDhakaCharge(currentProductData));
+
   currentDeliveryLocation = finalLocation;
   currentDeliveryCharge = finalCharge;
+
   const totals = calculateTotals();
   if (!Number.isFinite(totals.total) || totals.total <= 0) {
-    alert("মূল্য গণনায় সমস্যা হয়েছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।");
+    showToast("মূল্য গণনায় সমস্যা হয়েছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।", "error");
     return;
   }
+
   const submitButton = $("submit-order-btn");
   const buttonText = $("btn-text");
   const buttonSpinner = $("btn-spinner");
+
   isSubmitting = true;
   submitButton.disabled = true;
   buttonText.textContent = "অর্ডার প্রসেস হচ্ছে...";
   buttonSpinner.classList.remove("hidden");
+
   try {
-    const selectedVariantsArr = Object.values(selectedVariantState).map(variant => ({...variant}));
+    const selectedVariantsArr = Object.values(selectedVariantState).map(variant => ({ ...variant }));
     const selectedImageUrl = productImages[activeImageIndex] || (productImages[0] || "");
+
     const orderPayload = {
-      name, phone,
-      vibag, // অটো সেট হওয়া বিভাগ, ইউজার দেখবে না কিন্তু সেভ হবে
+      name,
+      phone,
+      vibag,
       jela,
       thanaUpajela,
       deliveryLocation: finalLocation,
@@ -1434,11 +1956,18 @@ async function submitOrder(event) {
       source: "product_landing_page",
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     };
-    await db.collection("landing_order").add(orderPayload);
-    showOrderSuccessPopup();
+
+    // STEP 1 & 2: Firestore-এ Order Save এবং OrderId সংগ্রহ
+    const orderRef = await db.collection("landing_order").add(orderPayload);
+    const orderId = orderRef.id;
+
+    // STEP 3 & 4: Worker-এ Notification Request (ব্যর্থ হলেও অর্ডার সফল দেখাবে)
+    await notifyTelegramWorker(orderId);
+
+    showOrderSuccessPopup(orderId);
   } catch (error) {
     console.error("Order submission error:", error);
-    alert("অর্ডার সাবমিট করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
+    showToast("অর্ডার সাবমিট করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।", "error");
   } finally {
     if (!successRedirectStarted) {
       isSubmitting = false;
@@ -1449,14 +1978,19 @@ async function submitOrder(event) {
   }
 }
 
-function showOrderSuccessPopup() {
+function showOrderSuccessPopup(orderId) {
   if (successRedirectStarted) return;
   successRedirectStarted = true;
+  if (orderId) {
+    $("success-order-id").textContent = `Order ID: ${orderId}`;
+    $("success-order-id").classList.remove("hidden");
+  }
   const modal = $("order-success-modal");
   modal.classList.add("active");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
+
 function closeSuccessModal() {
   window.location.href = PLAY_STORE_URL;
 }
