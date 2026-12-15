@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification Configuration — Ghoti Landing Pages</title>
+
+  <!-- Google Fonts: Inter (English) & Hind Siliguri (Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./notification.css" />
+</head>
+<body>
+  <!-- Auth & Validation Loading Screen (Visible until auth + landing_users check completes) -->
+  <div id="auth-loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="brand-spinner" aria-hidden="true"></div>
+      <p class="loading-title">Verifying your account...</p>
+      <p class="loading-subtitle bangla-text">অ্যাকাউন্ট যাচাই করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন।</p>
+    </div>
+  </div>
+
+  <!-- Auth/Validation Error Fallback Screen -->
+  <div id="auth-error-screen" class="loading-screen" hidden>
+    <div class="loading-card error-state-card">
+      <div class="state-icon state-icon-error" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h1 class="error-state-title bangla-text">অ্যাক্সেস যাচাই করা যায়নি</h1>
+      <p id="auth-error-message" class="error-state-desc bangla-text">
+        সার্ভারের সাথে সংযোগ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
+      </p>
+      <button type="button" id="retry-auth-btn" class="btn btn-primary">
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Application Shell (Hidden until authorized) -->
+  <div id="app-shell" class="app-shell" hidden>
+    <!-- Top Navigation / Brand Header -->
+    <header class="top-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <img
+            src="./logo.png"
+            alt="Ghoti Landing Pages Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'"
+          />
+          <div class="brand-text">
+            <span class="platform-name">Ghoti Landing Pages</span>
+            <span class="page-badge">Dashboard</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <section class="page-intro">
+        <div class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="page-title">Notification Configuration</h1>
+          <p class="page-subtitle">
+            Connect your Telegram Bot to receive instant order notifications from your landing pages.
+          </p>
+        </div>
+      </section>
+
+      <!-- CASE A: Existing Configuration Card (Masked) -->
+      <section id="existing-config-view" class="card config-card" hidden aria-labelledby="existing-config-heading">
+        <div class="card-header">
+          <div class="card-title-row">
+            <span class="telegram-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+            </span>
+            <div>
+              <h2 id="existing-config-heading" class="card-title">Telegram Notification Active</h2>
+              <p class="card-subtitle">Your credentials are saved. Secret values remain masked for security.</p>
+            </div>
+          </div>
+          <span class="status-pill status-active">
+            <span class="status-dot" aria-hidden="true"></span>
+            Configured
+          </span>
+        </div>
+
+        <div class="masked-fields-grid">
+          <div class="masked-field">
+            <span class="field-label">Telegram Bot Token</span>
+            <div class="masked-value" aria-label="Telegram Bot Token is configured and hidden">
+              ••••••••••••••••
+            </div>
+          </div>
+
+          <div class="masked-field">
+            <span class="field-label">Telegram Chat ID</span>
+            <div class="masked-value" aria-label="Telegram Chat ID is configured and hidden">
+              ••••••••••••
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" id="show-update-form-btn" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            Update Configuration
+          </button>
+        </div>
+      </section>
+
+      <!-- CASE B (Setup) & Update Form View -->
+      <section id="config-form-view" class="card config-card" hidden aria-labelledby="form-heading">
+        <!-- Empty State Banner (Shown only when no configuration exists yet) -->
+        <div id="empty-state-banner" class="empty-state-banner" hidden>
+          <div class="empty-state-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 2L11 13"></path>
+              <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+            </svg>
+          </div>
+          <div class="empty-state-text">
+            <h2 class="empty-state-title">No Telegram Configuration Found</h2>
+            <p class="empty-state-desc">
+              Set up your Telegram Bot Token and Chat ID below to start receiving instant order alerts.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-header">
+          <div>
+            <h2 id="form-heading" class="card-title">Configure Telegram Notifications</h2>
+            <p id="form-subtitle" class="card-subtitle">
+              Enter your Telegram Bot credentials below.
+            </p>
+          </div>
+        </div>
+
+        <form id="telegram-config-form" novalidate>
+          <div class="form-group">
+            <label for="bot-token-input" class="form-label">
+              Telegram Bot Token <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="password"
+              id="bot-token-input"
+              name="telegramBotToken"
+              class="form-input"
+              placeholder="Enter your Telegram Bot Token"
+              autocomplete="new-password"
+              spellcheck="false"
+              required
+              aria-describedby="bot-token-error"
+            />
+            <p id="bot-token-error" class="input-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="chat-id-input" class="form-label">
+              Telegram Chat ID <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="chat-id-input"
+              name="telegramChatId"
+              class="form-input"
+              inputmode="numeric"
+              placeholder="e.g., 123456789 or -1001234567890"
+              autocomplete="off"
+              spellcheck="false"
+              required
+              aria-describedby="chat-id-hint chat-id-error"
+            />
+            <p id="chat-id-hint" class="input-hint">
+              Enter a valid positive or negative integer Chat ID.
+            </p>
+            <p id="chat-id-error" class="input-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="save-config-btn" class="btn btn-primary">
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+              <span id="save-config-btn-text">Save Configuration</span>
+            </button>
+            <button type="button" id="cancel-update-btn" class="btn btn-secondary" hidden>
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Important Security Notice Card -->
+      <section class="card security-notice-card bangla-text" aria-labelledby="security-notice-heading">
+        <div class="notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="notice-content">
+          <h2 id="security-notice-heading" class="notice-heading">গুরুত্বপূর্ণ নিরাপত্তা নির্দেশনা</h2>
+          <div class="notice-body">
+            <p>
+              আপনি এখানে Telegram Bot Token এবং Chat ID সংরক্ষণ করলে আপনার Landing Page-এ অর্ডার আসার সময় Telegram Notification পাওয়ার ব্যবস্থা করা যাবে।
+            </p>
+            <p>
+              তবে মনে রাখবেন, আমরা আপনার Bot Token বা Chat ID সঠিক কিনা তা যাচাই করি না। তাই অবশ্যই আসল এবং সঠিক তথ্য প্রদান করুন।
+            </p>
+            <p>
+              আপনার প্রদান করা তথ্য ব্যবহার করেই আমাদের সার্ভারের মাধ্যমে আপনার Telegram অ্যাকাউন্টে অর্ডার নোটিফিকেশন পাঠানো হবে।
+            </p>
+            <p>
+              ভুল তথ্য প্রদান করলে নোটিফিকেশন নাও আসতে পারে।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- YouTube Tutorial Section -->
+      <section class="tutorial-section" aria-label="Video Tutorial">
+        <a
+          id="youtube-tutorial-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-youtube bangla-text"
+        >
+          <svg class="youtube-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          YouTube ভিডিও দেখুন
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; <span id="footer-year"></span> Ghoti Landing Pages. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Confirmation Modal (For Update Configuration) -->
+  <div
+    id="confirm-modal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+    aria-describedby="confirm-modal-desc"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h3 id="confirm-modal-title" class="modal-title bangla-text">কনফিগারেশন আপডেট নিশ্চিত করুন</h3>
+      </div>
+      <p id="confirm-modal-desc" class="modal-desc bangla-text">
+        আপনি কি নিশ্চিতভাবে নতুন Telegram Bot Token এবং Chat ID সংরক্ষণ করতে চান? এটি আপনার পূর্বের তথ্য প্রতিস্থাপন করবে।
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn" class="btn btn-secondary">
+          Cancel
+        </button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-primary">
+          <span class="btn-spinner" aria-hidden="true" hidden></span>
+          <span>Confirm</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./notification.js"></script>
+</body>
+</html>
