@@ -1,305 +1,1966 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notification Configuration — Ghoti Landing Pages</title>
+  <title>Notification Configuration — GHOTI LANDING PAGES</title>
 
   <!-- Google Fonts: Inter (English) & Hind Siliguri (Bangla) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
 
-  <link rel="stylesheet" href="./notification.css" />
+  <style>
+    :root {
+      --primary: #FF6A00;
+      --primary-hover: #E55E00;
+      --secondary: #FF8A00;
+      --bg-page: #FFF8F3;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #FFF1E6;
+      --bg-info: #FFF4EB;
+      --text-main: #171717;
+      --text-muted: #525252;
+      --text-light: #737373;
+      --border-color: #F0E0D4;
+      --border-focus: #FF6A00;
+      --success: #15803D;
+      --success-bg: #ECFDF5;
+      --success-border: #BBF7D0;
+      --error: #B91C1C;
+      --error-bg: #FEF2F2;
+      --error-border: #FECACA;
+      --shadow-sm: 0 1px 3px rgba(23, 23, 23, 0.06), 0 1px 2px rgba(23, 23, 23, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(255, 106, 0, 0.08), 0 4px 10px -2px rgba(23, 23, 23, 0.05);
+      --shadow-lg: 0 20px 40px -10px rgba(23, 23, 23, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       AUTH & VERIFICATION LOADING OVERLAY (Prevents unauthorized UI flash)
+       ========================================================================== */
+    .auth-gate-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .auth-gate-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-gate-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    .spinner-ring {
+      width: 40px;
+      height: 40px;
+      border: 3.5px solid var(--bg-subtle);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 18px;
+    }
+
+    .spinner-sm {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .auth-gate-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .auth-gate-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== */
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(23, 23, 23, 0.03);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .topbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 106, 0, 0.18);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & HEADER
+       ========================================================================== */
+    .main-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       CARDS & SKELETON LOADER
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      margin-bottom: 22px;
+      transition: var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-configured {
+      background-color: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .badge-pending {
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+      border: 1px solid rgba(255, 106, 0, 0.25);
+    }
+
+    /* Skeleton Loader */
+    .skeleton {
+      background: linear-gradient(90deg, #F5EBE3 25%, #FFF8F3 50%, #F5EBE3 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: var(--radius-sm);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .skeleton-line {
+      height: 16px;
+      margin-bottom: 12px;
+    }
+
+    .skeleton-input {
+      height: 48px;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       FORMS, INPUTS & BUTTONS
+       ========================================================================== */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .required-mark {
+      color: var(--primary);
+      margin-left: 2px;
+    }
+
+    .input-action-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .form-input {
+      flex: 1;
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      outline: none;
+      min-width: 0;
+    }
+
+    .form-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3.5px rgba(255, 106, 0, 0.14);
+    }
+
+    .form-input:disabled {
+      background-color: #F9F5F2;
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    /* Hide number input spin buttons for cleaner SaaS look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .input-hint {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 6px;
+    }
+
+    .input-error-text {
+      font-size: 0.84rem;
+      color: var(--error);
+      font-weight: 500;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .input-error-text.visible {
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 106, 0, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      box-shadow: 0 6px 16px rgba(255, 106, 0, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+      border-color: rgba(255, 106, 0, 0.28);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #FFE4D1;
+      border-color: var(--primary);
+    }
+
+    .btn-outline {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-page);
+      border-color: var(--text-light);
+    }
+
+    .btn-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* ==========================================================================
+       SAVED CONFIGURATION DISPLAY (CASE B)
+       ========================================================================== */
+    .saved-value-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .saved-value-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .saved-chat-id {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .saved-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .final-status-banner {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       IMPORTANT TELEGRAM INFORMATION NOTICE
+       ========================================================================== */
+    .info-notice-card {
+      background-color: var(--bg-info);
+      border: 1px solid #FAD3B8;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .info-notice-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-notice-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .info-notice-body p {
+      font-size: 0.92rem;
+      color: #3F3F46;
+      margin-bottom: 8px;
+      line-height: 1.65;
+    }
+
+    .info-notice-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       ERROR STATE CARD
+       ========================================================================== */
+    .error-state-box {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .error-state-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--error);
+      margin-bottom: 6px;
+    }
+
+    .error-state-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       FLOATING YOUTUBE TUTORIAL BUTTON
+       ========================================================================== */
+    .floating-yt-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+    }
+
+    .btn-youtube-float {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(255, 106, 0, 0.35);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-youtube-float:hover {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 106, 0, 0.42);
+    }
+
+    /* ==========================================================================
+       CUSTOM MODAL SYSTEM
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(23, 23, 23, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-backdrop.active .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 20px 24px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-icon-badge.info {
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+    }
+
+    .modal-icon-badge.success {
+      background-color: var(--success-bg);
+      color: var(--success);
+    }
+
+    .modal-icon-badge.error {
+      background-color: var(--error-bg);
+      color: var(--error);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .modal-footer {
+      padding: 14px 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid var(--border-color);
+      background-color: #FFFCFA;
+    }
+
+    /* Guide Steps List */
+    .guide-steps {
+      list-style: none;
+      counter-reset: step-counter;
+      margin: 12px 0 20px;
+    }
+
+    .guide-steps li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .guide-steps li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--bg-subtle);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 106, 0, 0.25);
+    }
+
+    .code-inline {
+      background-color: var(--bg-subtle);
+      color: var(--primary-hover);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+
+    /* Bot Activation Checkbox Box */
+    .checkbox-confirm-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .checkbox-confirm-box:hover {
+      border-color: var(--primary);
+    }
+
+    .checkbox-confirm-box input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-confirm-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .modal-inline-warn {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--error);
+      font-weight: 500;
+      display: none;
+    }
+
+    .modal-inline-warn.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION SYSTEM
+       ========================================================================== */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 380px;
+      width: calc(100% - 40px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: toastIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    .toast.toast-success {
+      border-left-color: var(--success);
+    }
+
+    .toast.toast-error {
+      border-left-color: var(--error);
+    }
+
+    .toast-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .toast-success .toast-icon { color: var(--success); }
+    .toast-error .toast-icon { color: var(--error); }
+    .toast-info .toast-icon { color: var(--primary); }
+
+    .toast-message {
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      cursor: pointer;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile, Tablet, Desktop)
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .topbar-status {
+        display: none;
+      }
+
+      .main-container {
+        padding: 20px 16px 32px;
+      }
+
+      .page-title {
+        font-size: 1.45rem;
+      }
+
+      .card {
+        padding: 20px 18px;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .input-action-row {
+        flex-direction: column;
+      }
+
+      .btn-actions-row .btn {
+        width: 100%;
+      }
+
+      .floating-yt-wrap {
+        left: 16px;
+        right: 16px;
+        bottom: 14px;
+      }
+
+      .btn-youtube-float {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .toast-container {
+        top: 14px;
+        right: 14px;
+        left: 14px;
+        width: auto;
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Auth & Validation Loading Screen (Visible until auth + landing_users check completes) -->
-  <div id="auth-loading-screen" class="loading-screen" role="status" aria-live="polite">
-    <div class="loading-card">
-      <div class="brand-spinner" aria-hidden="true"></div>
-      <p class="loading-title">Verifying your account...</p>
-      <p class="loading-subtitle bangla-text">অ্যাকাউন্ট যাচাই করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন।</p>
+
+  <!-- ========================================================================
+       AUTH & VERIFICATION GATE SCREEN
+       ======================================================================== -->
+  <div id="authGateScreen" class="auth-gate-screen" role="status" aria-live="polite">
+    <div class="auth-gate-card">
+      <img
+        src="./logo.png"
+        alt="GHOTI LANDING PAGES"
+        class="auth-gate-logo"
+        onerror="this.style.display='none'"
+      />
+      <div class="spinner-ring"></div>
+      <div id="authGateTitle" class="auth-gate-title">অ্যাকাউন্ট যাচাই করা হচ্ছে...</div>
+      <div id="authGateSubtitle" class="auth-gate-subtitle">অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।</div>
     </div>
   </div>
 
-  <!-- Auth/Validation Error Fallback Screen -->
-  <div id="auth-error-screen" class="loading-screen" hidden>
-    <div class="loading-card error-state-card">
-      <div class="state-icon state-icon-error" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
-      </div>
-      <h1 class="error-state-title bangla-text">অ্যাক্সেস যাচাই করা যায়নি</h1>
-      <p id="auth-error-message" class="error-state-desc bangla-text">
-        সার্ভারের সাথে সংযোগ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
-      </p>
-      <button type="button" id="retry-auth-btn" class="btn btn-primary">
-        Try Again
-      </button>
-    </div>
-  </div>
-
-  <!-- Main Application Shell (Hidden until authorized) -->
-  <div id="app-shell" class="app-shell" hidden>
-    <!-- Top Navigation / Brand Header -->
-    <header class="top-header">
-      <div class="container header-inner">
-        <div class="brand-group">
+  <!-- ========================================================================
+       PROTECTED DASHBOARD SHELL (Hidden until Auth + landing_users verified)
+       ======================================================================== -->
+  <div id="appShell" class="hidden">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
           <img
             src="./logo.png"
-            alt="Ghoti Landing Pages Logo"
+            alt="GHOTI LANDING PAGES"
             class="brand-logo"
-            onerror="this.style.display='none'"
+            onerror="this.style.display='none'; document.getElementById('brandFallback').classList.remove('hidden');"
           />
-          <div class="brand-text">
-            <span class="platform-name">Ghoti Landing Pages</span>
-            <span class="page-badge">Dashboard</span>
+          <div id="brandFallback" class="brand-fallback-icon hidden">G</div>
+          <div class="brand-text-group">
+            <span class="brand-name">GHOTI LANDING PAGES</span>
+            <span class="brand-sub">Notification Configuration</span>
           </div>
+        </div>
+
+        <div class="topbar-status">
+          <span class="status-dot"></span>
+          <span>Verified Account</span>
         </div>
       </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container main-content">
-      <section class="page-intro">
-        <div class="intro-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-        </div>
-        <div>
-          <h1 class="page-title">Notification Configuration</h1>
-          <p class="page-subtitle">
-            Connect your Telegram Bot to receive instant order notifications from your landing pages.
-          </p>
-        </div>
-      </section>
+    <main class="main-container">
+      <div class="page-header">
+        <div class="breadcrumb">Notification Settings</div>
+        <h1 class="page-title">Notification Configuration</h1>
+        <p class="page-subtitle">
+          আপনার অর্ডার সংক্রান্ত তাৎক্ষণিক নোটিফিকেশন পেতে Telegram Chat ID কনফিগার করুন।
+        </p>
+      </div>
 
-      <!-- CASE A: Existing Configuration Card (Masked) -->
-      <section id="existing-config-view" class="card config-card" hidden aria-labelledby="existing-config-heading">
+      <!-- Final Success Banner (Shown after user confirms bot start) -->
+      <div id="finalSuccessBanner" class="final-status-banner hidden" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>আপনার Telegram Notification Configuration সম্পন্ন হয়েছে।</span>
+      </div>
+
+      <!-- Main Configuration Card -->
+      <section class="card" aria-labelledby="configCardTitle">
         <div class="card-header">
-          <div class="card-title-row">
-            <span class="telegram-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          <div class="card-title-wrap">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2L11 13"></path>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
               </svg>
-            </span>
+            </div>
             <div>
-              <h2 id="existing-config-heading" class="card-title">Telegram Notification Active</h2>
-              <p class="card-subtitle">Your credentials are saved. Secret values remain masked for security.</p>
+              <h2 id="configCardTitle" class="card-title">Telegram Order Notification</h2>
+              <p class="card-desc">আমাদের ডাটাবেসে আপনার Chat Id সম্পূর্ণ সুরক্ষিত থাকে</p>
             </div>
           </div>
-          <span class="status-pill status-active">
-            <span class="status-dot" aria-hidden="true"></span>
-            Configured
-          </span>
+
+          <span id="configStatusBadge" class="badge badge-pending">Checking...</span>
         </div>
 
-        <div class="masked-fields-grid">
-          <div class="masked-field">
-            <span class="field-label">Telegram Bot Token</span>
-            <div class="masked-value" aria-label="Telegram Bot Token is configured and hidden">
-              ••••••••••••••••
-            </div>
-          </div>
-
-          <div class="masked-field">
-            <span class="field-label">Telegram Chat ID</span>
-            <div class="masked-value" aria-label="Telegram Chat ID is configured and hidden">
-              ••••••••••••
-            </div>
-          </div>
+        <!-- Skeleton Loading State -->
+        <div id="configSkeleton">
+          <div class="skeleton skeleton-line" style="width: 38%;"></div>
+          <div class="skeleton skeleton-input"></div>
+          <div class="skeleton skeleton-line" style="width: 65%; margin-bottom: 0;"></div>
         </div>
 
-        <div class="card-actions">
-          <button type="button" id="show-update-form-btn" class="btn btn-primary">
-            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-            </svg>
-            Update Configuration
+        <!-- Error State -->
+        <div id="configErrorState" class="error-state-box hidden">
+          <div class="error-state-title">তথ্য লোড করা সম্ভব হয়নি</div>
+          <p id="configErrorMessage" class="error-state-desc">
+            আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।
+          </p>
+          <button type="button" id="retryLoadBtn" class="btn btn-primary">
+            আবার চেষ্টা করুন
           </button>
         </div>
-      </section>
 
-      <!-- CASE B (Setup) & Update Form View -->
-      <section id="config-form-view" class="card config-card" hidden aria-labelledby="form-heading">
-        <!-- Empty State Banner (Shown only when no configuration exists yet) -->
-        <div id="empty-state-banner" class="empty-state-banner" hidden>
-          <div class="empty-state-illustration" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M22 2L11 13"></path>
-              <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
-            </svg>
-          </div>
-          <div class="empty-state-text">
-            <h2 class="empty-state-title">No Telegram Configuration Found</h2>
-            <p class="empty-state-desc">
-              Set up your Telegram Bot Token and Chat ID below to start receiving instant order alerts.
-            </p>
-          </div>
-        </div>
-
-        <div class="card-header">
-          <div>
-            <h2 id="form-heading" class="card-title">Configure Telegram Notifications</h2>
-            <p id="form-subtitle" class="card-subtitle">
-              Enter your Telegram Bot credentials below.
-            </p>
-          </div>
-        </div>
-
-        <form id="telegram-config-form" novalidate>
+        <!-- CASE A: Configuration Not Found (Create Form) -->
+        <form id="createConfigForm" class="hidden" novalidate>
           <div class="form-group">
-            <label for="bot-token-input" class="form-label">
-              Telegram Bot Token <span class="required-mark" aria-hidden="true">*</span>
+            <label for="createChatIdInput" class="form-label">
+              TELEGRAM_CHAT_ID <span class="required-mark">*</span>
             </label>
-            <input
-              type="password"
-              id="bot-token-input"
-              name="telegramBotToken"
-              class="form-input"
-              placeholder="Enter your Telegram Bot Token"
-              autocomplete="new-password"
-              spellcheck="false"
-              required
-              aria-describedby="bot-token-error"
-            />
-            <p id="bot-token-error" class="input-error" role="alert" hidden></p>
+            <div class="input-action-row">
+              <input
+                type="number"
+                id="createChatIdInput"
+                name="TELEGRAM_CHAT_ID"
+                class="form-input"
+                placeholder="উদাহরণ: 8448158612"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                required
+              />
+              <button type="button" class="btn btn-secondary open-guide-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                Chat ID সংগ্রহ করুন
+              </button>
+            </div>
+            <p class="input-hint">শুধুমাত্র ধনাত্মক পূর্ণসংখ্যা (Positive Numeric Telegram Chat ID) ব্যবহার করুন।</p>
+            <p id="createChatIdError" class="input-error-text"></p>
           </div>
 
-          <div class="form-group">
-            <label for="chat-id-input" class="form-label">
-              Telegram Chat ID <span class="required-mark" aria-hidden="true">*</span>
-            </label>
-            <input
-              type="text"
-              id="chat-id-input"
-              name="telegramChatId"
-              class="form-input"
-              inputmode="numeric"
-              placeholder="e.g., 123456789 or -1001234567890"
-              autocomplete="off"
-              spellcheck="false"
-              required
-              aria-describedby="chat-id-hint chat-id-error"
-            />
-            <p id="chat-id-hint" class="input-hint">
-              Enter a valid positive or negative integer Chat ID.
-            </p>
-            <p id="chat-id-error" class="input-error" role="alert" hidden></p>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" id="save-config-btn" class="btn btn-primary">
-              <span class="btn-spinner" aria-hidden="true" hidden></span>
-              <span id="save-config-btn-text">Save Configuration</span>
-            </button>
-            <button type="button" id="cancel-update-btn" class="btn btn-secondary" hidden>
-              Cancel
+          <div class="btn-actions-row">
+            <button type="submit" id="saveConfigBtn" class="btn btn-primary">
+              <span class="btn-text">Save Configuration</span>
             </button>
           </div>
         </form>
-      </section>
 
-      <!-- Important Security Notice Card -->
-      <section class="card security-notice-card bangla-text" aria-labelledby="security-notice-heading">
-        <div class="notice-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-            <line x1="12" y1="9" x2="12" y2="13"></line>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </div>
-        <div class="notice-content">
-          <h2 id="security-notice-heading" class="notice-heading">গুরুত্বপূর্ণ নিরাপত্তা নির্দেশনা</h2>
-          <div class="notice-body">
-            <p>
-              আপনি এখানে Telegram Bot Token এবং Chat ID সংরক্ষণ করলে আপনার Landing Page-এ অর্ডার আসার সময় Telegram Notification পাওয়ার ব্যবস্থা করা যাবে।
-            </p>
-            <p>
-              তবে মনে রাখবেন, আমরা আপনার Bot Token বা Chat ID সঠিক কিনা তা যাচাই করি না। তাই অবশ্যই আসল এবং সঠিক তথ্য প্রদান করুন।
-            </p>
-            <p>
-              আপনার প্রদান করা তথ্য ব্যবহার করেই আমাদের সার্ভারের মাধ্যমে আপনার Telegram অ্যাকাউন্টে অর্ডার নোটিফিকেশন পাঠানো হবে।
-            </p>
-            <p>
-              ভুল তথ্য প্রদান করলে নোটিফিকেশন নাও আসতে পারে।
-            </p>
+        <!-- CASE B: Configuration Found (Read-Only View + Update Flow) -->
+        <div id="existingConfigView" class="hidden">
+          <!-- Read-only Saved Chat ID Display -->
+          <div id="savedDisplayBox" class="saved-value-box">
+            <div>
+              <div class="saved-value-label">Saved Telegram Chat ID</div>
+              <div id="savedChatIdText" class="saved-chat-id">—</div>
+              <div id="savedTimestampText" class="saved-meta"></div>
+            </div>
+            <button type="button" id="startUpdateBtn" class="btn btn-secondary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              Update Configuration
+            </button>
           </div>
+
+          <!-- Update Form (Hidden until user clicks Update Configuration) -->
+          <form id="updateConfigForm" class="hidden" novalidate>
+            <div class="form-group">
+              <label for="updateChatIdInput" class="form-label">
+                নতুন TELEGRAM_CHAT_ID <span class="required-mark">*</span>
+              </label>
+              <div class="input-action-row">
+                <input
+                  type="number"
+                  id="updateChatIdInput"
+                  name="TELEGRAM_CHAT_ID"
+                  class="form-input"
+                  placeholder="নতুন Telegram Chat ID লিখুন"
+                  min="1"
+                  step="1"
+                  inputmode="numeric"
+                  required
+                />
+                <button type="button" class="btn btn-secondary open-guide-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  Chat ID সংগ্রহ করুন
+                </button>
+              </div>
+              <p class="input-hint">শুধুমাত্র TELEGRAM_CHAT_ID এবং createdAt ফিল্ড আপডেট করা হবে।</p>
+              <p id="updateChatIdError" class="input-error-text"></p>
+            </div>
+
+            <div class="btn-actions-row">
+              <button type="submit" id="submitUpdateBtn" class="btn btn-primary">
+                <span class="btn-text">Update Configuration</span>
+              </button>
+              <button type="button" id="cancelUpdateBtn" class="btn btn-outline">
+                বাতিল করুন
+              </button>
+            </div>
+          </form>
         </div>
       </section>
 
-      <!-- YouTube Tutorial Section -->
-      <section class="tutorial-section" aria-label="Video Tutorial">
-        <a
-          id="youtube-tutorial-btn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-youtube bangla-text"
-        >
-          <svg class="youtube-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      <!-- Important Telegram Information Notice -->
+      <section class="info-notice-card" aria-label="গুরুত্বপূর্ণ তথ্য">
+        <div class="info-notice-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
           </svg>
-          YouTube ভিডিও দেখুন
-        </a>
+        </div>
+        <div class="info-notice-body">
+          <h3 class="info-notice-title">গুরুত্বপূর্ণ তথ্য</h3>
+          <p>
+            এই কনফিগারেশন সম্পন্ন করলে আপনার Ghoti Landing Pages-এর অর্ডার সংক্রান্ত নোটিফিকেশন আপনার Telegram-এ পাঠানোর জন্য সেটআপ করা হবে।
+          </p>
+          <p>
+            আমরা আপনার Telegram Chat ID-এর কার্যকারিতা সরাসরি যাচাই করি না। তাই অনুগ্রহ করে সঠিক Chat ID ব্যবহার করুন।
+          </p>
+          <p>
+            আপনার দেওয়া তথ্য ব্যবহার করে আমাদের সার্ভারের মাধ্যমে আপনার Telegram অ্যাকাউন্টে অর্ডার নোটিফিকেশন পাঠানো হবে।
+          </p>
+        </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>&copy; <span id="footer-year"></span> Ghoti Landing Pages. All rights reserved.</p>
-      </div>
-    </footer>
+    <!-- Floating YouTube Tutorial Button -->
+    <div class="floating-yt-wrap">
+      <button type="button" id="youtubeTutorialBtn" class="btn-youtube-float">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        <span>নিচে একটা YouTube ভিডিও দেখুন</span>
+      </button>
+    </div>
   </div>
 
-  <!-- Custom Confirmation Modal (For Update Configuration) -->
-  <div
-    id="confirm-modal"
-    class="modal-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="confirm-modal-title"
-    aria-describedby="confirm-modal-desc"
-    hidden
-  >
-    <div class="modal-card">
+  <!-- ========================================================================
+       MODAL 1: TELEGRAM CHAT ID COLLECTION GUIDE
+       ======================================================================== -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-dialog">
       <div class="modal-header">
-        <div class="modal-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
+        <div class="modal-title-group">
+          <div class="modal-icon-badge info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h3 id="guideModalTitle" class="modal-title">কিভাবে Telegram Chat ID সংগ্রহ করবেন?</h3>
         </div>
-        <h3 id="confirm-modal-title" class="modal-title bangla-text">কনফিগারেশন আপডেট নিশ্চিত করুন</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="guideModal" aria-label="বন্ধ করুন">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
-      <p id="confirm-modal-desc" class="modal-desc bangla-text">
-        আপনি কি নিশ্চিতভাবে নতুন Telegram Bot Token এবং Chat ID সংরক্ষণ করতে চান? এটি আপনার পূর্বের তথ্য প্রতিস্থাপন করবে।
-      </p>
-      <div class="modal-actions">
-        <button type="button" id="modal-cancel-btn" class="btn btn-secondary">
-          Cancel
-        </button>
-        <button type="button" id="modal-confirm-btn" class="btn btn-primary">
-          <span class="btn-spinner" aria-hidden="true" hidden></span>
-          <span>Confirm</span>
-        </button>
+
+      <div class="modal-body">
+        <ol class="guide-steps">
+          <li>নিচের Telegram Bot-এ প্রবেশ করুন।</li>
+          <li>Start বাটনে ক্লিক করুন।</li>
+          <li>বট থেকে একটি মেসেজ পাবেন।</li>
+          <li>মেসেজের শুরুতে <span class="code-inline">id: 9393738</span> এই ধরনের লেখা থাকবে।</li>
+          <li>এখানে শুধু <span class="code-inline">id:</span>-এর পরের সংখ্যাটি কপি করুন।</li>
+          <li>সেই সংখ্যাটি Chat ID ইনপুট বক্সে বসান।</li>
+        </ol>
+
+        <a
+          href="https://t.me/userinfobot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="width: 100%;"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+          Telegram Bot Open করুন
+        </a>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="guideModal">বন্ধ করুন</button>
       </div>
     </div>
   </div>
 
-  <!-- Custom Toast Notification Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <!-- ========================================================================
+       MODAL 2: CONFIGURATION SUCCESS & BOT ACTIVATION MODAL
+       ======================================================================== -->
+  <div id="successActivationModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon-badge success">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h3 id="successModalTitle" class="modal-title">কনফিগারেশন সফল হয়েছে!</h3>
+        </div>
+      </div>
 
-  <script type="module" src="./notification.js"></script>
+      <div class="modal-body">
+        <p style="color: var(--text-main); line-height: 1.65; margin-bottom: 18px;">
+          আপনার Telegram Chat ID সফলভাবে সংরক্ষণ করা হয়েছে। এখন Telegram Bot চালু করে নিন, যাতে আপনার অর্ডার নোটিফিকেশন পেতে পারেন।
+        </p>
+
+        <a
+          href="https://t.me/ghotilandingbot"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="width: 100%;"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+          বট চালু করুন
+        </a>
+
+        <label class="checkbox-confirm-box" for="botStartedCheckbox">
+          <input type="checkbox" id="botStartedCheckbox" />
+          <span class="checkbox-confirm-label">আমি বট স্টার্ট করেছি</span>
+        </label>
+        <p id="botStartWarnText" class="modal-inline-warn">
+          অনুগ্রহ করে আগে "আমি বট স্টার্ট করেছি" চেকবক্সটি নির্বাচন করুন।
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="confirmBotStartedBtn" class="btn btn-primary">ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: REUSABLE GENERIC MODAL (Success / Error / Info / Confirmation)
+       ======================================================================== -->
+  <div id="reusableModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reusableModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div id="reusableModalIcon" class="modal-icon-badge info"></div>
+          <h3 id="reusableModalTitle" class="modal-title">তথ্য</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="reusableModalCloseBtn" aria-label="বন্ধ করুন">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="reusableModalBody" class="modal-body"></div>
+
+      <div id="reusableModalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST CONTAINER
+       ======================================================================== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (FIREBASE ES MODULES)
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+ const firebaseConfig = {
+      apiKey: "AIzaSyBUhNhYvuo_FTvZ5RZR6Gn-4hsUY21S0XE",
+      authDomain: "ghotimarket.firebaseapp.com",
+      databaseURL: "https://ghotimarket-default-rtdb.firebaseio.com",
+      projectId: "ghotimarket",
+      storageBucket: "ghotimarket.firebasestorage.app",
+      messagingSenderId: "481257644093",
+      appId: "1:481257644093:web:0dfc3699d6b3c86afeca54",
+      measurementId: "G-4SR8V2EKC1"
+     };
+
+    const YOUTUBE_TUTORIAL_URL = "https://youtube.com/@ghotimarket";
+
+    // =========================================================================
+    // 2. INITIALIZE FIREBASE SERVICES
+    // =========================================================================
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // =========================================================================
+    // 3. APPLICATION STATE & DOM REFERENCES
+    // =========================================================================
+    const AppState = {
+      INITIAL_LOADING: "INITIAL_LOADING",
+      AUTH_CHECKING: "AUTH_CHECKING",
+      USER_VERIFICATION: "USER_VERIFICATION",
+      CONFIG_NOT_FOUND: "CONFIG_NOT_FOUND",
+      CONFIG_FOUND: "CONFIG_FOUND",
+      CREATING_CONFIG: "CREATING_CONFIG",
+      UPDATING_CONFIG: "UPDATING_CONFIG",
+      CONFIG_SUCCESS: "CONFIG_SUCCESS",
+      ERROR: "ERROR"
+    };
+
+    let currentState = AppState.INITIAL_LOADING;
+    let verifiedUid = null;
+    let isSubmitting = false;
+
+    const dom = {
+      authGateScreen: document.getElementById("authGateScreen"),
+      authGateTitle: document.getElementById("authGateTitle"),
+      authGateSubtitle: document.getElementById("authGateSubtitle"),
+      appShell: document.getElementById("appShell"),
+
+      configStatusBadge: document.getElementById("configStatusBadge"),
+      configSkeleton: document.getElementById("configSkeleton"),
+      configErrorState: document.getElementById("configErrorState"),
+      configErrorMessage: document.getElementById("configErrorMessage"),
+      retryLoadBtn: document.getElementById("retryLoadBtn"),
+
+      createConfigForm: document.getElementById("createConfigForm"),
+      createChatIdInput: document.getElementById("createChatIdInput"),
+      createChatIdError: document.getElementById("createChatIdError"),
+      saveConfigBtn: document.getElementById("saveConfigBtn"),
+
+      existingConfigView: document.getElementById("existingConfigView"),
+      savedDisplayBox: document.getElementById("savedDisplayBox"),
+      savedChatIdText: document.getElementById("savedChatIdText"),
+      savedTimestampText: document.getElementById("savedTimestampText"),
+      startUpdateBtn: document.getElementById("startUpdateBtn"),
+
+      updateConfigForm: document.getElementById("updateConfigForm"),
+      updateChatIdInput: document.getElementById("updateChatIdInput"),
+      updateChatIdError: document.getElementById("updateChatIdError"),
+      submitUpdateBtn: document.getElementById("submitUpdateBtn"),
+      cancelUpdateBtn: document.getElementById("cancelUpdateBtn"),
+
+      finalSuccessBanner: document.getElementById("finalSuccessBanner"),
+      youtubeTutorialBtn: document.getElementById("youtubeTutorialBtn"),
+
+      guideModal: document.getElementById("guideModal"),
+      successActivationModal: document.getElementById("successActivationModal"),
+      botStartedCheckbox: document.getElementById("botStartedCheckbox"),
+      botStartWarnText: document.getElementById("botStartWarnText"),
+      confirmBotStartedBtn: document.getElementById("confirmBotStartedBtn"),
+
+      reusableModal: document.getElementById("reusableModal"),
+      reusableModalIcon: document.getElementById("reusableModalIcon"),
+      reusableModalTitle: document.getElementById("reusableModalTitle"),
+      reusableModalBody: document.getElementById("reusableModalBody"),
+      reusableModalFooter: document.getElementById("reusableModalFooter"),
+      reusableModalCloseBtn: document.getElementById("reusableModalCloseBtn"),
+
+      toastContainer: document.getElementById("toastContainer")
+    };
+
+    // =========================================================================
+    // 4. CUSTOM TOAST & REUSABLE MODAL SYSTEM (NO alert/confirm/prompt)
+    // =========================================================================
+    function showToast(message, type = "info", duration = 4500) {
+      const toast = document.createElement("div");
+      toast.className = `toast toast-${type}`;
+
+      const iconSvg = type === "success"
+        ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`
+        : type === "error"
+        ? `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`
+        : `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+
+      toast.innerHTML = `
+        <div class="toast-icon">${iconSvg}</div>
+        <div class="toast-message"></div>
+        <button type="button" class="toast-close" aria-label="বন্ধ করুন">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      `;
+      toast.querySelector(".toast-message").textContent = message;
+
+      const removeToast = () => {
+        if (toast.parentNode) {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateX(20px)";
+          toast.style.transition = "all 0.2s ease";
+          setTimeout(() => toast.remove(), 200);
+        }
+      };
+
+      toast.querySelector(".toast-close").addEventListener("click", removeToast);
+      dom.toastContainer.appendChild(toast);
+
+      if (duration > 0) {
+        setTimeout(removeToast, duration);
+      }
+    }
+
+    function openModal(modalElement) {
+      modalElement.classList.add("active");
+    }
+
+    function closeModal(modalElement) {
+      modalElement.classList.remove("active");
+    }
+
+    /**
+     * Reusable Modal: supports 'success' | 'error' | 'info' | 'confirm'
+     */
+    function showCustomModal({
+      type = "info",
+      title = "তথ্য",
+      message = "",
+      confirmText = "ঠিক আছে",
+      cancelText = "বাতিল করুন",
+      onConfirm = null,
+      onCancel = null
+    }) {
+      const iconMap = {
+        success: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`,
+        error: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
+        info: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`,
+        confirm: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+      };
+
+      const badgeClass = type === "confirm" ? "info" : type;
+      dom.reusableModalIcon.className = `modal-icon-badge ${badgeClass}`;
+      dom.reusableModalIcon.innerHTML = iconMap[type] || iconMap.info;
+      dom.reusableModalTitle.textContent = title;
+      dom.reusableModalBody.textContent = message;
+      dom.reusableModalFooter.innerHTML = "";
+
+      if (type === "confirm") {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "btn btn-outline";
+        cancelBtn.textContent = cancelText;
+        cancelBtn.addEventListener("click", () => {
+          closeModal(dom.reusableModal);
+          if (typeof onCancel === "function") onCancel();
+        });
+        dom.reusableModalFooter.appendChild(cancelBtn);
+      }
+
+      const okBtn = document.createElement("button");
+      okBtn.type = "button";
+      okBtn.className = "btn btn-primary";
+      okBtn.textContent = confirmText;
+      okBtn.addEventListener("click", () => {
+        closeModal(dom.reusableModal);
+        if (typeof onConfirm === "function") onConfirm();
+      });
+      dom.reusableModalFooter.appendChild(okBtn);
+
+      openModal(dom.reusableModal);
+    }
+
+    // =========================================================================
+    // 5. VALIDATION & ERROR TRANSLATION HELPERS
+    // =========================================================================
+    function validateChatId(rawValue) {
+      const trimmed = String(rawValue ?? "").trim();
+
+      if (!trimmed) {
+        return { valid: false, message: "Chat ID প্রদান করুন।" };
+      }
+
+      // Must be a strictly positive integer (no decimals, no minus, no 'e', no leading zero)
+      if (!/^[1-9][0-9]*$/.test(trimmed)) {
+        return { valid: false, message: "সঠিক Telegram Chat ID প্রদান করুন।" };
+      }
+
+      return { valid: true, value: trimmed };
+    }
+
+    function getBanglaFirebaseError(error, context = "save") {
+      if (!navigator.onLine) {
+        return "আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+      }
+
+      const code = error?.code || "";
+
+      if (
+        code === "unavailable" ||
+        code === "network-request-failed" ||
+        code === "auth/network-request-failed"
+      ) {
+        return "আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+      }
+
+      if (code === "unauthenticated" || code === "auth/user-token-expired") {
+        return "আপনার অ্যাকাউন্ট যাচাই করা সম্ভব হয়নি।";
+      }
+
+      if (code === "permission-denied") {
+        return context === "verify"
+          ? "আপনার অ্যাকাউন্ট যাচাই করা সম্ভব হয়নি।"
+          : "কনফিগারেশন সংরক্ষণ করা সম্ভব হয়নি। আবার চেষ্টা করুন।";
+      }
+
+      return context === "verify"
+        ? "আপনার অ্যাকাউন্ট যাচাই করা সম্ভব হয়নি।"
+        : "কনফিগারেশন সংরক্ষণ করা সম্ভব হয়নি। আবার চেষ্টা করুন।";
+    }
+
+    function setButtonLoading(button, isLoading, defaultLabel, loadingLabel) {
+      button.disabled = isLoading;
+      if (isLoading) {
+        button.innerHTML = `<span class="spinner-sm"></span> <span>${loadingLabel}</span>`;
+      } else {
+        button.innerHTML = `<span class="btn-text">${defaultLabel}</span>`;
+      }
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts || typeof ts.toDate !== "function") return "";
+      try {
+        return "সর্বশেষ আপডেট: " + ts.toDate().toLocaleString("bn-BD", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch {
+        return "";
+      }
+    }
+
+    // =========================================================================
+    // 6. UI STATE RENDERER
+    // =========================================================================
+    function setViewState(state, payload = {}) {
+      currentState = state;
+
+      // Reset visibility of config card sections
+      dom.configSkeleton.classList.add("hidden");
+      dom.configErrorState.classList.add("hidden");
+      dom.createConfigForm.classList.add("hidden");
+      dom.existingConfigView.classList.add("hidden");
+
+      switch (state) {
+        case AppState.AUTH_CHECKING:
+          dom.authGateTitle.textContent = "লগইন অবস্থা যাচাই করা হচ্ছে...";
+          dom.authGateSubtitle.textContent = "অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।";
+          break;
+
+        case AppState.USER_VERIFICATION:
+          dom.authGateTitle.textContent = "অ্যাকাউন্ট যাচাই করা হচ্ছে...";
+          dom.authGateSubtitle.textContent = "আপনার প্রোফাইল তথ্য পরীক্ষা করা হচ্ছে।";
+          break;
+
+        case AppState.CONFIG_NOT_FOUND:
+          dom.configStatusBadge.className = "badge badge-pending";
+          dom.configStatusBadge.textContent = "Not Configured";
+          dom.createConfigForm.classList.remove("hidden");
+          break;
+
+        case AppState.CONFIG_FOUND:
+          dom.configStatusBadge.className = "badge badge-configured";
+          dom.configStatusBadge.textContent = "Configured";
+          dom.savedChatIdText.textContent = payload.chatId || "—";
+          dom.savedTimestampText.textContent = formatTimestamp(payload.createdAt);
+          dom.existingConfigView.classList.remove("hidden");
+          dom.savedDisplayBox.classList.remove("hidden");
+          dom.updateConfigForm.classList.add("hidden");
+          break;
+
+        case AppState.ERROR:
+          dom.configStatusBadge.className = "badge badge-pending";
+          dom.configStatusBadge.textContent = "Error";
+          dom.configErrorMessage.textContent = payload.message || "আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+          dom.configErrorState.classList.remove("hidden");
+          break;
+      }
+    }
+
+    // =========================================================================
+    // 7. AUTHENTICATION & USER VERIFICATION PIPELINE
+    // =========================================================================
+    async function verifyUserAndLoadConfig(user) {
+      // Step 2: If not authenticated, redirect to /login
+      if (!user) {
+        window.location.replace("/login");
+        return;
+      }
+
+      try {
+        // Step 3: Verify document exists in landing_users/{uid}
+        setViewState(AppState.USER_VERIFICATION);
+        const userDocRef = doc(db, "landing_users", user.uid);
+        const userSnap = await getDoc(userDocRef);
+
+        // Step 4: If landing_users document does not exist, redirect to /signup
+        if (!userSnap.exists()) {
+          window.location.replace("/signup");
+          return;
+        }
+
+        // Step 5: Authorized user -> reveal dashboard shell
+        verifiedUid = user.uid;
+        dom.authGateScreen.classList.add("hidden");
+        dom.appShell.classList.remove("hidden");
+
+        // Load Telegram Notification Configuration
+        await loadTelegramConfiguration(verifiedUid);
+      } catch (error) {
+        const msg = getBanglaFirebaseError(error, "verify");
+        dom.authGateScreen.classList.add("hidden");
+        dom.appShell.classList.remove("hidden");
+        setViewState(AppState.ERROR, { message: msg });
+        showCustomModal({
+          type: "error",
+          title: "যাচাইকরণ ব্যর্থ হয়েছে",
+          message: msg
+        });
+      }
+    }
+
+    async function loadTelegramConfiguration(uid) {
+      dom.configSkeleton.classList.remove("hidden");
+      dom.configErrorState.classList.add("hidden");
+      dom.createConfigForm.classList.add("hidden");
+      dom.existingConfigView.classList.add("hidden");
+
+      try {
+        const configRef = doc(db, "notification_telegrams", uid);
+        const configSnap = await getDoc(configRef);
+
+        if (!configSnap.exists()) {
+          // CASE A: Document does not exist
+          setViewState(AppState.CONFIG_NOT_FOUND);
+        } else {
+          // CASE B: Document already exists
+          const data = configSnap.data();
+          setViewState(AppState.CONFIG_FOUND, {
+            chatId: data.TELEGRAM_CHAT_ID,
+            createdAt: data.createdAt
+          });
+        }
+      } catch (error) {
+        const msg = getBanglaFirebaseError(error, "load");
+        setViewState(AppState.ERROR, { message: msg });
+        showToast(msg, "error");
+      }
+    }
+
+    // Start Auth Listener
+    setViewState(AppState.AUTH_CHECKING);
+    onAuthStateChanged(auth, (user) => {
+      verifyUserAndLoadConfig(user);
+    });
+
+    // =========================================================================
+    // 8. CASE A: CREATE CONFIGURATION (setDoc)
+    // =========================================================================
+    dom.createConfigForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting || !verifiedUid) return;
+
+      dom.createChatIdError.classList.remove("visible");
+      const validation = validateChatId(dom.createChatIdInput.value);
+
+      if (!validation.valid) {
+        dom.createChatIdError.textContent = validation.message;
+        dom.createChatIdError.classList.add("visible");
+        showToast(validation.message, "error");
+        dom.createChatIdInput.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      currentState = AppState.CREATING_CONFIG;
+      setButtonLoading(dom.saveConfigBtn, true, "Save Configuration", "সংরক্ষণ করা হচ্ছে...");
+
+      try {
+        const configRef = doc(db, "notification_telegrams", verifiedUid);
+        await setDoc(configRef, {
+          TELEGRAM_CHAT_ID: validation.value,
+          createdAt: serverTimestamp()
+        });
+
+        // Fetch fresh document to reflect server timestamp & switch to Case B view
+        await loadTelegramConfiguration(verifiedUid);
+        dom.createConfigForm.reset();
+        openBotActivationModal();
+      } catch (error) {
+        const msg = getBanglaFirebaseError(error, "save");
+        showCustomModal({
+          type: "error",
+          title: "সংরক্ষণ ব্যর্থ হয়েছে",
+          message: msg
+        });
+      } finally {
+        isSubmitting = false;
+        setButtonLoading(dom.saveConfigBtn, false, "Save Configuration", "সংরক্ষণ করা হচ্ছে...");
+      }
+    });
+
+    // =========================================================================
+    // 9. CASE B: UPDATE CONFIGURATION (updateDoc)
+    // =========================================================================
+    dom.startUpdateBtn.addEventListener("click", () => {
+      // Do not automatically expose existing Chat ID in the editable input
+      dom.updateChatIdInput.value = "";
+      dom.updateChatIdError.classList.remove("visible");
+      dom.savedDisplayBox.classList.add("hidden");
+      dom.updateConfigForm.classList.remove("hidden");
+      dom.updateChatIdInput.focus();
+    });
+
+    dom.cancelUpdateBtn.addEventListener("click", () => {
+      dom.updateChatIdInput.value = "";
+      dom.updateChatIdError.classList.remove("visible");
+      dom.updateConfigForm.classList.add("hidden");
+      dom.savedDisplayBox.classList.remove("hidden");
+    });
+
+    dom.updateConfigForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting || !verifiedUid) return;
+
+      dom.updateChatIdError.classList.remove("visible");
+      const validation = validateChatId(dom.updateChatIdInput.value);
+
+      if (!validation.valid) {
+        dom.updateChatIdError.textContent = validation.message;
+        dom.updateChatIdError.classList.add("visible");
+        showToast(validation.message, "error");
+        dom.updateChatIdInput.focus();
+        return;
+      }
+
+      isSubmitting = true;
+      currentState = AppState.UPDATING_CONFIG;
+      dom.cancelUpdateBtn.disabled = true;
+      setButtonLoading(dom.submitUpdateBtn, true, "Update Configuration", "আপডেট করা হচ্ছে...");
+
+      try {
+        const configRef = doc(db, "notification_telegrams", verifiedUid);
+        // Update ONLY TELEGRAM_CHAT_ID and createdAt without overwriting other fields
+        await updateDoc(configRef, {
+          TELEGRAM_CHAT_ID: validation.value,
+          createdAt: serverTimestamp()
+        });
+
+        await loadTelegramConfiguration(verifiedUid);
+        dom.updateChatIdInput.value = "";
+        openBotActivationModal();
+      } catch (error) {
+        const msg = getBanglaFirebaseError(error, "save");
+        showCustomModal({
+          type: "error",
+          title: "আপডেট ব্যর্থ হয়েছে",
+          message: msg
+        });
+      } finally {
+        isSubmitting = false;
+        dom.cancelUpdateBtn.disabled = false;
+        setButtonLoading(dom.submitUpdateBtn, false, "Update Configuration", "আপডেট করা হচ্ছে...");
+      }
+    });
+
+    // =========================================================================
+    // 10. BOT ACTIVATION & SUCCESS MODAL HANDLERS
+    // =========================================================================
+    function openBotActivationModal() {
+      dom.botStartedCheckbox.checked = false;
+      dom.botStartWarnText.classList.remove("visible");
+      openModal(dom.successActivationModal);
+    }
+
+    dom.botStartedCheckbox.addEventListener("change", () => {
+      if (dom.botStartedCheckbox.checked) {
+        dom.botStartWarnText.classList.remove("visible");
+      }
+    });
+
+    dom.confirmBotStartedBtn.addEventListener("click", () => {
+      if (!dom.botStartedCheckbox.checked) {
+        dom.botStartWarnText.classList.add("visible");
+        return;
+      }
+
+      closeModal(dom.successActivationModal);
+      currentState = AppState.CONFIG_SUCCESS;
+      dom.finalSuccessBanner.classList.remove("hidden");
+      showToast("আপনার Telegram Notification Configuration সম্পন্ন হয়েছে।", "success", 6000);
+    });
+
+    // =========================================================================
+    // 11. GUIDE MODAL, YOUTUBE BUTTON, RETRY & BACKDROP HANDLERS
+    // =========================================================================
+    document.querySelectorAll(".open-guide-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(dom.guideModal));
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-close-modal");
+        const modalEl = document.getElementById(targetId);
+        if (modalEl) closeModal(modalEl);
+      });
+    });
+
+    dom.guideModal.addEventListener("click", (e) => {
+      if (e.target === dom.guideModal) closeModal(dom.guideModal);
+    });
+
+    dom.reusableModalCloseBtn.addEventListener("click", () => closeModal(dom.reusableModal));
+    dom.reusableModal.addEventListener("click", (e) => {
+      if (e.target === dom.reusableModal) closeModal(dom.reusableModal);
+    });
+
+    dom.retryLoadBtn.addEventListener("click", () => {
+      if (verifiedUid) {
+        loadTelegramConfiguration(verifiedUid);
+      } else if (auth.currentUser) {
+        verifyUserAndLoadConfig(auth.currentUser);
+      }
+    });
+
+    dom.youtubeTutorialBtn.addEventListener("click", () => {
+      if (!YOUTUBE_TUTORIAL_URL || YOUTUBE_TUTORIAL_URL === "PASTE_YOUR_YOUTUBE_VIDEO_URL_HERE") {
+        showCustomModal({
+          type: "info",
+          title: "ভিডিও টিউটোরিয়াল",
+          message: "টিউটোরিয়াল ভিডিও লিংকটি এখনো যুক্ত করা হয়নি।"
+        });
+        return;
+      }
+      window.open(YOUTUBE_TUTORIAL_URL, "_blank", "noopener,noreferrer");
+    });
+  </script>
 </body>
 </html>
