@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FF6B00" />
+  <title>GHOTI LANDING PAGE — Secure Payment Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #FF6B00;
+      --primary-hover: #E85F00;
+      --secondary: #FF8A00;
+      --primary-soft: rgba(255, 107, 0, 0.08);
+      --primary-border: rgba(255, 107, 0, 0.18);
+      --bg: #FFF8F3;
+      --surface: #FFFFFF;
+      --text-dark: #171717;
+      --text-secondary: #737373;
+      --border-subtle: #F0E6DE;
+      --error: #DC2626;
+      --error-soft: #FEF2F2;
+      --error-border: #FECACA;
+      --warning: #EA580C;
+      --warning-soft: #FFF7ED;
+      --warning-border: #FED7AA;
+      --success: #16A34A;
+      --success-soft: #F0FDF4;
+      --shadow-card: 0 20px 50px -16px rgba(255, 107, 0, 0.14), 0 8px 20px -10px rgba(23, 23, 23, 0.06);
+      --shadow-header: 0 1px 0 rgba(23, 23, 23, 0.06);
+      --radius-lg: 24px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-main: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-main);
+      color: var(--text-dark);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(255, 138, 0, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 85% 82%, rgba(255, 107, 0, 0.09) 0%, transparent 42%);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-header);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.08);
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      width: 22px;
+      height: 22px;
+      color: var(--primary);
+      display: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-dark);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--success-soft);
+      border: 1px solid rgba(22, 163, 74, 0.18);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-badge svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 36px 24px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .card.state-error::before {
+      background: linear-gradient(90deg, var(--error), #F97316);
+    }
+
+    .card.state-warning::before {
+      background: linear-gradient(90deg, var(--warning), var(--secondary));
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .view.active {
+      display: flex;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    /* Loading State */
+    .loader-media-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      background: var(--bg);
+      border: 1px solid var(--primary-border);
+      padding: 12px;
+      position: relative;
+    }
+
+    .loader-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .loader-spinner-fallback {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 3.5px solid var(--primary-soft);
+      border-top-color: var(--primary);
+      animation: spin 0.85s linear infinite;
+      display: none;
+    }
+
+    .state-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .state-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      max-width: 340px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      max-width: 280px;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 107, 0, 0.12);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      height: 100%;
+      width: 45%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      animation: progressSlide 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    .security-note {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #FAFAFA;
+      border: 1px solid #EFEFEF;
+    }
+
+    .security-note svg {
+      width: 15px;
+      height: 15px;
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    /* Error State */
+    .error-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      background: var(--error-soft);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+
+    .error-icon-wrap.warning {
+      background: var(--warning-soft);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .error-icon-wrap svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-main);
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--surface);
+      box-shadow: 0 8px 20px -8px rgba(255, 107, 0, 0.55);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      box-shadow: 0 10px 24px -8px rgba(255, 107, 0, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-dark);
+      border-color: #E5E5E5;
+    }
+
+    .btn-secondary:hover {
+      background: #FAFAFA;
+      border-color: #D4D4D4;
+    }
+
+    .btn-hidden {
+      display: none;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(255, 107, 0, 0.35);
+      outline-offset: 2px;
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      padding: 18px 16px 24px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .footer-tagline {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Animations */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes progressSlide {
+      0% {
+        left: -45%;
+        width: 35%;
+      }
+      50% {
+        width: 55%;
+      }
+      100% {
+        left: 100%;
+        width: 35%;
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 480px) {
+      .header-inner {
+        padding: 14px 24px;
+      }
+
+      .brand-logo-wrap {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+      }
+
+      .brand-subtitle {
+        font-size: 0.76rem;
+      }
+
+      .header-badge {
+        padding: 7px 14px;
+        font-size: 0.76rem;
+      }
+
+      .card {
+        padding: 44px 36px 38px;
+      }
+
+      .state-title {
+        font-size: 1.48rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .header-badge .badge-text {
+        display: none;
+      }
+
+      .header-badge {
+        padding: 7px;
+      }
+
+      .card {
+        padding: 30px 18px 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="https://landing.ghotimarket.com/" aria-label="GHOTI LANDING PAGE Home">
+        <div class="brand-logo-wrap">
+          <img
+            id="brandLogo"
+            class="brand-logo"
+            src="https://landing.ghotimarket.com/logo.png"
+            alt="GHOTI LANDING PAGE Logo"
+            width="44"
+            height="44"
+            decoding="async"
+          />
+          <svg
+            id="brandLogoFallback"
+            class="brand-logo-fallback"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GHOTI LANDING PAGE</span>
+          <span class="brand-subtitle">Secure Payment Gateway</span>
+        </div>
+      </a>
+
+      <div class="header-badge" aria-label="SSL সুরক্ষিত">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span class="badge-text">SSL সুরক্ষিত</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container" role="main">
+    <article id="paymentCard" class="card" aria-live="polite" aria-busy="true">
+      <!-- Loading View -->
+      <section id="loadingView" class="view active" aria-label="পেমেন্ট পেজ লোড হচ্ছে">
+        <div class="loader-media-wrap">
+          <img
+            id="loadingGif"
+            class="loader-gif"
+            src="https://landing.ghotimarket.com/loading.gif"
+            alt="পেমেন্ট পেজ প্রস্তুত হচ্ছে"
+            width="88"
+            height="88"
+            decoding="async"
+          />
+          <div id="loadingFallback" class="loader-spinner-fallback" aria-hidden="true"></div>
+        </div>
+
+        <h1 class="state-title">পেমেন্ট পেজ প্রস্তুত করা হচ্ছে</h1>
+        <p class="state-desc">
+          আপনার অর্ডারের জন্য নিরাপদ পেমেন্ট লিংক তৈরি করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।
+        </p>
+
+        <div class="progress-track" role="progressbar" aria-label="অগ্রগতি চলছে">
+          <div class="progress-bar"></div>
+        </div>
+
+        <div class="security-note">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>এনক্রিপ্টেড ও নিরাপদ পেমেন্ট সংযোগ</span>
+        </div>
+      </section>
+
+      <!-- Error View -->
+      <section id="errorView" class="view" aria-label="পেমেন্ট ত্রুটি">
+        <div id="errorIconWrap" class="error-icon-wrap" aria-hidden="true">
+          <!-- Missing Order / Generic API Error Icon -->
+          <svg
+            id="iconAlert"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+
+          <!-- Network Error Icon -->
+          <svg
+            id="iconNetwork"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            style="display: none;"
+          >
+            <line x1="1" y1="1" x2="23" y2="23" />
+            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55" />
+            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39" />
+            <path d="M10.71 5.05A16 16 0 0 1 22.58 9" />
+            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <line x1="12" y1="20" x2="12.01" y2="20" />
+          </svg>
+        </div>
+
+        <h1 id="errorTitle" class="state-title">পেমেন্ট লিংক তৈরি করা যায়নি</h1>
+        <p id="errorDesc" class="state-desc">
+          আপনার পেমেন্ট লিংক তৈরি করতে সাময়িক সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।
+        </p>
+
+        <div class="actions">
+          <button id="retryBtn" type="button" class="btn btn-primary">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M23 4v6h-6" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+            <span>আবার চেষ্টা করুন</span>
+          </button>
+
+          <a href="https://landing.ghotimarket.com/" class="btn btn-secondary">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>হোম পেজে ফিরে যান</span>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-brand">Powered by GHOTI LANDING PAGE</p>
+    <p class="footer-tagline">Secure &amp; Reliable Payment Experience</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CONFIG = Object.freeze({
+        API_ENDPOINT: 'https://landing-pay.ghotimarket.com/create-payment',
+        SUCCESS_REDIRECT_BASE: 'https://landing.ghotimarket.com/payment/success',
+        REQUEST_TIMEOUT_MS: 25000,
+        MAX_ORDER_ID_LENGTH: 128,
+        MIN_ORDER_ID_LENGTH: 2
+      });
+
+      var ERROR_MESSAGES = Object.freeze({
+        MISSING_ORDER: {
+          title: 'অর্ডার শনাক্ত করা যায়নি',
+          desc: 'আপনার পেমেন্ট লিংকে প্রয়োজনীয় অর্ডার তথ্য পাওয়া যায়নি। অনুগ্রহ করে সঠিক লিংক ব্যবহার করুন।',
+          type: 'warning',
+          icon: 'alert',
+          showRetry: false
+        },
+        API_ERROR: {
+          title: 'পেমেন্ট লিংক তৈরি করা যায়নি',
+          desc: 'আপনার পেমেন্ট লিংক তৈরি করতে সাময়িক সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।',
+          type: 'error',
+          icon: 'alert',
+          showRetry: true
+        },
+        NETWORK_ERROR: {
+          title: 'ইন্টারনেট সংযোগে সমস্যা',
+          desc: 'সার্ভারের সঙ্গে সংযোগ স্থাপন করা সম্ভব হয়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+          type: 'error',
+          icon: 'network',
+          showRetry: true
+        }
+      });
+
+      // Known marketing, analytics, and session tracking parameters to ignore
+      var IGNORED_PARAMS = new Set([
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'utm_id',
+        'utm_name',
+        'utm_reader',
+        'fbclid',
+        'gclid',
+        'gclsrc',
+        'dclid',
+        'gbraid',
+        'wbraid',
+        'msclkid',
+        'ttclid',
+        'yclid',
+        'twclid',
+        'li_fat_id',
+        'epik',
+        'scid',
+        's_kwcid',
+        'ref',
+        'referrer',
+        'source',
+        'medium',
+        'campaign',
+        'mc_cid',
+        'mc_eid',
+        'mkt_tok',
+        'igshid',
+        '_ga',
+        '_gl',
+        '_fbp',
+        '_fbc',
+        'fb_action_ids',
+        'fb_action_types',
+        'fb_source',
+        'action_object_map',
+        'action_type_map',
+        'action_ref_map',
+        'hsa_acc',
+        'hsa_cam',
+        'hsa_grp',
+        'hsa_ad',
+        'hsa_src',
+        'hsa_tgt',
+        'hsa_kw',
+        'hsa_mt',
+        'hsa_net',
+        'hsa_ver'
+      ]);
+
+      // Parameter names that should never be accepted as a bare Order ID
+      var RESERVED_KEYS = new Set([
+        'orderid',
+        'id',
+        'order_id',
+        'order',
+        'token',
+        'key',
+        'status',
+        'error',
+        'message',
+        'redirect',
+        'redirect_url',
+        'return',
+        'return_url',
+        'callback',
+        'next',
+        'url',
+        'page',
+        'lang',
+        'mode',
+        'debug',
+        'test'
+      ]);
+
+      // DOM elements
+      var dom = {
+        card: document.getElementById('paymentCard'),
+        loadingView: document.getElementById('loadingView'),
+        errorView: document.getElementById('errorView'),
+        errorIconWrap: document.getElementById('errorIconWrap'),
+        iconAlert: document.getElementById('iconAlert'),
+        iconNetwork: document.getElementById('iconNetwork'),
+        errorTitle: document.getElementById('errorTitle'),
+        errorDesc: document.getElementById('errorDesc'),
+        retryBtn: document.getElementById('retryBtn'),
+        brandLogo: document.getElementById('brandLogo'),
+        brandLogoFallback: document.getElementById('brandLogoFallback'),
+        loadingGif: document.getElementById('loadingGif'),
+        loadingFallback: document.getElementById('loadingFallback')
+      };
+
+      // Application state
+      var currentOrderId = null;
+      var isRequestInFlight = false;
+      var activeController = null;
+
+      // Graceful media fallbacks (no broken image icons)
+      if (dom.brandLogo && dom.brandLogoFallback) {
+        dom.brandLogo.addEventListener('error', function () {
+          dom.brandLogo.style.display = 'none';
+          dom.brandLogoFallback.style.display = 'block';
+        });
+      }
+
+      if (dom.loadingGif && dom.loadingFallback) {
+        dom.loadingGif.addEventListener('error', function () {
+          dom.loadingGif.style.display = 'none';
+          dom.loadingFallback.style.display = 'block';
+        });
+      }
+
+      /**
+       * Safely decodes a URL component without throwing on malformed percent-encoding.
+       */
+      function safeDecodeComponent(raw) {
+        if (typeof raw !== 'string') {
+          return '';
+        }
+        try {
+          return decodeURIComponent(raw.replace(/\+/g, '%20'));
+        } catch (err) {
+          return raw;
+        }
+      }
+
+      /**
+       * Validates whether a candidate string is a safe, reliable Order ID.
+       * Preserves the exact value (no transformation) except verifying safety.
+       */
+      function isValidOrderId(value) {
+        if (typeof value !== 'string') {
+          return false;
+        }
+        if (value.length < CONFIG.MIN_ORDER_ID_LENGTH || value.length > CONFIG.MAX_ORDER_ID_LENGTH) {
+          return false;
+        }
+
+        var lower = value.toLowerCase();
+        if (IGNORED_PARAMS.has(lower) || RESERVED_KEYS.has(lower)) {
+          return false;
+        }
+
+        // Reject internal whitespace, control characters, URL/script delimiters, or HTML characters
+        if (/[\s\x00-\x1F\x7F<>"'`\\/?&#=]/.test(value)) {
+          return false;
+        }
+
+        // Reject URI schemes
+        if (/^(https?|javascript|data|vbscript|file):/i.test(value)) {
+          return false;
+        }
+
+        // Must contain at least one letter or digit
+        if (!/[a-zA-Z0-9]/.test(value)) {
+          return false;
+        }
+
+        return true;
+      }
+
+      /**
+       * Smart URL Parameter Parser:
+       * 1. Prioritizes `orderId` (exact match first, then case-insensitive `orderid`)
+       * 2. Falls back to `id`
+       * 3. Falls back to the first query parameter ONLY if it is a bare token (e.g. ?ORDER123456)
+       *    and NOT a tracking parameter or unknown key=value parameter.
+       */
+      function extractOrderIdFromUrl(searchString) {
+        if (!searchString || typeof searchString !== 'string') {
+          return null;
+        }
+
+        var query = searchString.charAt(0) === '?' ? searchString.slice(1) : searchString;
+        if (!query) {
+          return null;
+        }
+
+        var parts = query.split('&');
+        var exactOrderId = null;
+        var ciOrderId = null;
+        var idParamValue = null;
+        var firstBareCandidate = null;
+
+        for (var i = 0; i < parts.length; i++) {
+          var segment = parts[i];
+          if (!segment) {
+            continue;
+          }
+
+          var eqIndex = segment.indexOf('=');
+
+          if (eqIndex === -1) {
+            // Bare positional parameter like ?ORDER123456 or ?ORDER123456&utm_source=facebook
+            if (i === 0 && firstBareCandidate === null) {
+              var decodedBare = safeDecodeComponent(segment).trim();
+              if (isValidOrderId(decodedBare)) {
+                firstBareCandidate = decodedBare;
+              }
+            }
+            continue;
+          }
+
+          var rawKey = segment.slice(0, eqIndex);
+          var rawVal = segment.slice(eqIndex + 1);
+          var key = safeDecodeComponent(rawKey).trim();
+          var val = safeDecodeComponent(rawVal).trim();
+          var lowerKey = key.toLowerCase();
+
+          // Always ignore tracking parameters
+          if (IGNORED_PARAMS.has(lowerKey)) {
+            continue;
+          }
+
+          if (key === 'orderId' && exactOrderId === null && isValidOrderId(val)) {
+            exactOrderId = val;
+          } else if (lowerKey === 'orderid' && ciOrderId === null && isValidOrderId(val)) {
+            ciOrderId = val;
+          } else if (lowerKey === 'id' && idParamValue === null && isValidOrderId(val)) {
+            idParamValue = val;
+          }
+          // Unknown key=value parameters are intentionally never treated as Order ID
+        }
+
+        return exactOrderId || ciOrderId || idParamValue || firstBareCandidate || null;
+      }
+
+      /**
+       * Strictly validates that a redirect URL uses HTTPS and has a valid hostname.
+       */
+      function validateHttpsRedirectUrl(urlCandidate) {
+        if (typeof urlCandidate !== 'string') {
+          return null;
+        }
+
+        var trimmed = urlCandidate.trim();
+        if (!trimmed) {
+          return null;
+        }
+
+        // Reject control characters
+        if (/[\x00-\x1F\x7F]/.test(trimmed)) {
+          return null;
+        }
+
+        try {
+          var parsed = new URL(trimmed);
+          if (parsed.protocol !== 'https:') {
+            return null;
+          }
+          if (!parsed.hostname || parsed.hostname.indexOf('.') === -1) {
+            return null;
+          }
+          if (parsed.username || parsed.password) {
+            return null;
+          }
+          return parsed.href;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /**
+       * Switches the UI to the Premium Loading Screen.
+       */
+      function showLoadingState() {
+        dom.card.classList.remove('state-error', 'state-warning');
+        dom.card.setAttribute('aria-busy', 'true');
+        dom.errorView.classList.remove('active');
+        dom.loadingView.classList.add('active');
+        dom.retryBtn.disabled = true;
+      }
+
+      /**
+       * Switches the UI to the Premium Error Screen with a specific error definition.
+       */
+      function showErrorState(configKey) {
+        var cfg = ERROR_MESSAGES[configKey] || ERROR_MESSAGES.API_ERROR;
+
+        dom.card.classList.remove('state-error', 'state-warning');
+        dom.card.classList.add(cfg.type === 'warning' ? 'state-warning' : 'state-error');
+        dom.card.setAttribute('aria-busy', 'false');
+
+        dom.errorIconWrap.classList.toggle('warning', cfg.type === 'warning');
+        dom.iconAlert.style.display = cfg.icon === 'network' ? 'none' : 'block';
+        dom.iconNetwork.style.display = cfg.icon === 'network' ? 'block' : 'none';
+
+        dom.errorTitle.textContent = cfg.title;
+        dom.errorDesc.textContent = cfg.desc;
+
+        if (cfg.showRetry && currentOrderId) {
+          dom.retryBtn.classList.remove('btn-hidden');
+          dom.retryBtn.disabled = false;
+        } else {
+          dom.retryBtn.classList.add('btn-hidden');
+          dom.retryBtn.disabled = true;
+        }
+
+        dom.loadingView.classList.remove('active');
+        dom.errorView.classList.add('active');
+      }
+
+      /**
+       * Verifies the configured API endpoint uses HTTPS and initiates payment creation.
+       */
+      async function createPayment(orderId) {
+        // Guard against missing Order ID or concurrent requests
+        if (!orderId || !isValidOrderId(orderId)) {
+          showErrorState('MISSING_ORDER');
+          return;
+        }
+
+        if (isRequestInFlight) {
+          return;
+        }
+
+        // Verify API endpoint itself is strictly HTTPS
+        if (!validateHttpsRedirectUrl(CONFIG.API_ENDPOINT)) {
+          showErrorState('API_ERROR');
+          return;
+        }
+
+        // Quick offline check
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          showErrorState('NETWORK_ERROR');
+          return;
+        }
+
+        isRequestInFlight = true;
+        showLoadingState();
+
+        var timeoutId = null;
+        if (typeof AbortController !== 'undefined') {
+          activeController = new AbortController();
+          timeoutId = setTimeout(function () {
+            if (activeController) {
+              activeController.abort();
+            }
+          }, CONFIG.REQUEST_TIMEOUT_MS);
+        }
+
+        try {
+          var fetchOptions = {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ orderId: orderId })
+          };
+
+          if (activeController) {
+            fetchOptions.signal = activeController.signal;
+          }
+
+          var response = await fetch(CONFIG.API_ENDPOINT, fetchOptions);
+
+          if (timeoutId !== null) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+
+          // Parse JSON safely
+          var data = null;
+          try {
+            data = await response.json();
+          } catch (parseErr) {
+            isRequestInFlight = false;
+            activeController = null;
+            showErrorState('API_ERROR');
+            return;
+          }
+
+          if (!data || typeof data !== 'object') {
+            isRequestInFlight = false;
+            activeController = null;
+            showErrorState('API_ERROR');
+            return;
+          }
+
+          // Case 1: Payment link successfully generated
+          if (data.success === true && typeof data.paymentLink === 'string') {
+            var validPaymentUrl = validateHttpsRedirectUrl(data.paymentLink);
+            if (validPaymentUrl) {
+              // Redirect immediately while keeping loading screen active
+              window.location.href = validPaymentUrl;
+              return;
+            }
+            isRequestInFlight = false;
+            activeController = null;
+            showErrorState('API_ERROR');
+            return;
+          }
+
+          // Case 2: Already paid
+          if (
+            data.success === false &&
+            typeof data.message === 'string' &&
+            data.message.trim().toLowerCase() === 'already paid'
+          ) {
+            var successUrl =
+              CONFIG.SUCCESS_REDIRECT_BASE + '?' + encodeURIComponent(orderId);
+            var validSuccessUrl = validateHttpsRedirectUrl(successUrl);
+            if (validSuccessUrl) {
+              window.location.href = validSuccessUrl;
+              return;
+            }
+            isRequestInFlight = false;
+            activeController = null;
+            showErrorState('API_ERROR');
+            return;
+          }
+
+          // Case 3: Any other API error response (including non-2xx HTTP statuses)
+          isRequestInFlight = false;
+          activeController = null;
+          showErrorState('API_ERROR');
+        } catch (err) {
+          if (timeoutId !== null) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+          isRequestInFlight = false;
+          activeController = null;
+          // Case 4: Network / connectivity / timeout error
+          showErrorState('NETWORK_ERROR');
+        }
+      }
+
+      // Bind retry button
+      if (dom.retryBtn) {
+        dom.retryBtn.addEventListener('click', function () {
+          if (isRequestInFlight || !currentOrderId) {
+            return;
+          }
+          createPayment(currentOrderId);
+        });
+      }
+
+      // Initialize on page load
+      function init() {
+        currentOrderId = extractOrderIdFromUrl(window.location.search);
+        if (!currentOrderId) {
+          showErrorState('MISSING_ORDER');
+          return;
+        }
+        createPayment(currentOrderId);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
