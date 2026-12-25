@@ -23,40 +23,45 @@
 <style>
 :root{
   --orange:#FF6A00;
-  --orange-dark:#DF5900;
-  --orange-soft:#FFF3E8;
-  --orange-border:#FFD7BA;
-  --bg:#F5F6F8;
+  --orange-dark:#E05600;
+  --orange-soft:#FFF4EB;
+  --orange-border:#FFD4B5;
+  --bg:#F4F6F9;
   --card:#FFFFFF;
-  --ink:#191919;
-  --muted:#646C78;
-  --line:#E6E8EE;
-  --green:#087A43;
-  --green-soft:#EEF9F2;
+  --ink:#14181F;
+  --muted:#5E6673;
+  --line:#E4E7EE;
+  --green:#067647;
+  --green-soft:#ECFDF3;
+  --green-border:#ABEFC6;
+  --blue:#175CD3;
+  --blue-soft:#EFF8FF;
+  --blue-border:#B2DDFF;
   --red:#D92D20;
   --red-soft:#FEF3F2;
-  --shadow-sm:0 2px 8px rgba(25,25,25,.04);
-  --shadow:0 10px 30px rgba(25,25,25,.06);
-  --shadow-lg:0 20px 50px rgba(25,25,25,.12);
-  --radius:20px;
-  --radius-md:14px;
-  --radius-sm:10px;
+  --shadow-sm:0 2px 10px rgba(20,24,31,.04);
+  --shadow:0 12px 34px rgba(20,24,31,.06);
+  --shadow-lg:0 24px 56px rgba(20,24,31,.14);
+  --radius:22px;
+  --radius-md:15px;
+  --radius-sm:11px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{
   font-family:Inter,"Noto Sans Bengali",sans-serif;
   color:var(--ink);
   background:var(--bg);
+  background-image:radial-gradient(circle at 12% 0%,rgba(255,106,0,.06) 0%,transparent 38%),radial-gradient(circle at 88% 4%,rgba(23,92,211,.04) 0%,transparent 32%);
   min-height:100vh;
   overflow-x:clip;
-  padding-bottom:88px;
   -webkit-font-smoothing:antialiased;
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 img{display:block;max-width:100%}
 a{color:inherit}
+svg{flex-shrink:0;display:block}
 .hidden{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{
   outline:3px solid rgba(255,106,0,.38);
@@ -66,25 +71,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 /* Headline Marquee */
 #headline-container{
-  background:linear-gradient(90deg,#FFF3E8 0%,#FFE6D1 50%,#FFF3E8 100%);
-  color:var(--orange-dark);
-  border-bottom:1px solid var(--orange-border);
+  background:linear-gradient(90deg,#1F1612 0%,#331E12 50%,#1F1612 100%);
+  color:#FFE4CC;
+  border-bottom:1px solid rgba(255,106,0,.28);
   padding:9px 0;
   white-space:nowrap;
   overflow:hidden;
   font-weight:700;
-  font-size:.9rem;
+  font-size:.88rem;
+  letter-spacing:.01em;
 }
-.marquee{display:inline-block;animation:marquee 24s linear infinite;padding-left:100%}
+.marquee{display:inline-flex;align-items:center;gap:10px;animation:marquee 24s linear infinite;padding-left:100%}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 
 /* Sticky Header */
 header{
   position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(228,231,238,.85);
 }
 .header-inner{
   max-width:1180px;margin:auto;min-width:0;
@@ -93,11 +99,12 @@ header{
 }
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .brand-logo{
-  width:40px;height:40px;object-fit:contain;flex-shrink:0;
-  border-radius:10px;background:#fff;border:1px solid var(--line);padding:3px;
+  width:42px;height:42px;object-fit:contain;flex-shrink:0;
+  border-radius:12px;background:#fff;border:1px solid var(--line);padding:3px;
+  box-shadow:var(--shadow-sm);
 }
 .brand-meta{display:flex;flex-direction:column;min-width:0}
-.brand-name{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--orange-dark);text-transform:uppercase}
+.brand-name{font-size:.7rem;font-weight:800;letter-spacing:.08em;color:var(--orange-dark);text-transform:uppercase}
 .header-title{
   font-size:.94rem;font-weight:700;min-width:0;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw;
@@ -105,25 +112,30 @@ header{
 
 /* Buttons */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:0;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:13px;
   background:linear-gradient(135deg,var(--orange) 0%,var(--orange-dark) 100%);
   color:#fff;font-weight:700;padding:12px 18px;
-  box-shadow:0 6px 18px rgba(255,106,0,.24);
+  box-shadow:0 8px 20px rgba(255,106,0,.26);
   transition:transform .16s ease,box-shadow .2s ease,filter .2s ease;
   max-width:100%;text-decoration:none;
 }
-.btn:hover{filter:brightness(1.04);box-shadow:0 8px 22px rgba(223,89,0,.32)}
+.btn:hover{filter:brightness(1.04);box-shadow:0 10px 26px rgba(224,86,0,.34)}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.btn-online{
+  background:linear-gradient(135deg,#175CD3 0%,#1849A9 100%);
+  box-shadow:0 8px 20px rgba(23,92,211,.26);
+}
+.btn-online:hover{box-shadow:0 10px 26px rgba(24,73,169,.34)}
 .btn-secondary{
   background:#F2F4F7;color:var(--ink);box-shadow:none;border:1px solid var(--line);
 }
 .btn-secondary:hover{background:#E8EBF0;box-shadow:none}
-.primary-wide{width:100%;padding:15px 20px;font-size:1.02rem;border-radius:14px}
+.primary-wide{width:100%;padding:15px 22px;font-size:1.02rem;border-radius:15px}
 
 /* Skeleton Loader & Error Screen */
-.skeleton-wrap{padding:24px 0 40px}
+.skeleton-wrap{padding:26px 0 42px}
 .skeleton{
   background:linear-gradient(90deg,#ECEEF2 25%,#F6F7F9 50%,#ECEEF2 75%);
   background-size:200% 100%;
@@ -131,31 +143,32 @@ header{
   border-radius:14px;
 }
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.sk-hero{height:34px;width:min(360px,80%);margin:12px auto 26px}
+.sk-hero{height:36px;width:min(380px,82%);margin:12px auto 26px}
 .sk-grid{display:grid;grid-template-columns:1fr;gap:22px}
 @media(min-width:850px){.sk-grid{grid-template-columns:1.05fr .95fr}}
 .sk-img{aspect-ratio:1/1;width:100%;border-radius:var(--radius)}
 .sk-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:16px}
 .sk-line{height:20px;width:100%}
 .sk-line.sm{width:45%;height:16px}
-.sk-line.lg{height:36px;width:65%}
-.sk-btn{height:52px;width:100%;margin-top:8px}
+.sk-line.lg{height:38px;width:65%}
+.sk-btn{height:54px;width:100%;margin-top:8px}
 
 .screen{
-  min-height:52vh;display:flex;flex-direction:column;align-items:center;
+  min-height:54vh;display:flex;flex-direction:column;align-items:center;
   justify-content:center;text-align:center;padding:34px 16px;gap:14px;
 }
 .error-card{
-  width:100%;max-width:430px;padding:32px 26px;background:var(--card);
+  width:100%;max-width:440px;padding:34px 28px;background:var(--card);
   border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
 }
 .error-icon{
-  width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+  width:60px;height:60px;margin:0 auto 16px;border-radius:50%;
   background:var(--orange-soft);color:var(--orange-dark);
-  display:grid;place-items:center;font-size:26px;font-weight:800;
+  border:1.5px solid var(--orange-border);
+  display:grid;place-items:center;
 }
-.error-card h2{margin-bottom:8px;font-size:1.3rem}
-.error-card p{color:var(--muted);line-height:1.75;margin-bottom:20px}
+.error-card h2{margin-bottom:8px;font-size:1.3rem;font-weight:800}
+.error-card p{color:var(--muted);line-height:1.75;margin-bottom:22px}
 
 .spinner{
   width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);
@@ -165,21 +178,22 @@ header{
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* Product Section */
-.product-wrap{padding:18px 0 38px;animation:fadeUp .3s ease}
+.product-wrap{padding:20px 0 42px;animation:fadeUp .3s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-.hero{text-align:center;padding:8px 0 22px}
+.hero{text-align:center;padding:8px 0 24px}
 .badge{
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;gap:7px;
   background:var(--orange-soft);color:var(--orange-dark);
   border:1px solid var(--orange-border);
-  border-radius:999px;padding:6px 14px;font-size:.74rem;font-weight:800;
-  letter-spacing:.04em;margin-bottom:10px;
+  border-radius:999px;padding:6px 14px;font-size:.73rem;font-weight:800;
+  letter-spacing:.06em;margin-bottom:11px;
+  box-shadow:var(--shadow-sm);
 }
 .hero h1{
-  font-size:clamp(1.25rem,3.6vw,2.05rem);line-height:1.45;
+  font-size:clamp(1.28rem,3.6vw,2.1rem);line-height:1.45;
   font-weight:800;overflow-wrap:anywhere;min-height:1.45em;
-  max-width:820px;margin:auto;
+  max-width:840px;margin:auto;color:var(--ink);
 }
 #typed-text::after{
   content:"";display:inline-block;width:2px;height:1em;margin-left:5px;
@@ -188,15 +202,15 @@ header{
 }
 @keyframes typing-caret{50%{opacity:0}}
 
-.product-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;width:100%}
+.product-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;width:100%}
 .product-grid>*{min-width:0;max-width:100%}
 @media(min-width:850px){
-  .product-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
+  .product-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:30px;align-items:start}
 }
 
 /* Gallery */
 .gallery{min-width:0;width:100%;display:flex;flex-direction:column;gap:12px}
-@media(min-width:850px){.gallery{position:sticky;top:82px}}
+@media(min-width:850px){.gallery{position:sticky;top:84px}}
 .main-image{
   position:relative;width:100%;min-width:0;aspect-ratio:1/1;
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -211,25 +225,25 @@ header{
 }
 .main-image img{
   width:100%;height:100%;min-width:0;min-height:0;
-  object-fit:contain;padding:10px;cursor:zoom-in;
-  transition:opacity .22s ease,transform .25s ease;
+  object-fit:contain;padding:12px;cursor:zoom-in;
+  transition:opacity .22s ease,transform .28s ease;
   position:relative;z-index:1;
 }
-.main-image:hover img{transform:scale(1.015)}
+.main-image:hover img{transform:scale(1.018)}
 .gallery-counter{
-  position:absolute;bottom:12px;right:12px;z-index:2;
-  background:rgba(25,25,25,.72);color:#fff;
-  font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;
-  backdrop-filter:blur(6px);
+  position:absolute;bottom:14px;right:14px;z-index:2;
+  background:rgba(20,24,31,.76);color:#fff;
+  font-size:.76rem;font-weight:700;padding:5px 11px;border-radius:999px;
+  backdrop-filter:blur(8px);
 }
 .gallery-btn{
   position:absolute;top:50%;transform:translateY(-50%);
-  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
-  background:rgba(255,255,255,.94);color:var(--ink);font-size:22px;z-index:2;
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.94);color:var(--ink);z-index:2;
   display:grid;place-items:center;box-shadow:var(--shadow-sm);
-  transition:background .15s,transform .15s;
+  transition:background .15s,transform .15s,border-color .15s;
 }
-.gallery-btn:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.gallery-btn:hover{background:#fff;border-color:var(--orange-border);color:var(--orange-dark);transform:translateY(-50%) scale(1.06)}
 .gallery-btn.prev{left:12px}
 .gallery-btn.next{right:12px}
 .thumbs{
@@ -237,12 +251,12 @@ header{
   padding:2px 2px 6px;overscroll-behavior-x:contain;scrollbar-width:thin;
 }
 .thumbs img{
-  flex:0 0 74px;width:74px;height:74px;object-fit:cover;
-  border:2px solid var(--line);border-radius:12px;background:#fff;
+  flex:0 0 76px;width:76px;height:76px;object-fit:cover;
+  border:2px solid var(--line);border-radius:13px;background:#fff;
   opacity:.72;cursor:pointer;transition:opacity .18s,border-color .18s,transform .18s;
 }
 .thumbs img:hover{opacity:.95}
-.thumbs img.active{border-color:var(--orange);opacity:1;transform:translateY(-1px)}
+.thumbs img.active{border-color:var(--orange);opacity:1;transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,106,0,.18)}
 
 /* Product Info Card */
 .info,.order-card{
@@ -251,16 +265,17 @@ header{
   box-shadow:var(--shadow);min-width:0;width:100%;
 }
 .info{display:flex;flex-direction:column;gap:18px}
-.product-title{font-size:clamp(1.25rem,3.6vw,1.8rem);line-height:1.45;font-weight:800;overflow-wrap:anywhere}
+.product-title{font-size:clamp(1.26rem,3.6vw,1.82rem);line-height:1.45;font-weight:800;overflow-wrap:anywhere}
 .price-box{
-  background:#FAFBFD;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  background:linear-gradient(180deg,#FCFDFF 0%,#F7F9FC 100%);
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;
 }
 .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.current-price{font-size:clamp(1.65rem,5.5vw,2.1rem);font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere}
+.current-price{font-size:clamp(1.7rem,5.5vw,2.15rem);font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere;letter-spacing:-.02em}
 .old-price{font-size:1.02rem;color:#8D95A0;text-decoration:line-through;font-weight:600}
 .discount{
   background:var(--orange-soft);color:var(--orange-dark);border:1px solid var(--orange-border);
-  border-radius:999px;padding:4px 10px;font-weight:800;font-size:.78rem;
+  border-radius:999px;padding:4px 11px;font-weight:800;font-size:.78rem;
 }
 .variant-extra-note{
   margin-top:6px;font-size:.82rem;color:var(--muted);font-weight:600;
@@ -269,53 +284,52 @@ header{
 /* Countdown & Free Delivery */
 .offer-countdown-banner{
   background:linear-gradient(135deg,#FFF7F0 0%,#FFEBD9 100%);
-  border:1.5px solid var(--orange);
-  border-radius:14px;padding:12px 14px;text-align:center;
+  border:1.5px solid var(--orange-border);
+  border-radius:16px;padding:14px 14px;text-align:center;
 }
 .countdown-title{
   font-size:.9rem;font-weight:800;color:var(--orange-dark);
-  margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:7px;
 }
-.countdown-boxes{display:flex;align-items:center;justify-content:center;gap:6px}
+.countdown-boxes{display:flex;align-items:center;justify-content:center;gap:7px}
 .countdown-box{
-  min-width:52px;background:#fff;border:1px solid var(--orange-border);
-  border-radius:10px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;
+  min-width:54px;background:#fff;border:1px solid var(--orange-border);
+  border-radius:11px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;
   box-shadow:var(--shadow-sm);
 }
 .countdown-box span:first-child{
-  font-size:1.2rem;font-weight:800;color:var(--orange-dark);line-height:1.1;font-variant-numeric:tabular-nums;
+  font-size:1.22rem;font-weight:800;color:var(--orange-dark);line-height:1.1;font-variant-numeric:tabular-nums;
 }
 .cd-label{font-size:.68rem;font-weight:700;color:var(--muted);margin-top:2px}
 .countdown-sep{font-size:1.1rem;font-weight:800;color:var(--orange-dark);padding-bottom:12px}
 
 .free-delivery-banner{
-  margin-top:10px;display:flex;align-items:center;gap:10px;
-  background:var(--green-soft);border:1.5px solid var(--green);
+  margin-top:11px;display:flex;align-items:center;gap:10px;
+  background:var(--green-soft);border:1.5px solid var(--green-border);
   border-radius:12px;padding:10px 14px;color:var(--green);
-  font-weight:800;font-size:.92rem;
+  font-weight:800;font-size:.9rem;
 }
-.free-delivery-banner .fd-icon{font-size:1.25rem;flex-shrink:0;line-height:1}
 
 .description{
-  color:#4A515B;line-height:1.85;white-space:pre-line;font-size:.96rem;
+  color:#434B56;line-height:1.85;white-space:pre-line;font-size:.96rem;
   overflow-wrap:anywhere;border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);padding:15px 0;
+  border-bottom:1px solid var(--line);padding:16px 0;
 }
 
 /* Variants */
 .variants{display:flex;flex-direction:column;gap:15px;min-width:0}
 .variant-group{min-width:0}
-.variant-title{font-weight:800;font-size:.92rem;margin-bottom:8px;color:var(--ink)}
+.variant-title{font-weight:800;font-size:.9rem;margin-bottom:8px;color:var(--ink)}
 .variant-options{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
 .variant-btn{
-  max-width:100%;padding:9px 14px;border-radius:10px;
-  background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.9rem;
-  overflow-wrap:anywhere;transition:all .16s ease;
+  max-width:100%;padding:9px 15px;border-radius:11px;
+  background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:.88rem;
+  color:var(--ink);overflow-wrap:anywhere;transition:all .16s ease;
 }
 .variant-btn:hover{border-color:#FFC299;background:#FFFBF7}
 .variant-btn.active{
   border-color:var(--orange);background:var(--orange-soft);
-  color:var(--orange-dark);font-weight:800;box-shadow:0 2px 8px rgba(255,106,0,.14);
+  color:var(--orange-dark);font-weight:800;box-shadow:0 3px 10px rgba(255,106,0,.14);
 }
 
 /* Quantity Selector */
@@ -324,72 +338,79 @@ header{
   flex-wrap:wrap;gap:12px;padding:12px 16px;
   border:1px solid var(--line);border-radius:14px;background:#FAFBFD;min-width:0;
 }
-.quantity-label{font-weight:800;font-size:.94rem}
+.quantity-label{font-weight:800;font-size:.92rem;color:var(--ink)}
 .quantity-control{
   display:inline-flex;align-items:center;border:1.5px solid var(--line);
   border-radius:11px;overflow:hidden;background:#fff;flex-shrink:0;
 }
 .quantity-control button{
-  width:42px;height:40px;border:0;background:#F5F6F8;
-  color:var(--orange-dark);font-size:20px;font-weight:800;
+  width:42px;height:40px;border:0;background:#F4F6F9;
+  color:var(--orange-dark);display:grid;place-items:center;
   transition:background .15s;
 }
 .quantity-control button:hover:not(:disabled){background:var(--orange-soft)}
 .quantity-control button:disabled{opacity:.35;cursor:not-allowed}
-.quantity-control output{min-width:44px;text-align:center;font-weight:800;font-size:1rem}
+.quantity-control output{min-width:44px;text-align:center;font-weight:800;font-size:1rem;font-variant-numeric:tabular-nums}
 
-/* Trust Grid (4 items) */
-.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+/* Trust Grid */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
 @media(min-width:768px){.trust{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .trust-item{
-  display:flex;align-items:center;gap:11px;padding:15px;
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  display:flex;align-items:center;gap:12px;padding:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:17px;
   box-shadow:var(--shadow-sm);min-width:0;
+  transition:transform .18s ease,border-color .18s ease;
 }
+.trust-item:hover{transform:translateY(-2px);border-color:var(--orange-border)}
 .trust-icon{
-  width:38px;height:38px;border-radius:11px;background:var(--orange-soft);
+  width:42px;height:42px;border-radius:12px;background:var(--orange-soft);
+  border:1px solid var(--orange-border);
   color:var(--orange-dark);display:grid;place-items:center;flex-shrink:0;
 }
 .trust-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .trust-text strong{font-size:.88rem;font-weight:800;color:var(--ink)}
-.trust-text span{font-size:.76rem;color:var(--muted)}
+.trust-text span{font-size:.76rem;color:var(--muted);line-height:1.45}
 
 /* Order Form Section */
-.order-section{width:100%;max-width:820px;margin:28px auto 0;scroll-margin-top:84px}
-.order-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
-.order-head h2{font-size:clamp(1.2rem,3.6vw,1.5rem);line-height:1.45;font-weight:800}
-.order-head p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-top:5px}
+.order-section{width:100%;max-width:840px;margin:30px auto 0;scroll-margin-top:86px}
+.order-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.order-head h2{
+  font-size:clamp(1.2rem,3.6vw,1.5rem);line-height:1.45;font-weight:800;
+  display:flex;align-items:center;gap:10px;
+}
+.order-head-icon{
+  width:34px;height:34px;border-radius:10px;background:var(--orange-soft);
+  color:var(--orange-dark);border:1px solid var(--orange-border);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.order-head p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-top:6px}
 
-.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:17px}
 .form-grid>*{min-width:0}
 @media(min-width:640px){.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .field{display:flex;flex-direction:column;gap:7px;min-width:0;position:relative}
 .field label{font-size:.88rem;font-weight:800;line-height:1.5;color:var(--ink)}
 .control{
   display:block;width:100%;min-width:0;max-width:100%;
-  border:1.5px solid #DCE0E8;border-radius:12px;padding:12px 14px;
+  border:1.5px solid #DCE0E8;border-radius:13px;padding:12px 14px;
   background:#fff;outline:none;color:var(--ink);font-size:.95rem;
   transition:border-color .16s,box-shadow .16s;
 }
 .control:focus{border-color:var(--orange);box-shadow:0 0 0 3.5px rgba(255,106,0,.14)}
 .control.is-invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,45,32,.12)}
-textarea.control{min-height:86px;resize:vertical}
+textarea.control{min-height:88px;resize:vertical}
 
 /* Searchable Custom Combobox */
 .combo-wrap{position:relative;width:100%}
 .combo-input-wrap{position:relative;display:flex;align-items:center}
-.combo-input{
-  padding-right:64px;cursor:text;
-}
-.combo-input:disabled{
-  background:#F4F5F8;color:#9EA5B0;cursor:not-allowed;
-}
+.combo-input{padding-right:66px;cursor:text}
+.combo-input:disabled{background:#F4F5F8;color:#9EA5B0;cursor:not-allowed}
 .combo-clear{
   position:absolute;right:34px;top:50%;transform:translateY(-50%);
   width:24px;height:24px;border-radius:50%;border:0;
-  background:#ECEEF2;color:#555;font-size:14px;line-height:1;
-  display:none;place-items:center;
+  background:#ECEEF2;color:#555;display:none;place-items:center;
 }
+.combo-clear:hover{background:#DFE3EA;color:#111}
 .combo-clear.visible{display:grid}
 .combo-arrow{
   position:absolute;right:12px;top:50%;transform:translateY(-50%);
@@ -414,8 +435,112 @@ textarea.control{min-height:86px;resize:vertical}
 .combo-option:hover,.combo-option.highlighted{background:var(--orange-soft);color:var(--orange-dark)}
 .combo-option.selected{background:var(--orange);color:#fff;font-weight:700}
 .combo-option small{font-size:.75rem;opacity:.75}
-.combo-empty{
-  padding:16px 12px;text-align:center;color:var(--muted);font-size:.88rem;
+.combo-empty{padding:16px 12px;text-align:center;color:var(--muted);font-size:.88rem}
+
+/* Order Item Review Card (Inside Checkout Form before Summary) */
+.order-item-card{
+  background:linear-gradient(180deg,#FCFDFF 0%,#F7F9FC 100%);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.order-item-head{
+  display:flex;align-items:center;gap:8px;
+  font-size:.88rem;font-weight:800;color:var(--ink);
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.order-item-main{
+  display:flex;align-items:center;gap:14px;min-width:0;
+}
+.order-item-thumb{
+  width:78px;height:78px;border-radius:14px;object-fit:cover;
+  border:1px solid var(--line);background:#fff;flex-shrink:0;
+  box-shadow:var(--shadow-sm);
+}
+.order-item-info{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.order-item-title{
+  font-size:.96rem;font-weight:800;color:var(--ink);line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.order-item-price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.order-item-price{font-size:1.12rem;font-weight:800;color:var(--orange-dark)}
+.order-item-old-price{font-size:.84rem;color:#8D95A0;text-decoration:line-through;font-weight:600}
+.order-item-variants{
+  display:flex;flex-direction:column;gap:12px;
+  padding-top:12px;border-top:1px dashed #DCE0E8;
+}
+.order-item-variants .variant-title{font-size:.84rem;margin-bottom:6px;color:var(--muted)}
+.order-item-variants .variant-btn{padding:7px 12px;font-size:.84rem;border-radius:10px}
+.order-item-qty-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px solid var(--line);
+}
+.order-item-qty-row .quantity-label{font-size:.9rem}
+
+/* Payment Method Selector */
+.payment-section{
+  display:flex;flex-direction:column;gap:11px;
+}
+.payment-section-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:.9rem;font-weight:800;color:var(--ink);
+}
+.payment-grid{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+}
+@media(min-width:560px){.payment-grid.two-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.payment-card{
+  position:relative;display:flex;align-items:center;gap:12px;
+  width:100%;text-align:left;
+  padding:14px 15px;border-radius:15px;
+  background:#fff;border:1.5px solid var(--line);
+  transition:all .18s ease;cursor:pointer;
+}
+.payment-card:hover{border-color:#FFC299;background:#FFFBF7}
+.payment-card.active-cod{
+  border-color:var(--orange);background:var(--orange-soft);
+  box-shadow:0 4px 14px rgba(255,106,0,.12);
+}
+.payment-card.active-online{
+  border-color:var(--blue);background:var(--blue-soft);
+  box-shadow:0 4px 14px rgba(23,92,211,.12);
+}
+.payment-card-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;flex-shrink:0;
+  background:#F4F6F9;color:var(--muted);border:1px solid var(--line);
+  transition:all .18s ease;
+}
+.payment-card.active-cod .payment-card-icon{
+  background:#fff;color:var(--orange-dark);border-color:var(--orange-border);
+}
+.payment-card.active-online .payment-card-icon{
+  background:#fff;color:var(--blue);border-color:var(--blue-border);
+}
+.payment-card-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.payment-card-text strong{font-size:.92rem;font-weight:800;color:var(--ink)}
+.payment-card-text span{font-size:.77rem;color:var(--muted);line-height:1.45}
+.payment-radio{
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid #CBD2DC;display:grid;place-items:center;flex-shrink:0;
+  transition:border-color .16s ease;
+}
+.payment-radio::after{
+  content:"";width:10px;height:10px;border-radius:50%;
+  background:transparent;transform:scale(0);transition:transform .16s ease,background .16s ease;
+}
+.payment-card.active-cod .payment-radio{border-color:var(--orange)}
+.payment-card.active-cod .payment-radio::after{background:var(--orange);transform:scale(1)}
+.payment-card.active-online .payment-radio{border-color:var(--blue)}
+.payment-card.active-online .payment-radio::after{background:var(--blue);transform:scale(1)}
+
+.payment-info-note{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:11px 13px;border-radius:12px;font-size:.82rem;line-height:1.6;font-weight:600;
+  background:var(--blue-soft);color:#175CD3;border:1px solid var(--blue-border);
 }
 
 /* Order Summary */
@@ -431,11 +556,16 @@ textarea.control{min-height:86px;resize:vertical}
   border-top:1.5px dashed #DCE0E8;padding-top:13px;margin-top:2px;
   font-size:1.08rem;font-weight:800;line-height:1.5;
 }
-.summary-total span:last-child{color:var(--orange-dark);text-align:right;font-size:1.18rem}
+.summary-total span:last-child{color:var(--orange-dark);text-align:right;font-size:1.2rem}
+
+.privacy-note{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:.78rem;color:var(--muted);line-height:1.6;text-align:center;
+}
 
 /* Contact Support */
 .contact-support{
-  max-width:820px;margin:26px auto 0;padding:clamp(18px,3vw,26px);
+  max-width:840px;margin:28px auto 0;padding:clamp(18px,3vw,26px);
   background:linear-gradient(145deg,#fff 0%,#FFF8F2 100%);
   border:1px solid var(--orange-border);border-radius:var(--radius);box-shadow:var(--shadow);
 }
@@ -453,25 +583,13 @@ textarea.control{min-height:86px;resize:vertical}
 }
 .contact a:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#FFC49D}
 .contact a.wa{background:var(--green);color:#fff;border-color:var(--green)}
-
-/* Sticky Mobile CTA */
-.sticky-cta{
-  position:fixed;bottom:0;left:0;right:0;z-index:60;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
-  border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.06);
-}
-.sticky-price-wrap{display:flex;flex-direction:column;min-width:0}
-.sticky-label{font-size:.7rem;color:var(--muted);font-weight:700}
-.sticky-price{font-size:1.18rem;font-weight:800;color:var(--orange-dark);overflow-wrap:anywhere}
-@media(min-width:992px){body{padding-bottom:0}.sticky-cta{display:none!important}}
+.contact a.wa:hover{background:#05603A;border-color:#05603A}
 
 /* Footer */
-footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:28px 16px}
-.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;margin-bottom:16px}
-.footer-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.88rem}
-.footer-nav a:hover{text-decoration:underline}
+footer{background:linear-gradient(180deg,#DF5900 0%,#C84D00 100%);color:#fff;text-align:center;margin-top:44px;padding:30px 16px}
+.footer-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin-bottom:16px}
+.footer-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;opacity:.94}
+.footer-nav a:hover{text-decoration:underline;opacity:1}
 .watermark{display:flex;justify-content:center;align-items:center;gap:7px;margin-bottom:10px;font-size:.8rem}
 .watermark img{width:120px;height:26px;object-fit:contain}
 .copyright{font-size:.78rem;color:rgba(255,255,255,.88)}
@@ -484,33 +602,33 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
 @media(min-width:600px){.toast-container{left:auto;align-items:flex-end}}
 .toast{
   pointer-events:auto;max-width:420px;width:100%;
-  background:#191919;color:#fff;padding:13px 16px;border-radius:14px;
+  background:#14181F;color:#fff;padding:13px 16px;border-radius:14px;
   font-size:.9rem;font-weight:600;line-height:1.5;
   box-shadow:var(--shadow-lg);display:flex;align-items:flex-start;gap:10px;
   animation:toastIn .22s ease;
 }
 .toast.error{background:#B42318}
-.toast.success{background:#087A43}
+.toast.success{background:#067647}
 @keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
 /* Success Modal */
 .success-modal{
   position:fixed;inset:0;z-index:1000;display:flex;align-items:center;
   justify-content:center;padding:16px;background:rgba(15,18,24,.68);
-  backdrop-filter:blur(5px);
+  backdrop-filter:blur(6px);
   opacity:0;visibility:hidden;pointer-events:none;transition:.22s ease;
 }
 .success-modal.active{opacity:1;visibility:visible;pointer-events:auto}
 .success-card{
   width:min(440px,100%);max-height:90dvh;overflow:auto;background:#fff;
-  border-radius:24px;padding:30px 24px;text-align:center;box-shadow:var(--shadow-lg);
+  border-radius:24px;padding:32px 24px;text-align:center;box-shadow:var(--shadow-lg);
   transform:scale(.95);transition:transform .22s ease;
 }
 .success-modal.active .success-card{transform:scale(1)}
 .success-icon{
-  width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
-  background:var(--green-soft);border:2px solid var(--green);
-  color:var(--green);font-size:32px;font-weight:800;margin:0 auto 16px;
+  width:70px;height:70px;border-radius:50%;display:grid;place-items:center;
+  background:var(--green-soft);border:2px solid var(--green-border);
+  color:var(--green);margin:0 auto 16px;
 }
 .success-card h2{font-size:1.38rem;margin-bottom:8px;font-weight:800}
 .success-card p{color:var(--muted);line-height:1.75;margin-bottom:12px;font-size:.94rem}
@@ -528,10 +646,11 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
 }
 .lightbox img{max-width:100%;max-height:86dvh;object-fit:contain;border-radius:10px}
 .lightbox-close{
-  position:absolute;top:14px;right:18px;color:#fff;
-  background:rgba(255,255,255,.15);border:0;width:42px;height:42px;border-radius:50%;
-  font-size:26px;display:grid;place-items:center;
+  position:absolute;top:16px;right:18px;color:#fff;
+  background:rgba(255,255,255,.16);border:0;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;transition:background .15s;
 }
+.lightbox-close:hover{background:rgba(255,255,255,.26)}
 
 @media(max-width:360px){
   .container{padding-inline:10px}
@@ -539,6 +658,7 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
   .info,.order-card{padding:14px}
   .thumbs img{flex-basis:62px;width:62px;height:62px}
   .countdown-box{min-width:44px;padding:4px 2px}
+  .order-item-thumb{width:64px;height:64px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -557,13 +677,16 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img class="brand-logo" src="https://www.ghotimarket.com/logo.png" alt="GHOTI MARKET" width="40" height="40">
+      <img class="brand-logo" src="https://www.ghotimarket.com/logo.png" alt="GHOTI MARKET" width="42" height="42">
       <div class="brand-meta">
         <span class="brand-name">GHOTI MARKET</span>
         <span id="header-product-title" class="header-title">পণ্য লোড হচ্ছে...</span>
       </div>
     </div>
-    <button id="header-order-btn" class="btn" type="button">অর্ডার করুন</button>
+    <button id="header-order-btn" class="btn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>অর্ডার করুন</span>
+    </button>
   </div>
 </header>
 
@@ -587,17 +710,25 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
   <!-- Error Screen -->
   <section id="message-screen" class="screen hidden">
     <div class="error-card">
-      <div class="error-icon">!</div>
-      <h2 id="error-title">পণ্যটি খুঁজে পাওয়া যায়নি</h2>
-      <p id="error-desc">এই পণ্যটি বর্তমানে উপলভ্য নয়।</p>
-      <a class="btn" href="https://www.ghotimarket.com">মূল ওয়েবসাইটে ফিরে যান</a>
+      <div class="error-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h2 id="error-title">পণ্যটি খুঁজে পাওয়া যায়নি</h2>
+      <p id="error-desc">এই পণ্যটি বর্তমানে উপলভ্য নয়।</p>
+      <a class="btn" href="https://www.ghotimarket.com">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>মূল ওয়েবসাইটে ফিরে যান</span>
+      </a>
     </div>
   </section>
 
   <!-- Product Landing Content -->
   <section id="product-section" class="product-wrap hidden">
     <div class="hero">
-      <span class="badge">★ PREMIUM PRODUCT</span>
+      <span class="badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>PREMIUM PRODUCT</span>
+      </span>
       <h1 id="typed-text" aria-live="polite">আপনার পছন্দের পণ্য</h1>
     </div>
 
@@ -606,8 +737,12 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
       <div class="gallery">
         <div class="main-image loading" id="main-gallery-box">
           <img id="main-product-image" src="" alt="পণ্যের ছবি">
-          <button id="prev-img" class="gallery-btn prev hidden" type="button" aria-label="আগের ছবি">‹</button>
-          <button id="next-img" class="gallery-btn next hidden" type="button" aria-label="পরের ছবি">›</button>
+          <button id="prev-img" class="gallery-btn prev hidden" type="button" aria-label="আগের ছবি">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button id="next-img" class="gallery-btn next hidden" type="button" aria-label="পরের ছবি">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
           <span id="gallery-counter" class="gallery-counter hidden">1 / 1</span>
         </div>
         <div id="thumbnail-container" class="thumbs"></div>
@@ -616,7 +751,10 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
       <!-- Product Details & Action -->
       <div class="info">
         <div id="offer-countdown-banner" class="offer-countdown-banner hidden">
-          <div class="countdown-title">⚡ এই প্রোডাক্টের অফার শেষ হবে</div>
+          <div class="countdown-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>এই প্রোডাক্টের অফার শেষ হবে</span>
+          </div>
           <div class="countdown-boxes">
             <div class="countdown-box"><span id="cd-days">00</span><span class="cd-label">দিন</span></div>
             <div class="countdown-sep">:</div>
@@ -640,7 +778,7 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
           </div>
           <div id="variant-extra-note" class="variant-extra-note hidden"></div>
           <div id="free-delivery-banner" class="free-delivery-banner hidden">
-            <span class="fd-icon">🚚</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             <span class="fd-text">এই প্রোডাক্ট ফ্রিতেই ডেলিভারি নিতে পারবেন!</span>
           </div>
         </div>
@@ -652,32 +790,47 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
         <div class="quantity-box">
           <span class="quantity-label">পরিমাণ (Quantity)</span>
           <div class="quantity-control">
-            <button type="button" id="quantity-minus" aria-label="পরিমাণ কমান">−</button>
+            <button type="button" id="quantity-minus" aria-label="পরিমাণ কমান">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
             <output id="quantity-value" aria-live="polite">1</output>
-            <button type="button" id="quantity-plus" aria-label="পরিমাণ বাড়ান">+</button>
+            <button type="button" id="quantity-plus" aria-label="পরিমাণ বাড়ান">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
 
-        <button id="scroll-to-order" class="btn primary-wide" type="button">🛒 এখনই অর্ডার করুন</button>
+        <button id="scroll-to-order" class="btn primary-wide" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>এখনই অর্ডার করুন</span>
+        </button>
       </div>
     </div>
 
     <!-- Trust Section -->
     <div class="trust" aria-label="আমাদের সেবাসমূহ">
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">💵</span>
-        <div class="trust-text"><strong>ক্যাশ অন ডেলিভারি</strong><span>পণ্য হাতে পেয়ে মূল্য পরিশোধ</span></div>
+        <span class="trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+        </span>
+        <div class="trust-text"><strong>সহজ পেমেন্ট ব্যবস্থা</strong><span>অনলাইন ও ক্যাশ অন ডেলিভারি সুবিধা</span></div>
       </div>
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">🎧</span>
-        <div class="trust-text"><strong>কাস্টমার সাপোর্ট</strong><span>দ্রুত যোগাযোগ ও সহায়তা</span></div>
+        <span class="trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </span>
+        <div class="trust-text"><strong>কাস্টমার সাপোর্ট</strong><span>দ্রুত যোগাযোগ ও সহায়তা</span></div>
       </div>
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">✓</span>
-        <div class="trust-text"><strong>সহজ অর্ডার প্রক্রিয়া</strong><span>মাত্র কয়েকটি ধাপে অর্ডার</span></div>
+        <span class="trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <div class="trust-text"><strong>সহজ অর্ডার প্রক্রিয়া</strong><span>মাত্র কয়েকটি ধাপে অর্ডার</span></div>
       </div>
       <div class="trust-item">
-        <span class="trust-icon" aria-hidden="true">🔒</span>
+        <span class="trust-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
         <div class="trust-text"><strong>নিরাপদ কেনাকাটা</strong><span>আপনার তথ্য সম্পূর্ণ সুরক্ষিত</span></div>
       </div>
     </div>
@@ -686,8 +839,13 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
     <section class="order-section" id="order-form-section">
       <div class="order-card">
         <div class="order-head">
-          <h2>✓ অর্ডার করতে আপনার তথ্য দিন</h2>
-          <p>সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন। অর্ডার নিশ্চিত করতে আপনার সঙ্গে যোগাযোগ করা হতে পারে।</p>
+          <h2>
+            <span class="order-head-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span>অর্ডার করতে আপনার তথ্য দিন</span>
+          </h2>
+          <p>সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন। অর্ডার নিশ্চিত করতে আপনার সঙ্গে যোগাযোগ করা হতে পারে।</p>
         </div>
 
         <form id="checkout-form" class="form-grid" novalidate>
@@ -719,8 +877,12 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
                     aria-expanded="false"
                     aria-controls="jela-listbox"
                   >
-                  <button type="button" id="jela-clear" class="combo-clear" aria-label="জেলা মুছুন">×</button>
-                  <span class="combo-arrow" aria-hidden="true">▾</span>
+                  <button type="button" id="jela-clear" class="combo-clear" aria-label="জেলা মুছুন">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                  <span class="combo-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
                 </div>
                 <div id="jela-listbox" class="combo-dropdown" role="listbox" aria-label="জেলার তালিকা"></div>
               </div>
@@ -743,8 +905,12 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
                     aria-expanded="false"
                     aria-controls="thana-listbox"
                   >
-                  <button type="button" id="thana-clear" class="combo-clear" aria-label="উপজেলা মুছুন">×</button>
-                  <span class="combo-arrow" aria-hidden="true">▾</span>
+                  <button type="button" id="thana-clear" class="combo-clear" aria-label="উপজেলা মুছুন">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                  <span class="combo-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
                 </div>
                 <div id="thana-listbox" class="combo-dropdown" role="listbox" aria-label="উপজেলার তালিকা"></div>
               </div>
@@ -765,15 +931,54 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
             <textarea class="control" id="cust-note" maxlength="1000" placeholder="কোনো বিশেষ নির্দেশনা থাকলে লিখুন"></textarea>
           </div>
 
-          <div class="quantity-box">
-            <span class="quantity-label">অর্ডারের পরিমাণ</span>
-            <div class="quantity-control">
-              <button type="button" id="quantity-minus-form" aria-label="পরিমাণ কমান">−</button>
-              <output id="quantity-value-form">1</output>
-              <button type="button" id="quantity-plus-form" aria-label="পরিমাণ বাড়ান">+</button>
+          <!-- Enhanced Order Item Card: Product Image + Price + Variants + Quantity -->
+          <div class="order-item-card" aria-label="নির্বাচিত পণ্য">
+            <div class="order-item-head">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--orange-dark)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>আপনার নির্বাচিত পণ্য</span>
+            </div>
+
+            <div class="order-item-main">
+              <img id="form-product-image" class="order-item-thumb" src="" alt="নির্বাচিত পণ্যের ছবি">
+              <div class="order-item-info">
+                <div id="form-product-name" class="order-item-title">পণ্য</div>
+                <div class="order-item-price-row">
+                  <span id="form-product-price" class="order-item-price">৳ 0</span>
+                  <span id="form-old-price" class="order-item-old-price hidden"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="form-variants-wrapper" class="order-item-variants hidden"></div>
+
+            <div class="order-item-qty-row">
+              <span class="quantity-label">অর্ডারের পরিমাণ</span>
+              <div class="quantity-control">
+                <button type="button" id="quantity-minus-form" aria-label="পরিমাণ কমান">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+                <output id="quantity-value-form">1</output>
+                <button type="button" id="quantity-plus-form" aria-label="পরিমাণ বাড়ান">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
             </div>
           </div>
 
+          <!-- Payment Method Selector -->
+          <div class="payment-section" id="payment-method-section">
+            <div class="payment-section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--orange-dark)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              <span>পেমেন্ট পদ্ধতি নির্বাচন করুন *</span>
+            </div>
+            <div id="payment-options-grid" class="payment-grid"></div>
+            <div id="online-payment-note" class="payment-info-note hidden">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:2px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span>অর্ডার সাবমিট করার পর আপনাকে নিরাপদ অনলাইন পেমেন্ট পেজে নিয়ে যাওয়া হবে।</span>
+            </div>
+          </div>
+
+          <!-- Order Summary -->
           <div class="summary">
             <div class="summary-row"><span>প্রতি পণ্যের মূল্য:</span><span id="summary-unit-price">৳ 0</span></div>
             <div class="summary-row"><span>পরিমাণ:</span><span id="summary-quantity">1 টি</span></div>
@@ -784,19 +989,23 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
           </div>
 
           <button type="submit" id="submit-order-btn" class="btn primary-wide">
+            <span id="btn-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
             <span id="btn-text">অর্ডার কনফার্ম করুন</span>
             <span id="btn-spinner" class="spinner hidden"></span>
           </button>
 
-          <p style="font-size:.78rem;color:var(--muted);line-height:1.7">
-            আপনার দেওয়া তথ্য শুধুমাত্র অর্ডার প্রক্রিয়াকরণ ও ডেলিভারির জন্য ব্যবহার করা হবে।
+          <p class="privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>আপনার দেওয়া তথ্য শুধুমাত্র অর্ডার প্রক্রিয়াকরণ ও ডেলিভারির জন্য ব্যবহার করা হবে।</span>
           </p>
         </form>
       </div>
     </section>
 
     <!-- Contact Support -->
-    <section id="contact-support-section" class="contact-support hidden" aria-label="যোগাযোগ ও সহায়তা">
+    <section id="contact-support-section" class="contact-support hidden" aria-label="যোগাযোগ ও সহায়তা">
       <div class="contact-support-head">
         <span class="contact-support-kicker">CUSTOMER SUPPORT</span>
         <h2>কোনো প্রশ্ন আছে?</h2>
@@ -807,25 +1016,21 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
   </section>
 </main>
 
-<!-- Mobile Sticky CTA -->
-<div id="sticky-mobile-cta" class="sticky-cta hidden">
-  <div class="sticky-price-wrap">
-    <span class="sticky-label">সর্বমোট মূল্য</span>
-    <span id="sticky-price-text" class="sticky-price">৳ 0</span>
-  </div>
-  <button id="sticky-order-btn" class="btn" type="button">অর্ডার করুন</button>
-</div>
-
 <!-- Order Success Modal -->
 <div id="order-success-modal" class="success-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
   <div class="success-card">
-    <div class="success-icon">✓</div>
+    <div class="success-icon" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
     <h2 id="success-modal-title">অর্ডার সফল হয়েছে!</h2>
     <p>আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে। ধন্যবাদ GHOTI MARKET-এর সঙ্গে থাকার জন্য।</p>
     <div id="success-order-id" class="order-id-pill hidden"></div>
     <p>Ghoti Market অ্যাপ খুলতে নিচের বাটনে চাপ দিন।</p>
     <div class="success-actions">
-      <a id="play-store-fallback" href="https://play.google.com/store/apps/details?id=com.ghotimarket.app" class="btn primary-wide">Ghoti Market অ্যাপ খুলুন</a>
+      <a id="play-store-fallback" href="https://play.google.com/store/apps/details?id=com.ghotimarket.app" class="btn primary-wide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Ghoti Market অ্যাপ খুলুন</span>
+      </a>
       <button id="success-close" class="btn btn-secondary primary-wide" type="button">বন্ধ করুন</button>
     </div>
   </div>
@@ -848,8 +1053,10 @@ footer{background:#D45800;color:#fff;text-align:center;margin-top:40px;padding:2
 </footer>
 
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="Product image preview">
-  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="ছবি বন্ধ করুন">×</button>
-  <img id="lightbox-image" src="" alt="পণ্যের বড় ছবি">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="ছবি বন্ধ করুন">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img id="lightbox-image" src="" alt="পণ্যের বড় ছবি">
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -873,6 +1080,7 @@ if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
 
 const db = firebase.firestore();
 const WORKER_NOTIFY_BASE = "https://order-notification.ghotimarket.com/orders";
+const ONLINE_PAYMENT_REDIRECT_BASE = "https://landing.ghotimarket.com/pay?";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ghotimarket.app";
 const MAX_QUANTITY = 99;
 const DEFAULT_INSIDE_DHAKA_CHARGE = 60;
@@ -885,6 +1093,7 @@ let productImages = [];
 let quantity = 1;
 let currentDeliveryCharge = 0;
 let currentDeliveryLocation = "";
+let selectedPaymentMethod = "cod"; // "cod" | "online"
 let successRedirectStarted = false;
 let isSubmitting = false;
 let countdownInterval = null;
@@ -996,7 +1205,6 @@ const DISTRICT_EN_MAP = {
   "ময়মনসিংহ":"mymensingh","জামালপুর":"jamalpur","নেত্রকোণা":"netrokona netrakona","শেরপুর":"sherpur"
 };
 
-// জনপ্রিয় থানা/উপজেলার ইংরেজি নাম + বাংলা ফোনেটিক রূপান্তর
 const UPAZILA_EN_OVERRIDES = {
   "সদর":"sadar","ধানমন্ডি":"dhanmondi","মিরপুর":"mirpur","গুলশান":"gulshan",
   "উত্তরা":"uttara","মোহাম্মদপুর":"mohammadpur","সাভার":"savar","ধামরাই":"dhamrai",
@@ -1011,7 +1219,19 @@ const UPAZILA_EN_OVERRIDES = {
   "ঈশ্বরদী":"ishwardi","শাহজাদপুর":"shahjadpur","চকোরিয়া":"chakaria","টেকনাফ":"teknaf"
 };
 
-// বাংলা থেকে সহজ ফোনেটিক ইংরেজি তৈরি (যে কোনো উপজেলা ইংরেজিতে খুঁজতে)
+// Reusable SVG Icons
+const SVG_ICONS = {
+  checkCircle: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+  card: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`,
+  cash: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+  arrowRight: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
+  phone: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  whatsapp: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L.06 24l6.3-1.65a11.86 11.86 0 0 0 5.7 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.28c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>`,
+  toastInfo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+  toastError: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+  toastSuccess: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:1px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+};
+
 function bnToPhoneticEn(text) {
   const map = {
     "অ":"o","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri","এ":"e","ঐ":"oi","ও":"o","ঔ":"ou",
@@ -1052,7 +1272,11 @@ function showToast(message, type = "info") {
   const container = $("toast-container");
   const toast = document.createElement("div");
   toast.className = `toast ${type}`;
-  toast.textContent = message;
+  const iconWrap = document.createElement("span");
+  iconWrap.innerHTML = type === "error" ? SVG_ICONS.toastError : (type === "success" ? SVG_ICONS.toastSuccess : SVG_ICONS.toastInfo);
+  const textSpan = document.createElement("span");
+  textSpan.textContent = message;
+  toast.append(iconWrap, textSpan);
   container.appendChild(toast);
   setTimeout(() => {
     toast.style.opacity = "0";
@@ -1074,11 +1298,33 @@ const safeNumber = value => {
   return Number.isFinite(number) && number > 0 ? number : 0;
 };
 
-function isFreeDeliveryActive() {
-  if (!currentProductData) return false;
-  const value = currentProductData.freeDelivery;
+function parseTruthyBool(value) {
   return value === true || value === 1 ||
     (typeof value === "string" && ["true", "1", "yes"].includes(value.trim().toLowerCase()));
+}
+
+function isFreeDeliveryActive() {
+  if (!currentProductData) return false;
+  return parseTruthyBool(currentProductData.freeDelivery);
+}
+
+// পেমেন্ট মেথড লজিক:
+// 1. onlinePayment:true এবং cashOnDelivery:false -> শুধু Online Payment
+// 2. onlinePayment:true এবং cashOnDelivery:true (অথবা cashOnDelivery না থাকলে) -> দুইটাই দেখাবে
+// 3. দুইটা ফিল্ডই না থাকলে বা onlinePayment:false -> শুধু Cash On Delivery
+function getAvailablePaymentOptions(product) {
+  if (!product) return { online: false, cod: true };
+  const online = parseTruthyBool(product.onlinePayment);
+  const hasCodField = product.cashOnDelivery !== undefined && product.cashOnDelivery !== null && product.cashOnDelivery !== "";
+  const cod = hasCodField ? parseTruthyBool(product.cashOnDelivery) : true;
+
+  if (online && !cod) {
+    return { online: true, cod: false };
+  }
+  if (online && cod) {
+    return { online: true, cod: true };
+  }
+  return { online: false, cod: true };
 }
 
 function parseDeliveryCharge(val, defaultVal) {
@@ -1142,7 +1388,7 @@ function createSearchableCombobox({ wrapId, inputId, hiddenId, listboxId, clearI
     if (!filtered.length) {
       const empty = document.createElement("div");
       empty.className = "combo-empty";
-      empty.textContent = "কোনো ফলাফল পাওয়া যায়নি";
+      empty.textContent = "কোনো ফলাফল পাওয়া যায়নি";
       listbox.appendChild(empty);
       return;
     }
@@ -1200,12 +1446,7 @@ function createSearchableCombobox({ wrapId, inputId, hiddenId, listboxId, clearI
     wrap.classList.remove("open");
     input.setAttribute("aria-expanded", "false");
     input.removeAttribute("aria-activedescendant");
-    // বৈধ ভ্যালু না থাকলে ইনপুট রিসেট করা যাতে ভুল নাম না থাকে
-    if (hidden.value) {
-      input.value = hidden.value;
-    } else {
-      input.value = "";
-    }
+    input.value = hidden.value ? hidden.value : "";
     updateClearBtn();
   }
 
@@ -1230,16 +1471,13 @@ function createSearchableCombobox({ wrapId, inputId, hiddenId, listboxId, clearI
     clearBtn.classList.toggle("visible", !input.disabled && Boolean(input.value || hidden.value));
   }
 
-  input.addEventListener("focus", () => {
-    openDropdown();
-  });
+  input.addEventListener("focus", openDropdown);
 
   input.addEventListener("input", () => {
     if (!wrap.classList.contains("open")) {
       wrap.classList.add("open");
       input.setAttribute("aria-expanded", "true");
     }
-    // ইউজার টাইপ করলে আগের সিলেকশন ক্লিয়ার হবে যতক্ষণ না নতুন valid অপশন বেছে নেয়
     if (hidden.value && input.value.trim() !== hidden.value) {
       hidden.value = "";
       if (typeof onSelect === "function") onSelect("");
@@ -1342,9 +1580,7 @@ function initializeAddressSystem() {
     hiddenId: "cust-thana",
     listboxId: "thana-listbox",
     clearId: "thana-clear",
-    onSelect: () => {
-      updateDeliveryLocationAndCharge();
-    }
+    onSelect: () => updateDeliveryLocationAndCharge()
   });
 
   jelaCombobox = createSearchableCombobox({
@@ -1418,7 +1654,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("header-order-btn").addEventListener("click", scrollToOrder);
   $("scroll-to-order").addEventListener("click", scrollToOrder);
-  $("sticky-order-btn").addEventListener("click", scrollToOrder);
   $("lightbox-close").addEventListener("click", closeLightbox);
   $("lightbox").addEventListener("click", event => {
     if (event.target === $("lightbox")) closeLightbox();
@@ -1437,18 +1672,18 @@ document.addEventListener("DOMContentLoaded", () => {
 async function loadProduct() {
   const slug = extractProductSlug();
   if (!slug) {
-    showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "সঠিক প্রোডাক্ট লিংক দিয়ে আবার চেষ্টা করুন।");
+    showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "সঠিক প্রোডাক্ট লিংক দিয়ে আবার চেষ্টা করুন।");
     return;
   }
   try {
     const snapshot = await db.collection("landing_product").where("productSlug", "==", slug).limit(1).get();
     if (snapshot.empty) {
-      showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "এই পণ্যটি বর্তমানে উপলভ্য নয়।");
+      showErrorScreen("পণ্যটি খুঁজে পাওয়া যায়নি", "এই পণ্যটি বর্তমানে উপলভ্য নয়।");
       return;
     }
     currentProductData = snapshot.docs[0].data();
     if (currentProductData.active !== true) {
-      showErrorScreen("পণ্যটি অনুপলব্ধ", "এই পণ্যটি বর্তমানে বিক্রির জন্য সক্রিয় নয়।");
+      showErrorScreen("পণ্যটি অনুপলব্ধ", "এই পণ্যটি বর্তমানে বিক্রির জন্য সক্রিয় নয়।");
       return;
     }
     renderProductPage(currentProductData);
@@ -1463,7 +1698,6 @@ function showErrorScreen(title, description) {
   $("loading-screen").classList.add("hidden");
   $("product-section").classList.add("hidden");
   $("headline-container").classList.add("hidden");
-  $("sticky-mobile-cta").classList.add("hidden");
   $("error-title").textContent = title;
   $("error-desc").textContent = description;
   $("message-screen").classList.remove("hidden");
@@ -1493,7 +1727,6 @@ function renderProductPage(product) {
   $("loading-screen").classList.add("hidden");
   $("message-screen").classList.add("hidden");
   $("product-section").classList.remove("hidden");
-  $("sticky-mobile-cta").classList.remove("hidden");
 
   const name = String(product.productName || "Product");
   const description = String(product.productDescription || "");
@@ -1531,6 +1764,7 @@ function renderProductPage(product) {
   $("header-product-title").textContent = name;
   animateHeroTitle(name);
   $("product-name").textContent = name;
+  $("form-product-name").textContent = name;
   $("product-description").textContent = description;
   $("product-description").classList.toggle("hidden", !description.trim());
 
@@ -1545,8 +1779,89 @@ function renderProductPage(product) {
   setupOfferCountdown(product);
   setupImageGallery(productImages);
   setupVariants(Array.isArray(product.variants) ? product.variants : []);
+  setupPaymentMethods(product);
   setupContactButtons(product);
   updateDeliveryLocationAndCharge();
+}
+
+function setupPaymentMethods(product) {
+  const options = getAvailablePaymentOptions(product);
+  const grid = $("payment-options-grid");
+  grid.replaceChildren();
+
+  const optionCount = (options.cod ? 1 : 0) + (options.online ? 1 : 0);
+  grid.classList.toggle("two-options", optionCount === 2);
+
+  if (options.online && !options.cod) {
+    selectedPaymentMethod = "online";
+  } else {
+    selectedPaymentMethod = "cod";
+  }
+
+  if (options.cod) {
+    const codBtn = document.createElement("button");
+    codBtn.type = "button";
+    codBtn.className = "payment-card";
+    codBtn.dataset.method = "cod";
+    codBtn.setAttribute("role", "radio");
+    codBtn.innerHTML = `
+      <span class="payment-card-icon">${SVG_ICONS.cash}</span>
+      <span class="payment-card-text">
+        <strong>ক্যাশ অন ডেলিভারি</strong>
+        <span>পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন</span>
+      </span>
+      <span class="payment-radio" aria-hidden="true"></span>
+    `;
+    codBtn.addEventListener("click", () => selectPaymentMethod("cod"));
+    grid.appendChild(codBtn);
+  }
+
+  if (options.online) {
+    const onlineBtn = document.createElement("button");
+    onlineBtn.type = "button";
+    onlineBtn.className = "payment-card";
+    onlineBtn.dataset.method = "online";
+    onlineBtn.setAttribute("role", "radio");
+    onlineBtn.innerHTML = `
+      <span class="payment-card-icon">${SVG_ICONS.card}</span>
+      <span class="payment-card-text">
+        <strong>অনলাইন পেমেন্ট</strong>
+        <span>বিকাশ, নগদ বা কার্ডে নিরাপদ পেমেন্ট</span>
+      </span>
+      <span class="payment-radio" aria-hidden="true"></span>
+    `;
+    onlineBtn.addEventListener("click", () => selectPaymentMethod("online"));
+    grid.appendChild(onlineBtn);
+  }
+
+  selectPaymentMethod(selectedPaymentMethod);
+}
+
+function selectPaymentMethod(method) {
+  selectedPaymentMethod = method;
+  const grid = $("payment-options-grid");
+  [...grid.children].forEach(card => {
+    const isCod = card.dataset.method === "cod";
+    const isSelected = card.dataset.method === method;
+    card.setAttribute("aria-checked", isSelected ? "true" : "false");
+    card.classList.toggle("active-cod", isSelected && isCod);
+    card.classList.toggle("active-online", isSelected && !isCod);
+  });
+
+  $("online-payment-note").classList.toggle("hidden", method !== "online");
+
+  const submitBtn = $("submit-order-btn");
+  if (!isSubmitting) {
+    if (method === "online") {
+      submitBtn.classList.add("btn-online");
+      $("btn-icon").innerHTML = SVG_ICONS.arrowRight;
+      $("btn-text").textContent = "পেমেন্ট করতে এগিয়ে যান";
+    } else {
+      submitBtn.classList.remove("btn-online");
+      $("btn-icon").innerHTML = SVG_ICONS.checkCircle;
+      $("btn-text").textContent = "অর্ডার কনফার্ম করুন";
+    }
+  }
 }
 
 function setupOfferCountdown(product) {
@@ -1584,6 +1899,18 @@ function setupOfferCountdown(product) {
   countdownInterval = setInterval(updateCountdown, 1000);
 }
 
+function syncFormProductImage() {
+  const formImg = $("form-product-image");
+  const currentUrl = productImages[activeImageIndex] || productImages[0] || "";
+  if (currentUrl) {
+    formImg.src = currentUrl;
+    formImg.classList.remove("hidden");
+  } else {
+    formImg.removeAttribute("src");
+    formImg.classList.add("hidden");
+  }
+}
+
 function setupImageGallery(images) {
   const box = $("main-gallery-box");
   const main = $("main-product-image");
@@ -1592,10 +1919,12 @@ function setupImageGallery(images) {
   thumbs.replaceChildren();
   activeImageIndex = 0;
 
+  syncFormProductImage();
+
   if (!images.length) {
     box.classList.remove("loading");
     main.removeAttribute("src");
-    main.alt = "পণ্যের ছবি পাওয়া যায়নি";
+    main.alt = "পণ্যের ছবি পাওয়া যায়নি";
     $("prev-img").classList.add("hidden");
     $("next-img").classList.add("hidden");
     counter.classList.add("hidden");
@@ -1674,6 +2003,7 @@ function updateActiveImage() {
   [...$("thumbnail-container").children].forEach((image, index) => {
     image.classList.toggle("active", index === activeImageIndex);
   });
+  syncFormProductImage();
 }
 
 function openCurrentLightbox() {
@@ -1687,10 +2017,19 @@ function closeLightbox() {
   $("lightbox-image").removeAttribute("src");
 }
 
-function setupVariants(variants) {
-  const wrapper = $("variants-wrapper");
-  wrapper.replaceChildren();
-  selectedVariantState = {};
+function syncVariantButtonsUI() {
+  document.querySelectorAll("[data-variant-name]").forEach(btn => {
+    const vName = btn.dataset.variantName;
+    const vValue = btn.dataset.variantValue;
+    const selected = selectedVariantState[vName];
+    btn.classList.toggle("active", Boolean(selected && selected.value === vValue));
+  });
+}
+
+function buildVariantGroupsInto(container, variants) {
+  container.replaceChildren();
+  let renderedCount = 0;
+
   variants.forEach(variant => {
     if (!variant || !variant.name || !Array.isArray(variant.values) || !variant.values.length) return;
     const group = document.createElement("div");
@@ -1700,32 +2039,49 @@ function setupVariants(variants) {
     title.textContent = variant.name;
     const options = document.createElement("div");
     options.className = "variant-options";
-    let firstValid = true;
+
     variant.values.forEach(valueObject => {
       if (!valueObject || valueObject.value == null) return;
       const value = String(valueObject.value);
       const extraPrice = Number(valueObject.extraPrice) || 0;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "variant-btn" + (firstValid ? " active" : "");
+      button.className = "variant-btn";
+      button.dataset.variantName = variant.name;
+      button.dataset.variantValue = value;
       button.textContent = value + (extraPrice > 0 ? ` (+${money(extraPrice)})` : "");
-      if (firstValid) {
+
+      if (!selectedVariantState[variant.name]) {
         selectedVariantState[variant.name] = { name: variant.name, value, extraPrice };
-        firstValid = false;
       }
+
       button.addEventListener("click", () => {
-        [...options.children].forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
         selectedVariantState[variant.name] = { name: variant.name, value, extraPrice };
+        syncVariantButtonsUI();
         updatePricingDisplay();
       });
       options.appendChild(button);
     });
+
     if (options.children.length) {
       group.append(title, options);
-      wrapper.appendChild(group);
+      container.appendChild(group);
+      renderedCount += 1;
     }
   });
+
+  return renderedCount;
+}
+
+function setupVariants(variants) {
+  const topWrapper = $("variants-wrapper");
+  const formWrapper = $("form-variants-wrapper");
+  selectedVariantState = {};
+
+  buildVariantGroupsInto(topWrapper, variants);
+  const formCount = buildVariantGroupsInto(formWrapper, variants);
+  formWrapper.classList.toggle("hidden", formCount === 0);
+  syncVariantButtonsUI();
 }
 
 function setupQuantityControls() {
@@ -1761,7 +2117,7 @@ function updatePricingDisplay() {
   if (!currentProductData) return;
   const totals = calculateTotals();
   $("current-price").textContent = money(totals.unitWithVariants);
-  $("sticky-price-text").textContent = money(totals.total);
+  $("form-product-price").textContent = money(totals.unitWithVariants);
   $("summary-unit-price").textContent = money(totals.unitWithVariants);
   $("summary-quantity").textContent = `${quantity} টি`;
   $("summary-base-price").textContent = money(totals.baseTotal);
@@ -1789,10 +2145,13 @@ function updatePricingDisplay() {
   if (oldPrice > totals.unitPrice) {
     $("old-price").textContent = money(oldPrice);
     $("old-price").classList.remove("hidden");
+    $("form-old-price").textContent = money(oldPrice);
+    $("form-old-price").classList.remove("hidden");
     $("discount-badge").textContent = `${Math.round((oldPrice - totals.unitPrice) / oldPrice * 100)}% OFF`;
     $("discount-badge").classList.remove("hidden");
   } else {
     $("old-price").classList.add("hidden");
+    $("form-old-price").classList.add("hidden");
     $("discount-badge").classList.add("hidden");
   }
 }
@@ -1804,7 +2163,7 @@ function setupContactButtons(product) {
   if (product.phone) {
     const link = document.createElement("a");
     link.href = "tel:" + String(product.phone).replace(/[^\d+]/g, "");
-    link.textContent = "☎ ফোন করুন";
+    link.innerHTML = `${SVG_ICONS.phone}<span>ফোন করুন</span>`;
     wrapper.appendChild(link);
     any = true;
   }
@@ -1814,7 +2173,7 @@ function setupContactButtons(product) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.className = "wa";
-    link.textContent = "WhatsApp-এ যোগাযোগ করুন";
+    link.innerHTML = `${SVG_ICONS.whatsapp}<span>WhatsApp-এ যোগাযোগ করুন</span>`;
     wrapper.appendChild(link);
     any = true;
   }
@@ -1851,7 +2210,7 @@ async function submitOrder(event) {
   const variants = Array.isArray(currentProductData.variants) ? currentProductData.variants : [];
   for (const variant of variants) {
     if (variant && variant.name && !selectedVariantState[variant.name]) {
-      showToast(`দয়া করে "${variant.name}" অপশনটি নির্বাচন করুন।`, "error");
+      showToast(`দয়া করে "${variant.name}" অপশনটি নির্বাচন করুন।`, "error");
       return;
     }
   }
@@ -1872,30 +2231,38 @@ async function submitOrder(event) {
   if (!name) {
     nameInput.classList.add("is-invalid");
     nameInput.focus();
-    showToast("দয়া করে আপনার পূর্ণ নাম লিখুন।", "error");
+    showToast("দয়া করে আপনার পূর্ণ নাম লিখুন।", "error");
     return;
   }
   if (!phone || !/^[0-9+\s()-]{8,20}$/.test(phone)) {
     phoneInput.classList.add("is-invalid");
     phoneInput.focus();
-    showToast("দয়া করে সঠিক মোবাইল নাম্বার লিখুন (যেমন: 01XXXXXXXXX)।", "error");
+    showToast("দয়া করে সঠিক মোবাইল নাম্বার লিখুন (যেমন: 01XXXXXXXXX)।", "error");
     return;
   }
   if (!jela || !vibag) {
     jelaSearch.classList.add("is-invalid");
     jelaSearch.focus();
-    showToast("দয়া করে তালিকা থেকে আপনার জেলা নির্বাচন করুন।", "error");
+    showToast("দয়া করে তালিকা থেকে আপনার জেলা নির্বাচন করুন।", "error");
     return;
   }
   if (!thanaUpajela) {
     thanaSearch.classList.add("is-invalid");
     thanaSearch.focus();
-    showToast("দয়া করে তালিকা থেকে আপনার থানা / উপজেলা নির্বাচন করুন।", "error");
+    showToast("দয়া করে তালিকা থেকে আপনার থানা / উপজেলা নির্বাচন করুন।", "error");
     return;
   }
   if (!validateAddressHierarchy(vibag, jela, thanaUpajela)) {
-    showToast("নির্বাচিত জেলা বা উপজেলা সঠিক নয়। অনুগ্রহ করে তালিকা থেকে পুনরায় নির্বাচন করুন।", "error");
+    showToast("নির্বাচিত জেলা বা উপজেলা সঠিক নয়। অনুগ্রহ করে তালিকা থেকে পুনরায় নির্বাচন করুন।", "error");
     return;
+  }
+
+  const paymentOptions = getAvailablePaymentOptions(currentProductData);
+  let activeMethod = selectedPaymentMethod;
+  if (paymentOptions.online && !paymentOptions.cod) {
+    activeMethod = "online";
+  } else if (!paymentOptions.online) {
+    activeMethod = "cod";
   }
 
   const isFreeDelivery = isFreeDeliveryActive();
@@ -1909,7 +2276,7 @@ async function submitOrder(event) {
 
   const totals = calculateTotals();
   if (!Number.isFinite(totals.total) || totals.total <= 0) {
-    showToast("মূল্য গণনায় সমস্যা হয়েছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।", "error");
+    showToast("মূল্য গণনায় সমস্যা হয়েছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।", "error");
     return;
   }
 
@@ -1919,13 +2286,14 @@ async function submitOrder(event) {
 
   isSubmitting = true;
   submitButton.disabled = true;
-  buttonText.textContent = "অর্ডার প্রসেস হচ্ছে...";
+  buttonText.textContent = activeMethod === "online" ? "পেমেন্ট পেজে নিয়ে যাওয়া হচ্ছে..." : "অর্ডার প্রসেস হচ্ছে...";
   buttonSpinner.classList.remove("hidden");
 
   try {
     const selectedVariantsArr = Object.values(selectedVariantState).map(variant => ({ ...variant }));
     const selectedImageUrl = productImages[activeImageIndex] || (productImages[0] || "");
 
+    // হুবহু আগের ২৮টি ফিল্ড (কোনো অতিরিক্ত ফিল্ড যোগ করা হয়নি)
     const orderPayload = {
       name,
       phone,
@@ -1961,18 +2329,25 @@ async function submitOrder(event) {
     const orderRef = await db.collection("landing_order").add(orderPayload);
     const orderId = orderRef.id;
 
-    // STEP 3 & 4: Worker-এ Notification Request (ব্যর্থ হলেও অর্ডার সফল দেখাবে)
+    // STEP 3: Worker-এ Notification Request
     await notifyTelegramWorker(orderId);
+
+    // STEP 4: Online Payment হলে সাথে সাথে pay লিংকে রিডাইরেক্ট, নইলে COD পপআপ
+    if (activeMethod === "online") {
+      successRedirectStarted = true;
+      window.location.href = `${ONLINE_PAYMENT_REDIRECT_BASE}${encodeURIComponent(orderId)}`;
+      return;
+    }
 
     showOrderSuccessPopup(orderId);
   } catch (error) {
     console.error("Order submission error:", error);
-    showToast("অর্ডার সাবমিট করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।", "error");
+    showToast("অর্ডার সাবমিট করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।", "error");
   } finally {
     if (!successRedirectStarted) {
       isSubmitting = false;
       submitButton.disabled = false;
-      buttonText.textContent = "অর্ডার কনফার্ম করুন";
+      selectPaymentMethod(selectedPaymentMethod);
       buttonSpinner.classList.add("hidden");
     }
   }
